@@ -1,5 +1,42 @@
 const get=id=>document.getElementById(id)
 const menu=get('menu'),nav=get('nav'),groups=Array.from(nav.querySelectorAll('details'))
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
+const motionEasing='cubic-bezier(.2,.8,.2,1)'
+let activePage
+const revealObserver='IntersectionObserver' in window ? new IntersectionObserver(entries=>{
+ for(const {target,isIntersecting} of entries){
+  if(!isIntersecting)continue
+  revealObserver.unobserve(target)
+  if(reducedMotion.matches)continue
+  target.animate([{opacity:.45,translate:'0 10px'},{opacity:1,translate:'0 0'}],
+   {duration:480,easing:motionEasing})
+ }
+},{rootMargin:'0px 0px -24px 0px'}) : null
+
+function animatePage(page){
+ if(page===activePage)return
+ activePage?.classList.remove('page-enter')
+ activePage=page
+ page.classList.add('page-enter')
+ revealObserver?.disconnect()
+ for(const item of page.querySelectorAll('.reading h2, .feature h2, .steps > a, .tracebox, .diagram, .calc')){
+  revealObserver?.observe(item)
+ }
+}
+
+let scrollFrame=0
+function updateScrollEffects(){
+ if(scrollFrame)return
+ scrollFrame=requestAnimationFrame(()=>{
+  scrollFrame=0
+  const root=document.documentElement
+  const distance=root.scrollHeight-root.clientHeight
+  root.style.setProperty('--reading-progress',distance>0 ? Math.min(1,Math.max(0,scrollY/distance)) : 0)
+ })
+}
+window.addEventListener('scroll',updateScrollEffects,{passive:true})
+window.addEventListener('resize',updateScrollEffects)
+if('ResizeObserver' in window)new ResizeObserver(updateScrollEffects).observe(get('main'))
 function closeMenus(){
  groups.forEach(d=>d.open=false)
  nav.classList.remove('show')
@@ -41,6 +78,8 @@ function route(){
  focus.focus({preventScroll:true})
  if(page===target)window.scrollTo(0,0)
  else target.scrollIntoView()
+ animatePage(page)
+ updateScrollEffects()
 }
 window.addEventListener('hashchange',route)
 function options(id,select,initial=0){
@@ -78,7 +117,7 @@ function trace(mode,position){
  return '<svg class="trace" viewBox="0 0 580 215" role="img" aria-label="'+['Steady near 56 psi','Pressure falls around 03:00','Missing readings around 03:00'][mode]+'">'+
  [55,105,155].map(y=>'<path stroke="#bed3d5" stroke-dasharray="5 5" d="M20 '+y+'h540"/>').join('')+
  (mode===2?'<rect x="260" width="60" y="32" height="140" fill="#c2d1d4"/>':'')+
- '<path d="'+path+'" fill="none" stroke="#087973" stroke-width="3"/>'+
+ '<path class="trace-line" pathLength="1" d="'+path+'" fill="none" stroke="#087973" stroke-width="3"/>'+
  (mode===1?'<circle cx="290" cy="155" r="7" stroke="#53310a" fill="#f2a93b"/>':'')+
  (position!==undefined?'<path d="M'+x+' 26v148" stroke="#0b2a3b" stroke-width="2"/>':'')+
  '<g fill="#344f60" font-size="18"><text x="20" y="21">56 psi</text><text x="20" y="201">00:00</text><text x="290" y="201" text-anchor="middle">03:00</text><text x="560" y="201" text-anchor="end">06:00</text></g></svg>'
@@ -94,6 +133,7 @@ options('scenarios',i=>{
   cursor.setAttribute('aria-valuetext',get('reading').textContent)
  }
  cursor.oninput()
+ get('plot').querySelector('.trace-line').classList.add('trace-enter')
  get('result').innerHTML='<h3>'+['No event flagged','Review pressure change','Incomplete coverage'][i]+'</h3>00:00 to 06:00 · '+(i===2?'320':'361')+' of 361 readings<p>'+[
  'The trace stays near 56 psi. Small draws may go undetected. Check the collection details before interpreting the result.',
  'At 03:00 pressure falls about 10 psi. Ask about other water use and check supply fluctuations. The fixture and cause are unknown.',
