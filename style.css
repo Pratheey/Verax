@@ -180,3 +180,19 @@ output,label{font-weight:600;font-variant-numeric:tabular-nums}
  .actions{gap:10px}
  .play b{width:21px;height:21px;line-height:18px}
 }
+.measure{background:var(--sea);height:14px;margin:6px 0 14px}
+video{width:100%}
+.outline span{font-family:Archivo,sans-serif;font-variant-emoji:text}
+.caption{background:#021721cc;padding:4px 8px;border-radius:3px}
+@media(min-width:741px) and (max-width:1050px){
+ .hero{background-size:100% 100%;background-position:center}
+ .pitch p{max-width:41vw}
+ .hero .play{background:#021721bf;padding:0 8px}
+ .hero .actions{gap:8px}
+}
+@media(max-width:740px){
+ .hero{background-position:100% bottom}
+ .caption{letter-spacing:1.25px}
+}
+.outline span{display:flex}@media(max-width:740px){.outline span{display:none}}
+.sr{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}

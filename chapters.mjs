@@ -1,3 +1,4 @@
+import {panel as figure} from "./evidence.mjs"
 export const mark='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 38"><path fill="#54e4d2" d="M0 1h11l10 17-5.5 9zM33 1h11L22 38l-5-9z"/></svg>'
 const groups={
  Product:['problem','solution','innovation'],
@@ -9,7 +10,7 @@ const link=(id,title=names[id],cls='')=>`<a class="${cls}" href="#${id}">${title
 export const nav=`<header><div class="wrap">
 <a class="brand" href="#home"><img width="40" height="36" src="assets/mark.svg" alt="">Verax</a>
 <nav id="nav" aria-label="Main">${link('home')}${Object.entries(groups).map(([label,ids])=>`<details><summary>${label}</summary><div>${ids.map(id=>link(id)).join('')}</div></details>`).join('')}${link('team')}</nav>
-${link('demo','Try simulation <span>↗</span>','outline')}<button id="menu" aria-expanded="false" aria-controls="nav">Menu</button></div></header>`
+${link('demo','Try simulation <span aria-hidden="true"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 15L15 3M4 3h11v11"/></svg></span>','outline')}<button id="menu" aria-expanded="false" aria-controls="nav">Menu</button></div></header>`
 const refs=[
  ['EPA · Lead in drinking water','Exposure, plumbing and children’s health','https://www.epa.gov/lead/lead-drinking-water'],
  ['40 CFR § 141.86 · Tap monitoring','Subsections (b), (c), (d) and (f) cover collection, schedules and invalidation','https://www.law.cornell.edu/cfr/text/40/141.86'],
@@ -25,24 +26,23 @@ const refs=[
  ['Team Verax · Commercial model','December 2026 planning estimates. See the market scenarios and cost assumptions in our business model.'],
  ['Conrad Challenge · 2026–2027 Student Guide','Website requirements and scoring, pp. 12–13','https://conrad.spacecenter.org/wp-content/uploads/2026/08/2026-2027-Conrad-Challenge-Student-Guide-Official.pdf']
 ]
-const cite=(...ids)=>ids.map(n=>` <sup><a href="#sources-${n}" aria-label="Reference ${n}">[${n}]</a></sup>`).join('')
+const cite=(...ids)=>ids.map(n=>` <sup><a href="#sources-ref-${n}" aria-label="Reference ${n}">[${n}]</a></sup>`).join('')
 const label=t=>`<div class="label">${t}</div>`
 const action=(id,t)=>link(id,t+' <span>→</span>','action')
 const table=(heads,...rows)=>`<div class="scroll"><table><thead><tr>${heads.map(h=>'<th scope="col">'+h+'</th>').join('')}</tr></thead><tbody>${rows.map(([h,...r])=>'<tr><th scope="row">'+h+'</th>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`
-const figure=(id,title,src='',alt='')=>`<figure data-slot="${id}">${src?'<img loading="lazy" src="'+src+'" alt="'+alt+'">':'<span class="label">Pending evidence</span>'}<figcaption>${title}</figcaption></figure>`
 const page=(id,title,lead,sections,next)=>`<article id="${id}" hidden><div class="intro"><div class="wrap">${label(names[id])}<h1>${title}</h1><p>${lead}</p></div></div>
 <div class="wrap body"><aside>${label('On this page')}${sections.map(([h],i)=>link(id+'-'+i,h)).join('')}</aside><div class="reading">${sections.map(([h,c],i)=>`<section id="${id}-${i}"><h2>${h}</h2>${c}</section>`).join('')}${action(next,'Next · '+names[next])}</div></div></article>`
 export const pages=`
 <article id="home">
 <div class="hero"><div class="wrap">
 <div class="pitch">${label('<i></i> Water sampling verification')}
-<h1>The six hours<br><em>before the test.</em></h1>
+<h1>The six hours <br><em>before the test.</em></h1>
 <p>Verax is a reusable pressure logger designed to show water utilities what happened before a resident collected a lead sample.</p>
 <div class="actions">${action('solution','Explore Verax')}${link('demo','<b>▷</b> Run simulation','play')}</div></div>
 <div class="caption">Fig. 01 &nbsp; / &nbsp; V1 logger &nbsp; · &nbsp; Concept render</div>
 </div></div>
 <div class="wrap feature"><div>${label('01 &nbsp; / &nbsp; The problem')}<h2>Someone flushed a toilet at 3 a.m.</h2>
-<p>The first person awake fills a bottle at six. The lab can tell us how much lead is in that bottle. How would the utility know whether the water sat still overnight?${cite(2)}</p>${link('problem','Why stagnation matters →','more')}</div>
+<p>At six, someone else fills the first bottle. The lab can tell us how much lead is in that bottle. How would the utility know whether the water sat still overnight?${cite(2)}</p>${link('problem','Why stagnation matters →','more')}</div>
 <div class="tracebox">${label('Illustrative pressure trace')}<div id="mini"></div><p>A pressure change gives us a time to investigate. It can’t tell us which pipe the water moved through.</p></div></div>
 <div class="pale"><div class="wrap feature"><div>${label('02 &nbsp; / &nbsp; The design')}<h2>One record follows the bottle.</h2><p>The resident still fills the kit. Our V1 design adds an overnight pressure history to the sample ID the utility already uses.</p>${action('engineering','Inside the logger')}</div>
 <div class="steps">${[['solution','Connect the logger','Pair the kit at an outdoor spigot.'],['demo','Review the night','Look for pressure changes and missing data.'],['validation','Check the evidence','Compare the record with independent observations.']].map(([id,h,p],i)=>link(id,`<small>0${i+1}</small><div><strong>${h}</strong><br>${p}</div><span>→</span>`)).join('')}</div></div></div>
@@ -128,6 +128,6 @@ page('team','We’re Team Verax.',`We’re a student team competing in the 2026�
 ['Project responsibilities',`${table(['Team member','Focus'],['Zaid Anees','Scientific rationale, sampling forms and Innovation Brief integration'],['Pratheek Danam','Market and cost models, web planning and presentation script'],['Ismail','Gauge studies, utility discovery and forms review'],['Anish','CAD, animations and video editing'])}<p>These are our assigned areas of work. Our research builds on published pressure-sensing work, EPA guidance and the monitoring rules cited throughout this site.</p>`]
 ],'sources')+
 page('sources','Sources and methods.','Numbered links throughout the site lead here. Team estimates and experimental plans are identified separately from published work.',[
-['Reference index',refs.map(([title,desc,url],i)=>`<div class="ref" id="sources-${i+1}"><small>[${i+1}]</small><div>${url?`<a href="${url}" target="_blank" rel="noopener noreferrer">${title} ↗</a>`:title}<br>${desc}</div></div>`).join('')],
+['Reference index',refs.map(([title,desc,url],i)=>`<div class="ref" id="sources-ref-${i+1}"><small>[${i+1}]</small><div>${url?`<a href="${url}" target="_blank" rel="noopener noreferrer">${title} <span class="sr">(opens in new tab)</span></a>`:title}<br>${desc}</div></div>`).join('')],
 ['About this site',`<p>Our market calculations use rounded scenarios. Our simulator uses synthetic pressure readings. The product image is a concept visualization. ChatGPT assisted with research, writing, illustration, code and testing. The team’s design and assumptions still require field validation.</p>`]
 ],'home')

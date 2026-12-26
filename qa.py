@@ -1,0 +1,69 @@
+import os
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import sys
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path=os.getenv('CHROMIUM'),args=['--no-sandbox'])
+ t=b.new_page(reduced_motion='reduce')
+ errors=[]
+ t.on("pageerror",lambda e:errors.append(str(e)))
+ t.on('requestfailed',lambda r:errors.append(r.url[:80]))
+ t.goto(Path(sys.argv[1] if len(sys.argv)>1 else 'dist/index.html').resolve().as_uri())
+ t.add_script_tag(path='node_modules/axe-core/axe.min.js')
+ ids=t.locator('article').evaluate_all('(a)=>a.map(x=>x.id)')
+ print(ids,flush=True)
+ assert not t.evaluate("Array.from(document.links).filter(a=>a.hash&&!document.getElementById(a.hash.slice(1))).map(x=>x.hash)")
+ assert t.evaluate("new Set(Array.from(document.querySelectorAll('[id]'),x=>x.id)).size===document.querySelectorAll('[id]').length")
+ def visit(i):
+  t.evaluate('(i)=>location.hash=i',i)
+  t.wait_for_selector('article#'+i,state='visible',timeout=2000)
+ for w in (1440,390,768,320,1024):
+  t.set_viewport_size({'width':w,'height':900})
+  for i in ids:
+   visit(i)
+   if i=='home' or (w==390 and i=='demo'):t.screenshot(path=f'/tmp/{i}{w}.png')
+   if t.evaluate("document.documentElement.scrollWidth>innerWidth"): errors.append(('overflow',w,i))
+   if w in (1440,390):
+    issues=t.evaluate("async()=> (await axe.run()).violations.map(v=>[v.id,v.nodes.map(n=>n.target).slice(0,3)])")
+    if issues:errors.append((i,issues))
+   if i=='demo':
+    for n,s in enumerate(['No event','Review pressure','Incomplete']):
+     t.locator('#scenarios button').nth(n).click()
+     assert s in t.inner_text('#result')
+    t.locator('#cursor').press('Home')
+    assert '00:00' in t.inner_text('#reading')
+   if i=='business':
+    t.locator('#shipping button').first.click()
+    assert '$48,600' in t.inner_text('#totals')
+    t.locator('#shipping button').last.click()
+    assert '$18,000' in t.inner_text('#totals')
+    t.locator('#volume').press('Home')
+    assert '$0 revenue' in t.inner_text('#totals')
+    t.locator('#volume').evaluate("x=>{x.value=1800;x.dispatchEvent(new Event('input'))}")
+   if i=='solution':
+    for j in range(3):
+     t.locator('#parts button').nth(j).click()
+     assert t.locator(f'#part{j}.selected').count()
+  if w<=875:t.click('#menu')
+  t.locator('summary').first.click()
+  t.locator('nav a[href="#problem"]').click()
+  t.wait_for_selector('#problem',state='visible')
+  t.locator('#problem sup a').first.click()
+  t.wait_for_selector('#sources-ref-4',state='visible')
+ print(errors,flush=True)
+ assert not errors
+ t.set_viewport_size({'width':1280,'height':850})
+ visit('home')
+ for n in range(3):
+  s=t.locator('summary').nth(n)
+  s.focus()
+  t.keyboard.press('Enter')
+  t.keyboard.press('Tab')
+  assert t.evaluate("document.activeElement.matches('nav details a')")
+  t.keyboard.press('Escape')
+  assert t.evaluate("document.activeElement.matches('summary')")
+ t.locator('.play').click()
+ t.wait_for_selector('#demo',state='visible')
+ t.go_back()
+ t.wait_for_selector('#home',state='visible')
+ assert not errors

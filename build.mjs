@@ -1,7 +1,7 @@
-import {readFileSync as read,writeFileSync as write,mkdirSync,copyFileSync as copy} from 'node:fs'
+import {readFileSync as read,writeFileSync as write,mkdirSync,readdirSync,copyFileSync as copy} from 'node:fs'
 import {pages,nav,mark} from './chapters.mjs'
 mkdirSync('dist/assets',{recursive:true})
-const files=['logger.webp','mark.svg']
+const files=[...new Set([...readdirSync('assets'),'mark.svg'])]
 write('assets/mark.svg',mark)
 for (const font of ['archivo','source-sans-3']){
   const dir='node_modules/@fontsource-variable/'+font
