@@ -1,0 +1,114 @@
+const get=id=>document.getElementById(id)
+const menu=get('menu'),nav=get('nav'),groups=Array.from(nav.querySelectorAll('details'))
+function closeMenus(){
+ groups.forEach(d=>d.open=false)
+ nav.classList.remove('show')
+ menu.setAttribute('aria-expanded','false')
+}
+menu.onclick=()=>{
+ const open=nav.classList.toggle('show')
+ menu.setAttribute('aria-expanded',open)
+}
+groups.forEach(d=>d.ontoggle=()=>{if(d.open)groups.filter(x=>x!==d).forEach(x=>x.open=false)})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){
+  const group=groups.find(d=>d.open)
+  if(group){group.open=false;group.querySelector('summary').focus()}
+  else if(nav.classList.contains('show')){closeMenus();menu.focus()}
+ }
+})
+document.addEventListener('click',e=>{
+ if(!e.target.closest('header')||e.target.closest('a'))closeMenus()
+ if(e.target.closest('a')?.hash===location.hash && location.hash)route()
+})
+document.addEventListener('focusin',e=>{
+ if(!e.target.closest('header'))closeMenus()
+ groups.forEach(d=>{if(!d.contains(e.target))d.open=false})
+})
+function route(){
+ const target=get(location.hash.slice(1)) || get('home')
+ if(target===get('main')){target.focus();window.scrollTo(0,0);return}
+ const page=target.closest('article')||get('home')
+ document.querySelectorAll('article').forEach(a=>a.hidden=a!==page)
+ document.querySelectorAll('header a').forEach(a=>{
+  if(a.hash==='#'+page.id)a.setAttribute('aria-current','page')
+  else a.removeAttribute('aria-current')
+ })
+ document.title='Verax | '+page.querySelector('h1').innerText.replaceAll('\n',' ')
+ closeMenus()
+ const focus=target===page?page.querySelector('h1'):target
+ focus.tabIndex=-1
+ focus.focus({preventScroll:true})
+ if(page===target)window.scrollTo(0,0)
+ else target.scrollIntoView()
+}
+window.addEventListener('hashchange',route)
+function options(id,select,initial=0){
+ const buttons=[...get(id).querySelectorAll('button')]
+ buttons.forEach((b,i)=>b.onclick=()=>{
+  buttons.forEach(x=>x.setAttribute('aria-pressed',x===b))
+  select(i)
+ })
+ buttons[initial].click()
+}
+const descriptions=[
+ 'A closed chamber carries pressure to a sensing element. The electrical output changes as the pressure rises or falls.',
+ 'A controller pairs digitized readings with clock times. Local storage keeps the record available if the phone leaves.',
+ 'The proposed export pairs the kit ID with the observation window, event times and any gaps. A reviewer checks it alongside the bottle labels.'
+]
+options('parts',i=>{
+ get('explain').textContent=descriptions[i]
+ descriptions.forEach((_,j)=>get('part'+j).classList.toggle('selected',i===j))
+})
+const time=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')
+function pressure(t,mode){
+ const d=Math.abs(t-180)
+ if(mode===2&&d<=20)return null
+ return 56+0.35*Math.sin(t*.7)+.24*Math.sin(t*2.35)+.32*Math.cos(t*.14)-(mode===1?10*Math.exp(-d/4):0)
+}
+function trace(mode,position){
+ let path='',pen=false
+ for(let t=0;t<=360;t++){
+  const p=pressure(t,mode)
+  if(p===null){pen=false;continue}
+  path+=(pen?'L':'M')+(20+t*1.5)+' '+(55+(56-p)*10).toFixed(1)
+  pen=true
+ }
+ const x=20+position*1.5
+ return '<svg class="trace" viewBox="0 0 580 215" role="img" aria-label="'+['Steady near 56 psi','Pressure falls around 03:00','Missing readings around 03:00'][mode]+'">'+
+ [55,105,155].map(y=>'<path stroke="#bed3d5" stroke-dasharray="5 5" d="M20 '+y+'h540"/>').join('')+
+ (mode===2?'<rect x="260" width="60" y="32" height="140" fill="#c2d1d4"/>':'')+
+ '<path d="'+path+'" fill="none" stroke="#087973" stroke-width="3"/>'+
+ (mode===1?'<circle cx="290" cy="155" r="7" stroke="#53310a" fill="#f2a93b"/>':'')+
+ (position!==undefined?'<path d="M'+x+' 26v148" stroke="#0b2a3b" stroke-width="2"/>':'')+
+ '<g fill="#344f60" font-size="18"><text x="20" y="21">56 psi</text><text x="20" y="201">00:00</text><text x="290" y="201" text-anchor="middle">03:00</text><text x="560" y="201" text-anchor="end">06:00</text></g></svg>'
+}
+get('mini').innerHTML=trace(1)
+const cursor=get('cursor')
+options('scenarios',i=>{
+ cursor.value=180
+ cursor.oninput=()=>{
+  const t=Number(cursor.value),p=pressure(t,i)
+  get('plot').innerHTML=trace(i,t)
+  get('reading').textContent=time(t)+'  /  '+(p===null?'No reading':p.toFixed(1)+' psi')
+  cursor.setAttribute('aria-valuetext',get('reading').textContent)
+ }
+ cursor.oninput()
+ get('result').innerHTML='<h3>'+['No event flagged','Review pressure change','Incomplete coverage'][i]+'</h3>00:00 to 06:00 · '+(i===2?'320':'361')+' of 361 readings<p>'+[
+ 'The trace stays near 56 psi. Small draws may go undetected. Check the collection details before interpreting the result.',
+ 'At 03:00 pressure falls about 10 psi. Ask about other water use and check supply fluctuations. The fixture and cause are unknown.',
+ 'The logger has no readings from 02:40 through 03:20 inclusive. We can’t account for those 41 minutes. Check device power and attachment.'
+ ][i]+'</p>Lab result pending · Custody unconfirmed · Unsigned demo'
+},1)
+const volume=get('volume'),price=get('price')
+const dollars=n=>'$'+n.toLocaleString('en-US')
+options('shipping',i=>{
+ volume.oninput=price.oninput=()=>{
+  const n=Number(volume.value),p=Number(price.value),c=i?35:18
+  volume.previousElementSibling.textContent='Annual sampling events · '+n.toLocaleString('en-US')
+  price.previousElementSibling.textContent='Lease per event · '+dollars(p)
+  get('totals').innerHTML='<div class="bar" style="--cost:'+c/p*100+'%"></div>'+dollars(c)+' cost + '+dollars(p-c)+' contribution per event ('+Math.round(100*(p-c)/p)+'%)<h3>'+dollars(n*p)+' revenue</h3>'+dollars(n*c)+' modeled cost · '+dollars(n*(p-c))+' before fixed expenses'
+ }
+ volume.oninput()
+})
+route()
