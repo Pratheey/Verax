@@ -3,11 +3,16 @@ const menu=get('menu'),nav=get('nav'),groups=Array.from(nav.querySelectorAll('de
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
 const motionEasing='cubic-bezier(.2,.8,.2,1)'
 let activePage
+let contentsLinks=[]
 const revealObserver='IntersectionObserver' in window ? new IntersectionObserver(entries=>{
  for(const {target,isIntersecting} of entries){
   if(!isIntersecting)continue
   revealObserver.unobserve(target)
   if(reducedMotion.matches)continue
+  if(target.matches('.field-figure,.product-stages a')){
+   target.classList.add('in-view')
+   continue
+  }
   target.animate([{opacity:.45,translate:'0 10px'},{opacity:1,translate:'0 0'}],
    {duration:480,easing:motionEasing})
  }
@@ -15,13 +20,21 @@ const revealObserver='IntersectionObserver' in window ? new IntersectionObserver
 
 function animatePage(page){
  if(page===activePage)return
- activePage?.classList.remove('page-enter')
+ activePage?.classList.remove('page-enter','scene-playing')
  activePage=page
- page.classList.add('page-enter')
+ contentsLinks=[...page.querySelectorAll(".contents a")]
+ page.classList.add('page-enter','scene-playing')
  revealObserver?.disconnect()
- for(const item of page.querySelectorAll('.reading h2, .feature h2, .steps > a, .tracebox, .diagram, .calc')){
+ for(const item of page.querySelectorAll('.reading h2, .steps > a, .tracebox, .diagram, .calc, .project-links a, .field-figure, .product-stages a')){
+  item.classList.remove('in-view')
   revealObserver?.observe(item)
  }
+}
+
+const backTop=get('back-top')
+backTop.onclick=()=>{
+ activePage.querySelector('h1').focus({preventScroll:true})
+ window.scrollTo({top:0,behavior:reducedMotion.matches?'instant':'smooth'})
 }
 
 let scrollFrame=0
@@ -32,6 +45,14 @@ function updateScrollEffects(){
   const root=document.documentElement
   const distance=root.scrollHeight-root.clientHeight
   root.style.setProperty('--reading-progress',distance>0 ? Math.min(1,Math.max(0,scrollY/distance)) : 0)
+  const top=document.querySelector('header').offsetHeight+45
+  backTop.hidden=scrollY<600
+  const atBottom=distance>0 && scrollY>=distance-2
+  const current=atBottom ? contentsLinks.at(-1) : contentsLinks.findLast(link=>get(link.hash.slice(1)).getBoundingClientRect().top<=top)
+  for(const link of contentsLinks){
+   if(link===current)link.setAttribute('aria-current','location')
+   else link.removeAttribute('aria-current')
+  }
  })
 }
 window.addEventListener('scroll',updateScrollEffects,{passive:true})
@@ -73,7 +94,9 @@ function route(){
  })
  document.title='Verax | '+page.querySelector('h1').innerText.replaceAll('\n',' ')
  closeMenus()
- const focus=target===page?page.querySelector('h1'):target
+ const heading=page.querySelector('h1')
+ heading.tabIndex=-1
+ const focus=target===page?heading:target
  focus.tabIndex=-1
  focus.focus({preventScroll:true})
  if(page===target)window.scrollTo(0,0)
@@ -115,12 +138,12 @@ function trace(mode,position){
  }
  const x=20+position*1.5
  return '<svg class="trace" viewBox="0 0 580 215" role="img" aria-label="'+['Steady near 56 psi','Pressure falls around 03:00','Missing readings around 03:00'][mode]+'">'+
- [55,105,155].map(y=>'<path stroke="#bed3d5" stroke-dasharray="5 5" d="M20 '+y+'h540"/>').join('')+
- (mode===2?'<rect x="260" width="60" y="32" height="140" fill="#c2d1d4"/>':'')+
- '<path class="trace-line" pathLength="1" d="'+path+'" fill="none" stroke="#087973" stroke-width="3"/>'+
- (mode===1?'<circle cx="290" cy="155" r="7" stroke="#53310a" fill="#f2a93b"/>':'')+
- (position!==undefined?'<path d="M'+x+' 26v148" stroke="#0b2a3b" stroke-width="2"/>':'')+
- '<g fill="#344f60" font-size="18"><text x="20" y="21">56 psi</text><text x="20" y="201">00:00</text><text x="290" y="201" text-anchor="middle">03:00</text><text x="560" y="201" text-anchor="end">06:00</text></g></svg>'
+ [55,105,155].map(y=>'<path stroke="var(--rule)" stroke-dasharray="5 5" d="M20 '+y+'h540"/>').join('')+
+ (mode===2?'<rect x="260" width="60" y="32" height="140" fill="var(--rule)"/>':'')+
+ '<path class="trace-line" pathLength="1" d="'+path+'" fill="none" stroke="var(--ink)" stroke-width="3"/>'+
+ (mode===1?'<circle cx="290" cy="155" r="7" stroke="var(--canvas)" fill="var(--event)"/>':'')+
+ (position!==undefined?'<path d="M'+x+' 26v148" stroke="var(--cobalt)" stroke-width="2"/>':'')+
+ '<g fill="var(--muted)" font-size="18"><text x="20" y="21">56 psi</text><text x="20" y="201">00:00</text><text x="290" y="201" text-anchor="middle">03:00</text><text x="560" y="201" text-anchor="end">06:00</text></g></svg>'
 }
 get('mini').innerHTML=trace(1)
 const cursor=get('cursor')

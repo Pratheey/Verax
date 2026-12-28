@@ -46,7 +46,7 @@ with sync_playwright() as p:
      assert t.locator(f'#part{j}.selected').count()
   if w<=875:t.click('#menu')
   t.locator('summary').first.click()
-  t.locator('nav a[href="#problem"]').click()
+  t.locator('#nav a[href="#problem"]').click()
   t.wait_for_selector('#problem',state='visible')
   t.locator('#problem sup a').first.click()
   t.wait_for_selector('#sources-ref-4',state='visible')
