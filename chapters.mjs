@@ -116,9 +116,7 @@ const homeSections=sections('home',{
  ${link('innovation-detection-algorithm','<strong>Monitoring</strong><span>Leave the device connected throughout the stagnation period.</span>')}
  ${link('demo','<strong>Verification</strong><span>The utility receives a timestamped monitoring record associated with the collected sample.</span>')}
  </div></div>`,
- 'Our Products':gallery('See the original Verax illustration',`<figure class="field-figure">
- <div class="field-window"><img src="assets/logger-drawing.webp" width="1536" height="1024" loading="lazy" alt="Illustrated Verax pressure logger connected to an outdoor faucet"></div>
- <figcaption>Earlier Verax logger concept.</figcaption></figure>`)+`<div class="actions">${action('innovation-verax-v1','Explore V1')}${action('innovation-verax-v2','Explore V2')}</div>`
+ 'Our Products':`<div class="actions">${action('innovation-verax-v1','Explore V1')}${action('innovation-verax-v2','Explore V2')}</div>`
 })
 
 const home=`<article id="home"><div class="chapter-banner hero"><div class="wrap banner-inner">
@@ -126,7 +124,10 @@ const home=`<article id="home"><div class="chapter-banner hero"><div class="wrap
 <p>A laboratory can measure lead in drinking water down to parts per billion. But how does it know what happened in the six hours before the sample was collected?</p>
 <p>Verax is a reusable monitoring device designed to help water utilities answer that question.</p>
 <div class="actions">${action('innovation','Explore Our Innovation')}${link('innovation-verax-videos','<b>▷</b> Watch Our Video','play')}</div></div>
-${cadRender('hero','hero-render')}</div></div>${chapter('home',homeSections,'innovation')}</article>`
+<figure class="hero-render">
+<img src="assets/logger-drawing.webp" width="1536" height="1024" fetchpriority="high" alt="Illustrated Verax pressure logger connected to an outdoor faucet">
+<span class="hero-indicator" aria-hidden="true"></span>
+</figure></div></div>${chapter('home',homeSections,'innovation')}</article>`
 
 const sourceIndex=refs.map(([title,description,url],index)=>`<div class="ref" id="sources-ref-${index+1}"><small>[${index+1}]</small><div>
 ${url?`<a href="${url}" target="_blank" rel="noopener">${title}</a>`:`<strong>${title}</strong>`}<p>${description}</p></div></div>`).join('')
