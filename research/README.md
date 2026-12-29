@@ -23,7 +23,8 @@ The evidence does not support any detection or accuracy figure for Verax.
 |---|---|
 | `report/` | The brief, the script that computes every number and figure (`analysis.py`), and the script that builds the PDF (`build_report.py`) |
 | `simulation/` | The data extracts, a notebook that redraws two charts, and the checks behind them. See `simulation/README.md` |
-| `forms-audit/` | The coding of the 15 instruction documents, with the quotation behind each answer |
+| `forms-audit/` | The 15 instruction documents, their coding with the quotation behind each answer, and the spreadsheet for the team tracker |
+| `earlier-drafts/` | Two write-ups that came before the brief |
 
 ## Rebuilding the brief
 

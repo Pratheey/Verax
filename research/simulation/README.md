@@ -22,7 +22,7 @@ The charts here and the figures in the brief use the same data and the same rule
 | `sourced_parameters.json` | Pipe friction, meter loss and fixture flow rates, each with its source. Values marked "digitized" were read off published charts. |
 
 ## evidence/
-Summaries from the checks: the overnight water-use summary, the pressure statistics for both recordings and the plumbing estimate.
+Summaries and plots from the checks: the overnight water-use summary, the pressure statistics for both recordings, the plumbing estimate, and plots of quiet and busy hours on each water main.
 
 ## code/
 - `build_utah_nights.py` rebuilds the two Utah files from the public raw data.
