@@ -23,31 +23,32 @@ const figures = {
 }
 
 const placements = {
- engagement: {
-  'Review of 30 sampling forms': ['Stakeholder ecosystem'],
-  'Interview questions': ['Customer discovery cycle'],
- },
  innovation: {
-  'Existing water monitors': ['Competitive positioning'],
+  'Novelty': ['Competitive positioning'],
+ },
+ validation: {
+  'Customer Discovery': ['Customer discovery cycle'],
  },
  business: {
-  'Utility customers': ['Value proposition canvas'],
-  'Sampling round size': ['Market opportunity'],
-  'Cost calculator': ['Unit economics'],
-  'Business model and market forces': ['Business model canvas', 'SWOT analysis', 'PESTLE analysis', 'Porter’s Five Forces'],
-  'Three-year financial scenarios': ['Three-year revenue scenarios', 'Base-case revenue and expenses'],
-  'Break-even analysis': ['Break-even model'],
-  'Utility return on investment': ['Utility economic value'],
-  'Circular operations and fleet size': ['Circular operating model', 'Equipment fleet sizing'],
-  'Market entry and milestones': ['Go-to-market funnel'],
-  'How we might use the funding': ['Funding allocation'],
-  'Risks and impact measures': ['Risk assessment matrix'],
+  'Stakeholder Analysis': ['Stakeholder ecosystem'],
+  'Value Proposition': ['Value proposition canvas'],
+  'Market Analysis': ['Market opportunity'],
+  'Revenue and Cost Per Use': ['Unit economics'],
+  'Business Model Canvas': ['Business model canvas'],
+  'SWOT Analysis': ['SWOT analysis'],
+  'PESTLE Analysis': ['PESTLE analysis'],
+  "Porter's Five Forces": ['Porter’s Five Forces'],
+  'Financial Projections': ['Three-year revenue scenarios', 'Base-case revenue and expenses'],
+  'Break-Even Analysis': ['Break-even model'],
+  'Customer Return on Investment': ['Utility economic value'],
+  'Equipment Reuse': ['Circular operating model', 'Equipment fleet sizing'],
+  'Go-to-Market Strategy': ['Go-to-market funnel'],
+  'Fundraising': ['Funding allocation'],
+  'Risk Management': ['Risk assessment matrix'],
+  'Commercial Roadmap': ['Commercial development roadmap'],
  },
  impact: {
-  'What we’ll measure': ['Sustainable development'],
- },
- roadmap: {
-  '01 · Prototype': ['Commercial development roadmap'],
+  'Sustainable Development Goals': ['Sustainable development'],
  },
 }
 

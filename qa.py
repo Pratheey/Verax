@@ -8,7 +8,9 @@ with sync_playwright() as p:
  errors=[]
  t.on("pageerror",lambda e:errors.append(str(e)))
  t.on('requestfailed',lambda r:errors.append(r.url[:80]))
- t.goto(Path(sys.argv[1] if len(sys.argv)>1 else 'dist/index.html').resolve().as_uri())
+ t.route('https://www.youtube-nocookie.com/**', lambda route: route.fulfill(body=''))
+ target=sys.argv[1] if len(sys.argv)>1 else 'dist/index.html'
+ t.goto(target if target.startswith(('http://','https://')) else Path(target).resolve().as_uri())
  t.add_script_tag(path='node_modules/axe-core/axe.min.js')
  ids=t.locator('article').evaluate_all('(a)=>a.map(x=>x.id)')
  print(ids,flush=True)
@@ -40,29 +42,25 @@ with sync_playwright() as p:
     t.locator('#volume').press('Home')
     assert '$0 revenue' in t.inner_text('#totals')
     t.locator('#volume').evaluate("x=>{x.value=1800;x.dispatchEvent(new Event('input'))}")
-   if i=='solution':
+   if i=='innovation':
     for j in range(3):
      t.locator('#parts button').nth(j).click()
      assert t.locator(f'#part{j}.selected').count()
   if w<=875:t.click('#menu')
-  t.locator('summary').first.click()
-  t.locator('#nav a[href="#problem"]').click()
-  t.wait_for_selector('#problem',state='visible')
-  t.locator('#problem sup a').first.click()
+  t.locator('#nav a[href="#innovation"]').click()
+  t.wait_for_selector('#innovation',state='visible')
+  t.locator('#innovation sup a[href="#sources-ref-4"]').first.click()
   t.wait_for_selector('#sources-ref-4',state='visible')
  print(errors,flush=True)
  assert not errors
+ assert t.locator('.plan-figure').count()==21
+ assert t.locator('iframe').count()==3
+ assert t.locator('.business-model').count()==3
+ t.evaluate("location.hash='solution-6'")
+ t.wait_for_selector('#innovation-verax-videos',state='visible')
  t.set_viewport_size({'width':1280,'height':850})
  visit('home')
- for n in range(3):
-  s=t.locator('summary').nth(n)
-  s.focus()
-  t.keyboard.press('Enter')
-  t.keyboard.press('Tab')
-  assert t.evaluate("document.activeElement.matches('nav details a')")
-  t.keyboard.press('Escape')
-  assert t.evaluate("document.activeElement.matches('summary')")
- t.locator('.play').click()
+ t.locator('header a[href="#demo"]').click()
  t.wait_for_selector('#demo',state='visible')
  t.go_back()
  t.wait_for_selector('#home',state='visible')

@@ -18,7 +18,10 @@ const views={
 export function cadRender(name,style=''){
  const [width,height,alt,caption]=views[name]
  return `<figure class="field-figure cad-render ${style}">
- <div class="field-window"><img src="assets/cad-${name}.webp" width="${width}" height="${height}" loading="lazy" alt="${alt}"></div>
+ <div class="field-window">
+ <img src="assets/cad-${name}.webp" width="${width}" height="${height}" ${style==='hero-render'?'fetchpriority="high"':'loading="lazy"'} alt="${alt}">
+ ${style==='hero-render'?'<span class="hero-indicator" aria-hidden="true"></span>':''}
+ </div>
  <figcaption>${caption}</figcaption></figure>`
 }
 

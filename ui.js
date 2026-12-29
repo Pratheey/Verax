@@ -1,5 +1,5 @@
 const get=id=>document.getElementById(id)
-const menu=get('menu'),nav=get('nav'),groups=Array.from(nav.querySelectorAll('details'))
+const menu=get('menu'),nav=get('nav')
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
 const motionEasing='cubic-bezier(.2,.8,.2,1)'
 let activePage
@@ -59,7 +59,6 @@ window.addEventListener('scroll',updateScrollEffects,{passive:true})
 window.addEventListener('resize',updateScrollEffects)
 if('ResizeObserver' in window)new ResizeObserver(updateScrollEffects).observe(get('main'))
 function closeMenus(){
- groups.forEach(d=>d.open=false)
  nav.classList.remove('show')
  menu.setAttribute('aria-expanded','false')
 }
@@ -67,12 +66,10 @@ menu.onclick=()=>{
  const open=nav.classList.toggle('show')
  menu.setAttribute('aria-expanded',open)
 }
-groups.forEach(d=>d.ontoggle=()=>{if(d.open)groups.filter(x=>x!==d).forEach(x=>x.open=false)})
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'){
-  const group=groups.find(d=>d.open)
-  if(group){group.open=false;group.querySelector('summary').focus()}
-  else if(nav.classList.contains('show')){closeMenus();menu.focus()}
+ if(e.key==='Escape' && nav.classList.contains('show')){
+  closeMenus()
+  menu.focus()
  }
 })
 document.addEventListener('click',e=>{
@@ -81,10 +78,41 @@ document.addEventListener('click',e=>{
 })
 document.addEventListener('focusin',e=>{
  if(!e.target.closest('header'))closeMenus()
- groups.forEach(d=>{if(!d.contains(e.target))d.open=false})
 })
+const legacySections={
+ problem:'innovation-scientific-background',
+ solution:'innovation-verax-v1',
+ engineering:'innovation-verax-v1',
+ engagement:'validation-customer-discovery',
+ roadmap:'business-commercial-roadmap',
+ faq:'innovation',
+ 'home-0':'home-the-problem',
+ 'home-1':'home-our-solution',
+ 'home-2':'home-our-products',
+ 'sources-0':'sources-reference-index',
+ 'sources-1':'sources-ai-use-disclosure',
+}
+
+const movedSections={
+ problem:['innovation-scientific-background','innovation-scientific-background','innovation-scientific-background','innovation-scientific-background','home-the-problem'],
+ solution:['innovation-verax-v1','innovation-verax-v1','innovation-digital-verification-record','innovation-verax-v2','innovation-digital-verification-record','innovation-verax-v2','innovation-verax-videos'],
+ demo:['demo-six-hours-at-the-spigot','demo-sample-record'],
+ engineering:['innovation-verax-v1','innovation-verax-v1','innovation-detection-algorithm','innovation-detection-algorithm','innovation-verax-v1','innovation-detection-algorithm'],
+ innovation:['innovation-novelty','innovation-digital-verification-record','innovation-intellectual-property'],
+ validation:['validation-pressure-gauge-experiments','validation-overnight-monitoring','validation-v2-testing','validation-development-progress','validation-pressure-gauge-experiments','validation-v2-testing'],
+ engagement:['validation-sampling-form-audit','validation-customer-discovery','validation-sampling-form-audit'],
+ business:['business-target-customers','business-market-analysis','business-revenue-and-cost-per-use','business-manufacturing-costs','business-fundraising','business-target-customers','business-competitive-analysis','business-business-model-canvas','business-financial-projections','business-break-even-analysis','business-customer-return-on-investment','business-equipment-reuse','business-go-to-market-strategy','business-fundraising','business-risk-management','business-competitive-analysis'],
+ impact:['impact-accessibility','impact-public-health','impact-sustainability'],
+ roadmap:['business-commercial-roadmap','validation-overnight-monitoring','business-go-to-market-strategy','business-manufacturing-costs','innovation-verax-v2'],
+ team:['team-our-story','team-meet-our-team'],
+}
+for(const [page,sections] of Object.entries(movedSections)){
+ sections.forEach((section,index)=>{legacySections[page+'-'+index]=section})
+}
+
 function route(){
- const target=get(location.hash.slice(1)) || get('home')
+ const hash=location.hash.slice(1)
+ const target=get(hash) || (Object.hasOwn(legacySections,hash) ? get(legacySections[hash]) : null) || get('home')
  if(target===get('main')){target.focus();window.scrollTo(0,0);return}
  const page=target.closest('article')||get('home')
  document.querySelectorAll('article').forEach(a=>a.hidden=a!==page)
