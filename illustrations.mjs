@@ -1,6 +1,6 @@
 const art={
  home:[
-  ['project',0,'A house at night under a full moon','The overnight window is the part of sampling a utility rarely sees.'],
+  ['project',0,'A house at night under a full moon','Six hours is a long time to keep track of water use in an entire household.'],
   ['project',4,'A hand at an outdoor spigot','V1 attaches at a compatible outdoor faucet.']
  ],
  problem:[

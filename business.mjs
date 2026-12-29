@@ -41,12 +41,12 @@ export function businessSections(table){
  const base=scenarios[1].slice(1)
  return [
  ['Customers and buyer discovery',`
- <p>Southern California utilities are our first target. Start with programs that already mail kits, serve homes with lead service lines, and have staff who can review a pressure record. Labs and kit distributors are potential partners. Smaller utilities and state programs are later prospects. Individual homeowners are outside the initial sales model.</p>
+ <p>Southern California is our starting market. We will focus on utilities that already mail kits, serve homes with lead service lines and have staff who can review monitoring records. Laboratories and kit distributors offer a way to reach more utilities. Smaller systems and state programs are later markets; our initial buyer is the utility, not the homeowner.</p>
  ${table(['Who','What they need','What to test'],['Water utility','Reliable collection information and manageable review time','Interview sampling staff about repeat collection costs and willingness to pay $45.'],['Residents','A simple setup and an accessible return process','Observe installation and recovery without staff help.'],['Labs and distributors','Traceable bottles and compatible shipping','Check kit IDs, packaging, and whether bundling adds freight.'],['Regulators and communities','Clear records and dependable monitoring','Document coverage and limits. Authorities retain responsibility for sampling decisions.'])}
- <p>The 30-utility forms audit, interviews, and usability checks are planned. Our first pilot would test whether staff use the record, how often residents return the logger, and whether pressure evidence changes follow-up.</p>`],
+ <p>Our forms audit, interviews and usability tests address different parts of the same business question. The audit examines existing documentation, interviews establish what staff need, and a pilot measures whether residents return devices and whether staff use the records.</p>`],
  ['Competition and positioning',`
  ${table(['Capability','Paper sampling kit','Household water monitor','Verax V1','Verax V2'],['Residential lead sampling','Yes','Not its primary use','Designed for the kit workflow','Designed for the kit workflow'],['Independent monitoring','Resident reports are typical','Varies by device','Proposed pressure record','Would build on V1'],['Sample-linked record','Varies by program','Not typical','Proposed kit ID match','Proposed kit ID and bottle sequence'],['Sequential collection','Manual','No','Manual','Proposed automated platform'])}
- <p>A paper kit is familiar and inexpensive. Existing meter data, staff visits, or a standard recollection may be enough in some cases. The question for Verax is whether sample-linked evidence adds enough value to justify the lease and review time.</p>`],
+ <p>Conventional kits are inexpensive and familiar. Verax builds on that strength by adding a pressure record to the existing kit rather than replacing it. This is the distinction between our product and a general-purpose water monitor: we designed it for the sampling workflow.</p>`],
  ['Business model and market forces',`
  ${table(['Business model element','V1 plan'],['Customers and value','Utilities would lease a reusable logger and get an independent pressure record tied to the sampling kit.'],['Channels and relationships','Start with direct utility pilots and training. Test distribution with labs that already ship sampling kits.'],['Activities and resources','Build and calibrate loggers, maintain firmware and records, support staff, and manage returns.'],['Partners','Potential utility, laboratory, component, and manufacturing partners.'],['Revenue and costs','$45 per event, with possible recurring agreements. Main costs include parts, handling, freight, loss, and support.'])}
  <details class="section-more"><summary>SWOT, PESTLE, and Porter’s Five Forces</summary>
@@ -55,18 +55,18 @@ export function businessSections(table){
  ${table(['Competitive force','How it affects Verax'],['Buyer power','Utilities can compare Verax with their current workflow and control procurement.'],['Supplier power','Sensor and enclosure costs depend on quotes and qualified alternatives.'],['New entrants','Standard components lower entry barriers. Validated field performance takes time.'],['Substitutes','Paper forms, staff collection, and existing meters may meet a utility’s needs.'],['Rivalry','Water-monitoring and sampling firms already serve some of the same buyers.'])}
  </details>`],
  ['Three-year financial scenarios',`
- <p>These are adoption scenarios, not contracted sales. Revenue uses ${dollars(price)} per event. The base case assumes bundled distribution at ${dollars(bundledCost)} per event and excludes fixed expenses.</p>
+ <p>We modeled three adoption scenarios at ${dollars(price)} per event. The base case uses the bundled cost of ${dollars(bundledCost)} and shows contribution before fixed expenses. The scenarios describe potential sales, not existing contracts.</p>
  ${table(['Annual revenue scenario','Year 1','Year 2','Year 3'],...scenarios.map(([name,...events])=>[name,...events.map(n=>dollars(n*price))]))}
  ${bars('Year 3 annual revenue by adoption scenario',scenarios.map(([name,,,events])=>[name,events*price]))}
  ${table(['Base case','Year 1','Year 2','Year 3'],['Events',...base.map(count)],['Revenue',...base.map(n=>dollars(n*price))],['Variable expenses',...base.map(n=>dollars(n*bundledCost))],['Contribution before fixed expenses',...base.map(n=>dollars(n*(price-bundledCost)))],['Contribution margin',...base.map(()=> '60%')])}`],
- ['Break-even analysis',`<p>Change the price, variable cost, annual volume, or fixed expenses to see how much contribution is left to cover operations.</p>
+ ['Break-even analysis',`<p>Use the calculator to explore how price, cost, sales volume and fixed expenses affect the number of sampling events we need to cover our operating costs.</p>
  ${model('break-even',[
  field('break-price','Price per event ($)',price,0,10000,.01),
  field('break-cost','Variable cost per event ($)',bundledCost,0,10000,.01),
  field('break-fixed','Annual fixed expenses ($)',29500,0,10000000),
  field('break-volume','Annual events',1800,0,1000000)
  ],'The $29,500 default is an illustrative assumption inferred from an earlier break-even estimate. It is not an approved budget.')}`],
- ['Utility return on investment',`<p>A pressure record could prevent some repeat visits, but it could also uncover issues that require more follow-up. The default scenario costs the utility more than it saves. A pilot could test higher-priority locations first and measure review time alongside repeat collection costs.</p>
+ ['Utility return on investment',`<p>Verax gives staff more information about when to follow up. Some issues may be resolved before a sample is collected, while others may require additional investigation. The calculator illustrates the value a utility would need to recover its lease cost. Our initial scenario shows why targeted deployment and measuring staff time matter.</p>
  ${model('roi',[
  field('roi-volume','Annual events',1000,0,1000000),
  field('roi-rate','Avoidable repeat rate (%)',15,0,100,.1),
@@ -76,7 +76,7 @@ export function businessSections(table){
  field('roi-lease','Verax lease per event ($)',price,0,10000,.01)
  ],'All savings inputs are hypothetical. Count other benefits only if a pilot measures them without double-counting repeat savings.')}`],
  ['Circular operations and fleet size',`
- <p>A logger would ship with the kit, record the monitoring window, and return with the sample. Staff would match the kit ID, retrieve the record, inspect and clean the unit, check it against a reference, and prepare it for reuse. Track how many devices come back and how many uses each survives.</p>
+ <p>Each logger travels with a sampling kit, records the monitoring window and returns for inspection. Staff match the kit ID, retrieve the record, clean the unit, check its calibration and prepare it for the next household. We will track returns and the number of deployments each device survives.</p>
  ${model('fleet',[
  field('fleet-volume','Annual events',1800,0,1000000),
  field('fleet-cycle','Days per deployment and return',10,1,365),
@@ -87,11 +87,11 @@ export function businessSections(table){
  ${table(['Proposed window','Work','What would justify proceeding'],['Months 0–3','Pressure trials, forms audit, and discovery','Demonstrate measurable pressure responses.'],['Months 3–6','Functional logger and timestamped records','Demonstrate continuous monitoring and readable records.'],['Months 6–12','Multi-household, durability, and usability testing','Meet predefined performance targets.'],['Months 12–18','Southern California utility pilots','Measure recovery, usability, staff value, and willingness to pay.'],['Months 18–24','Recurring agreements and lab distribution','Show repeatable operations and viable costs.'],['Months 24–36','V2 mechanical development','Validate sequential collection and sample integrity.'])}
  <p>The timing is a proposed sequence. Each stage depends on the prior milestone and available partners.</p>`],
  ['How we might use the funding',`
- <p>The earlier stage estimates sum to $84,600. The following rounded $85,000 allocation groups that target by purpose and is a separate planning proposal.</p>
+ <p>Our staged funding plan totals $84,600. The following $85,000 breakdown is an alternative way to group the same funding target by purpose. It is a planning allocation for team review, not an additional funding request.</p>
  ${bars('Proposed funding by purpose',funding.map(([name,value])=>[name,value]))}
  ${table(['Use','Proposed amount','Expected deliverable'],...funding.map(([name,value,outcome])=>[name,dollars(value),outcome]),['Total',dollars(initialFunding),'Subject to team review'])}`],
  ['Risks and impact measures',`
  ${table(['Risk','Response to test'],['Inconsistent detection','Calibrate by home and measure missed events and false flags.'],['Low willingness to pay','Test targeted use and record measured utility savings.'],['Slow procurement','Start with pilots and explore lab distribution.'],['Equipment loss and cost','Track returns and get supplier quotes before expanding.'],['Installation errors','Observe resident setup and make assisted routes available.'],['Record integrity','Test device identification and how reviewers can tell if records were changed.'],['V2 collection errors','Measure bottle volume and spill independently.'])}
- <p>We’ll track complete monitoring records, independent setup, uses per device, return rate, packaging and shipping per event, and how many utilities continue after a pilot. These measures connect the project to health, clean water, infrastructure, and responsible consumption goals.</p>`]
+ <p>We will measure complete records, independent resident setup, uses per device, return rates, packaging and shipping per event, and utility retention after pilots. These give us concrete ways to evaluate our contributions to health, clean water, infrastructure and responsible consumption.</p>`]
  ]
 }

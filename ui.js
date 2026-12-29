@@ -114,9 +114,9 @@ function options(id,select,initial=0){
  buttons[initial].click()
 }
 const descriptions=[
- 'A closed chamber carries pressure to a sensing element. The electrical output changes as the pressure rises or falls.',
- 'A controller pairs digitized readings with clock times. Local storage keeps the record available if the phone leaves.',
- 'The proposed export pairs the kit ID with the observation window, event times and any gaps. A reviewer checks it alongside the bottle labels.'
+ 'Water pressure reaches a sensing element through a closed chamber. As pressure changes, the sensor produces a corresponding change in electrical output.',
+ 'The controller converts the readings into a timed record and stores it on the device. Monitoring does not depend on a phone staying nearby.',
+ 'The record brings together the kit ID, monitoring times, pressure events and any missing readings. Staff can compare it with the labels on the returned bottles.'
 ]
 options('parts',i=>{
  get('explain').textContent=descriptions[i]
@@ -158,9 +158,9 @@ options('scenarios',i=>{
  cursor.oninput()
  get('plot').querySelector('.trace-line').classList.add('trace-enter')
  get('result').innerHTML='<h3>'+['No event flagged','Review pressure change','Incomplete coverage'][i]+'</h3>00:00 to 06:00 · '+(i===2?'320':'361')+' of 361 readings<p>'+[
- 'The trace stays near 56 psi. Small draws may go undetected. Check the collection details before interpreting the result.',
- 'At 03:00 pressure falls about 10 psi. Ask about other water use and check supply fluctuations. The fixture and cause are unknown.',
- 'The logger has no readings from 02:40 through 03:20 inclusive. We can’t account for those 41 minutes. Check device power and attachment.'
+ 'Pressure remains near 56 psi throughout the displayed interval. The record shows no detected interruption; small draws may fall below the detector’s sensitivity.',
+ 'At 03:00, pressure drops by about 10 psi. The utility now has a specific event to compare with the resident’s account and possible supply fluctuations. The cause is not identified by the trace alone.',
+ 'The record is missing 41 one-minute readings between 02:40 and 03:20, inclusive. The utility can identify the gap and check the logger’s power and attachment.'
  ][i]+'</p>Lab result pending · Custody unconfirmed · Unsigned demo'
 },1)
 const volume=get('volume'),price=get('price')
@@ -170,7 +170,7 @@ options('shipping',i=>{
   const n=Number(volume.value),p=Number(price.value),c=i?35:18
   volume.previousElementSibling.textContent='Annual sampling events · '+n.toLocaleString('en-US')
   price.previousElementSibling.textContent='Lease per event · '+dollars(p)
-  get('totals').innerHTML='<div class="bar" style="--cost:'+c/p*100+'%"></div>'+dollars(c)+' cost + '+dollars(p-c)+' contribution per event ('+Math.round(100*(p-c)/p)+'%)<h3>'+dollars(n*p)+' revenue</h3>'+dollars(n*c)+' modeled cost · '+dollars(n*(p-c))+' before fixed expenses'
+  get('totals').innerHTML='<div class="bar" style="--cost:'+c/p*100+'%"></div>'+dollars(c)+' cost + '+dollars(p-c)+' contribution per event ('+((p-c)/p).toLocaleString("en-US",{style:"percent",maximumFractionDigits:1})+')<h3>'+dollars(n*p)+' revenue</h3>'+dollars(n*c)+' modeled cost · '+dollars(n*(p-c))+' before fixed expenses'
  }
  volume.oninput()
 })
