@@ -1,0 +1,18 @@
+{
+  "_note": "Sensor-only model for a SIMULATION. Values tagged source=datasheet are from MS5837-30BA datasheet REV C2 12/2019 (mirror copy). Others are calculations or assumptions; see tags.",
+  "sample_rate_hz": {"value": 10, "tag": "recommendation; sensor allows up to ~54 Hz P+T at OSR 4096 (calculation from tc max 9.04 ms)"},
+  "osr": {"value": 4096, "tag": "datasheet C2 command table lists OSR 256..4096 only"},
+  "noise_sd_per_sample_mbar": {"value": 0.28, "psi": 0.00406, "tag": "datasheet p3 'Resolution RMS' typ, VDD=3 V, 25 C; white/independent assumed"},
+  "noise_sd_alt_osr8192_mbar": {"value": 0.20, "psi": 0.00290, "tag": "datasheet p3; OSR 8192 command not listed in C2 Figure 1"},
+  "noise_sensitivity_case_multiplier": {"value": 2.0, "tag": "assumption: no max noise spec, no spec at VDD<3 V"},
+  "quantization_step_mbar": {"value": 0.1, "psi": 0.00145, "tag": "datasheet p11 integer formula (P in 0.1 mbar units); datasheet text also says '0.25mbar resolution'"},
+  "pressure_only_conversion_ms_max": {"value": 9.04, "tag": "datasheet p2"},
+  "device_offset_mbar": {"distribution": "constant per device, within +/-75 (0-6 bar abs, 0..45 C) or +/-100 (6-20 bar abs)", "psi": "+/-1.09 or +/-1.45", "tag": "datasheet p3, version -26, 'with autozero at one pressure point'"},
+  "thermal_drift_mbar_per_degC_cooling": {"typical": 0.9, "range_typical": [0.4, 1.2], "pessimistic": 3.75, "psi_per_degC_typical": 0.013, "psi_per_degC_pessimistic": 0.054,
+     "tag": "typical = chart reading p5 (6 bar curve, 0..30 C, +/-3 mbar reading error); pessimistic = calculation from spec bands; sign: reading rises as sensor cools (typical curve)"},
+  "supply_drift_mbar_per_volt": {"value": -22, "tag": "eyeball reading of chart p5 (typical); zero if supply is regulated; datasheet max +/-75 mbar over 1.5..3.6 V"},
+  "long_term_drift_mbar_per_year": {"value": 30, "per_10h_mbar": 0.034, "tag": "datasheet p3 typ; 10 h value is linear proration (calculation)"},
+  "barometric_passthrough": {"value": "1:1 (absolute sensor)", "tag": "inference: Pmin = 0 bar; Blue Robotics library subtracts 101300 Pa; magnitude of weather change not sourced here"},
+  "range_bar_abs": {"operating_max": 30, "overpressure_max": 50, "tag": "datasheet p2-3; overpressure per ISO 6425 with ramp >= 60 s"},
+  "flash_bytes": {"value": 2097152, "tag": "Seeed wiki '2MB onboard Flash'; Zephyr DTS size = <16777216> bits"}
+}

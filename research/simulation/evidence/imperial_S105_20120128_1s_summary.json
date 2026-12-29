@@ -1,0 +1,326 @@
+{
+ "dataset": "imperial_S105_20120128_1s",
+ "n_seconds": 86400,
+ "whole_hours": 24,
+ "fs_native_hz": NaN,
+ "fs_used_for_transients_hz": 1.0,
+ "night_definition": "00:00-05:00 UTC",
+ "level_whole": {
+  "hours": 24.0,
+  "mean_psi": 73.7994723214899,
+  "sd_native_psi": NaN,
+  "sd_1Hz_psi": 3.8093593070786333,
+  "sd_0p2Hz_psi": 3.704953418356656,
+  "median_within5min_sd_1Hz_psi": 1.151732801012936,
+  "median_within5min_sd_0p2Hz_psi": 0.864387724197977,
+  "median_within1s_sd_native_psi": NaN
+ },
+ "level_night": {
+  "hours": 5.0,
+  "mean_psi": 78.19061003275057,
+  "sd_native_psi": NaN,
+  "sd_1Hz_psi": 2.618521442012109,
+  "sd_0p2Hz_psi": 2.509859483287081,
+  "median_within5min_sd_1Hz_psi": 1.1454347146405146,
+  "median_within5min_sd_0p2Hz_psi": 0.8805017581671251,
+  "median_within1s_sd_native_psi": NaN
+ },
+ "drift_5min_mean_range_per_hour_whole": {
+  "n_hours": 24,
+  "median_psi": 1.446799782462655,
+  "p90_psi": 3.067045361208258,
+  "max_psi": 6.779402295508675,
+  "min_psi": 0.5696115430386754,
+  "max_change_between_consecutive_5min_means_psi": 6.367011660462012
+ },
+ "drift_5min_mean_range_per_hour_night": {
+  "n_hours": 5,
+  "median_psi": 3.02582563606866,
+  "p90_psi": 5.5155821233068085,
+  "max_psi": 6.779402295508675,
+  "min_psi": 0.9437605611659876,
+  "max_change_between_consecutive_5min_means_psi": 6.367011660462012
+ },
+ "hourly_mean_min_max_psi": [
+  68.29483020674856,
+  80.28001562872645
+ ],
+ "sustained_changes": {
+  "fall_loose_0.1psi": {
+   "events_total": 134,
+   "per_hour_whole": 5.583333333333333,
+   "events_night": 60,
+   "per_hour_night": 12.0,
+   "pct_seconds_flagged": 35.7349537037037
+  },
+  "fall_sustained_0.1psi": {
+   "events_total": 537,
+   "per_hour_whole": 22.375,
+   "events_night": 117,
+   "per_hour_night": 23.4,
+   "pct_seconds_flagged": 15.722222222222221
+  },
+  "fall_strict_0.1psi": {
+   "events_total": 265,
+   "per_hour_whole": 11.041666666666666,
+   "events_night": 58,
+   "per_hour_night": 11.6,
+   "pct_seconds_flagged": 1.6053240740740742
+  },
+  "rise_loose_0.1psi": {
+   "events_total": 132,
+   "per_hour_whole": 5.5,
+   "events_night": 51,
+   "per_hour_night": 10.2,
+   "pct_seconds_flagged": 35.49074074074074
+  },
+  "rise_sustained_0.1psi": {
+   "events_total": 560,
+   "per_hour_whole": 23.333333333333332,
+   "events_night": 122,
+   "per_hour_night": 24.4,
+   "pct_seconds_flagged": 14.883101851851851
+  },
+  "rise_strict_0.1psi": {
+   "events_total": 268,
+   "per_hour_whole": 11.166666666666666,
+   "events_night": 54,
+   "per_hour_night": 10.8,
+   "pct_seconds_flagged": 1.6134259259259258
+  },
+  "fall_loose_0.2psi": {
+   "events_total": 289,
+   "per_hour_whole": 12.041666666666666,
+   "events_night": 89,
+   "per_hour_night": 17.8,
+   "pct_seconds_flagged": 24.18402777777778
+  },
+  "fall_sustained_0.2psi": {
+   "events_total": 497,
+   "per_hour_whole": 20.708333333333332,
+   "events_night": 94,
+   "per_hour_night": 18.8,
+   "pct_seconds_flagged": 9.452546296296296
+  },
+  "fall_strict_0.2psi": {
+   "events_total": 153,
+   "per_hour_whole": 6.375,
+   "events_night": 32,
+   "per_hour_night": 6.4,
+   "pct_seconds_flagged": 0.8125
+  },
+  "rise_loose_0.2psi": {
+   "events_total": 308,
+   "per_hour_whole": 12.833333333333334,
+   "events_night": 94,
+   "per_hour_night": 18.8,
+   "pct_seconds_flagged": 23.716435185185187
+  },
+  "rise_sustained_0.2psi": {
+   "events_total": 479,
+   "per_hour_whole": 19.958333333333332,
+   "events_night": 88,
+   "per_hour_night": 17.6,
+   "pct_seconds_flagged": 8.175925925925926
+  },
+  "rise_strict_0.2psi": {
+   "events_total": 144,
+   "per_hour_whole": 6.0,
+   "events_night": 27,
+   "per_hour_night": 5.4,
+   "pct_seconds_flagged": 0.7534722222222222
+  },
+  "fall_loose_0.5psi": {
+   "events_total": 385,
+   "per_hour_whole": 16.041666666666668,
+   "events_night": 49,
+   "per_hour_night": 9.8,
+   "pct_seconds_flagged": 7.484953703703703
+  },
+  "fall_sustained_0.5psi": {
+   "events_total": 238,
+   "per_hour_whole": 9.916666666666666,
+   "events_night": 32,
+   "per_hour_night": 6.4,
+   "pct_seconds_flagged": 2.747685185185185
+  },
+  "fall_strict_0.5psi": {
+   "events_total": 20,
+   "per_hour_whole": 0.8333333333333334,
+   "events_night": 4,
+   "per_hour_night": 0.8,
+   "pct_seconds_flagged": 0.15393518518518517
+  },
+  "rise_loose_0.5psi": {
+   "events_total": 406,
+   "per_hour_whole": 16.916666666666668,
+   "events_night": 47,
+   "per_hour_night": 9.4,
+   "pct_seconds_flagged": 7.037037037037037
+  },
+  "rise_sustained_0.5psi": {
+   "events_total": 236,
+   "per_hour_whole": 9.833333333333334,
+   "events_night": 34,
+   "per_hour_night": 6.8,
+   "pct_seconds_flagged": 1.6666666666666667
+  },
+  "rise_strict_0.5psi": {
+   "events_total": 19,
+   "per_hour_whole": 0.7916666666666666,
+   "events_night": 6,
+   "per_hour_night": 1.2,
+   "pct_seconds_flagged": 0.1574074074074074
+  },
+  "fall_loose_1.0psi": {
+   "events_total": 214,
+   "per_hour_whole": 8.916666666666666,
+   "events_night": 39,
+   "per_hour_night": 7.8,
+   "pct_seconds_flagged": 3.2025462962962963
+  },
+  "fall_sustained_1.0psi": {
+   "events_total": 200,
+   "per_hour_whole": 8.333333333333334,
+   "events_night": 28,
+   "per_hour_night": 5.6,
+   "pct_seconds_flagged": 0.7002314814814815
+  },
+  "fall_strict_1.0psi": {
+   "events_total": 2,
+   "per_hour_whole": 0.08333333333333333,
+   "events_night": 2,
+   "per_hour_night": 0.4,
+   "pct_seconds_flagged": 0.0775462962962963
+  },
+  "rise_loose_1.0psi": {
+   "events_total": 202,
+   "per_hour_whole": 8.416666666666666,
+   "events_night": 30,
+   "per_hour_night": 6.0,
+   "pct_seconds_flagged": 3.002314814814815
+  },
+  "rise_sustained_1.0psi": {
+   "events_total": 196,
+   "per_hour_whole": 8.166666666666666,
+   "events_night": 28,
+   "per_hour_night": 5.6,
+   "pct_seconds_flagged": 0.5196759259259259
+  },
+  "rise_strict_1.0psi": {
+   "events_total": 3,
+   "per_hour_whole": 0.125,
+   "events_night": 3,
+   "per_hour_night": 0.6,
+   "pct_seconds_flagged": 0.0625
+  }
+ },
+ "six_hour_windows_sliding_10min": {
+  "fall_sustained_0.1psi": {
+   "n_windows": 109,
+   "pct_windows_with_zero_events": 0.0,
+   "min_events": 119,
+   "median_events": 135.0,
+   "max_events": 143,
+   "events_in_each_23h_to_05h_UTC_window": []
+  },
+  "fall_strict_0.1psi": {
+   "n_windows": 109,
+   "pct_windows_with_zero_events": 0.0,
+   "min_events": 51,
+   "median_events": 69.0,
+   "max_events": 84,
+   "events_in_each_23h_to_05h_UTC_window": []
+  },
+  "fall_sustained_0.2psi": {
+   "n_windows": 109,
+   "pct_windows_with_zero_events": 0.0,
+   "min_events": 113,
+   "median_events": 128.0,
+   "max_events": 138,
+   "events_in_each_23h_to_05h_UTC_window": []
+  },
+  "fall_strict_0.2psi": {
+   "n_windows": 109,
+   "pct_windows_with_zero_events": 0.0,
+   "min_events": 28,
+   "median_events": 41.0,
+   "max_events": 48,
+   "events_in_each_23h_to_05h_UTC_window": []
+  },
+  "fall_sustained_0.5psi": {
+   "n_windows": 109,
+   "pct_windows_with_zero_events": 0.0,
+   "min_events": 43,
+   "median_events": 69.0,
+   "max_events": 87,
+   "events_in_each_23h_to_05h_UTC_window": []
+  },
+  "fall_strict_0.5psi": {
+   "n_windows": 109,
+   "pct_windows_with_zero_events": 0.0,
+   "min_events": 3,
+   "median_events": 5.0,
+   "max_events": 9,
+   "events_in_each_23h_to_05h_UTC_window": []
+  },
+  "fall_sustained_1.0psi": {
+   "n_windows": 109,
+   "pct_windows_with_zero_events": 0.0,
+   "min_events": 29,
+   "median_events": 62.0,
+   "max_events": 80,
+   "events_in_each_23h_to_05h_UTC_window": []
+  },
+  "fall_strict_1.0psi": {
+   "n_windows": 109,
+   "pct_windows_with_zero_events": 85.3211009174312,
+   "min_events": 0,
+   "median_events": 0.0,
+   "max_events": 2,
+   "events_in_each_23h_to_05h_UTC_window": []
+  }
+ },
+ "A_minus_B_percentiles_psi": {
+  "0.01": -7.4078457379403595,
+  "0.1": -4.322385660343368,
+  "1": -3.6498021579122435,
+  "5": -0.6606468965765089,
+  "50": 0.0002417295627878957,
+  "95": 0.6172564399894398,
+  "99": 3.9091054604784587,
+  "99.9": 4.743954766990237,
+  "99.99": 5.387606141358303
+ },
+ "A_minus_B_percentiles_psi_night": {
+  "0.01": -8.222812691070775,
+  "0.1": -5.5475798656088395,
+  "1": -3.4797744176313015,
+  "5": -0.4501125334270149,
+  "50": 0.009427452983800322,
+  "95": 0.47914425398440785,
+  "99": 3.5658881572850327,
+  "99.9": 4.939646693157945,
+  "99.99": 7.82754136787297
+ },
+ "short_transients": {
+  "whole": {
+   "per_second_peak_to_peak_native_psi": {
+    "median": 0.4496169877999989,
+    "p95": 2.393122676999994,
+    "p99": 4.844260449199993,
+    "p99_9": 7.396924637999996,
+    "max": 42.77162893619999
+   }
+  },
+  "night": {
+   "per_second_peak_to_peak_native_psi": {
+    "median": 0.2610679283999957,
+    "p95": 1.6099188918000067,
+    "p99": 3.727759942075943,
+    "p99_9": 7.512969332173801,
+    "max": 42.77162893619999
+   }
+  }
+ }
+}

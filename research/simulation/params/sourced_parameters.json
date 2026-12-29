@@ -1,0 +1,32 @@
+{
+ "_note": "Inputs for a SIMULATION only. 'digitized' = read off a published chart/figure by script or eye (uncertainty given). Nothing here is a measurement of the team's device.",
+ "pipe_friction_psi_per_100ft": {
+  "copper_type_L_3/4in": {"1gpm":0.199,"2gpm":0.664,"2.5gpm":0.98,"3gpm":1.33,"4gpm":2.16,"5gpm":3.15,"10gpm":10.6,"fit":"0.199*Q^1.726","src":"NYC Plumbing Code 2022 App. E Fig. E103.3(3), digitized +/-8%","url":"https://www.nyc.gov/assets/buildings/codes-pdf/cons_codes_2022/2022PC_AppendixE_WaterPipingWBwm.pdf"},
+  "copper_type_L_1in": {"2gpm":0.186,"2.5gpm":0.272,"3gpm":0.373,"4gpm":0.619,"5gpm":0.909,"10gpm":2.92,"fit":"0.0568*Q^1.711","src":"same figure, digitized"},
+  "copper_type_L_1/2in": {"1gpm":1.2,"2gpm":3.9,"3gpm":7.97,"5gpm":18.0,"src":"same figure, digitized"},
+  "PEX_3/4in_60F": {"0.5gpm":0.111,"1gpm":0.373,"2gpm":1.25,"2.5gpm":1.85,"3gpm":2.54,"5gpm":6.2,"fit":"0.373*Q^1.747","src":"2021 Seattle Plumbing Code App. I (IAPMO IS 31) Fig. 3, digitized +/-10%","url":"https://www.seattle.gov/documents/departments/sdci/codes/plumbingcode/2021seattleplumbingcode.pdf"},
+  "PEX_1in_60F": {"1gpm":0.111,"2gpm":0.376,"3gpm":0.766,"5gpm":1.88,"src":"same figure, digitized"},
+  "PEX_3/4in_120F_table": {"2.2gpm":1.26,"src":"same doc, App. I Table 2: 0.0126 psi/ft at 2 ft/s"},
+  "hazen_williams_C140_3/4in_ID0.785": {"1gpm":0.156,"2.5gpm":0.85,"3gpm":1.19,"5gpm":3.07,"10gpm":11.1,"note":"computed; under-predicts chart by 12-27% below 3 gpm; invalid in laminar range (<~0.65 gpm in 3/4in)"}
+ },
+ "meter_loss_psi": {
+  "multijet_5/8in": {"4gpm":0.25,"8gpm":1.0,"10gpm":1.9,"fit":"0.0156*Q^2 (my fit, extrapolated below 4 gpm)","src":"Seattle Public Utilities 'Water Meter Specifications, Updated: 10/17/2023'","url":"https://www.seattle.gov/utilities/construction-resources/water"},
+  "disk_5/8in": {"5.4gpm":1.15,"7.9gpm":2.5,"14.7gpm":8.5,"fit":"0.0395*Q^2 (my fit, chart starts at 1 psi; below ~5 gpm is extrapolation)","src":"2021 Seattle Plumbing Code App. A Chart A 102.2 (p.197), digitized"},
+  "disk_3/4in": {"8.0gpm":1.15,"11.8gpm":2.5,"21.8gpm":8.5,"fit":"0.0179*Q^2","src":"same chart"},
+  "measured_inlet_section_Italy": {"R_s2_per_m5":4.035e7,"equiv_psi_per_gpm2":0.2284,"dH_m_at_3Lmin":0.10,"dH_m_at_12Lmin":1.61,"src":"Marsili et al. 2024 p.4978 (meter + ~4 m DN20 PE service line between sections A and B)","url":"https://sfera.unife.it/retrieve/30e9fdcf-f3c0-435b-8e16-c641b406af52/s11269-024-03898-6.pdf"}
+ },
+ "fixture_flow_gpm": {
+  "toilet_tank_refill_design": 3.0, "shower_design": 2.0, "lavatory_design": 1.5, "kitchen_faucet_design": 2.2, "clothes_washer_design": 3.5, "dishwasher_design": 1.3, "bathtub_design": 5.5,
+  "src_design": "2021 Seattle Plumbing Code App. M Table M 102.1 (p.223); NYC PC 2022 Table 604.3 gives WC tank 3 gpm, shower 2, lavatory 1.5, sink 2.2, dishwasher 2.75, sillcock 5",
+  "showerhead_standard": 2.5, "showerhead_watersense_max": 2.0, "lav_faucet_standard": 2.2, "lav_faucet_watersense_max": 1.5, "toilet_gal_per_flush_watersense": 1.28, "toilet_gal_per_flush_federal": 1.6,
+  "src_epa": "https://www.epa.gov/watersense/showerheads ; /bathroom-faucets ; /residential-toilets",
+  "drip_1_per_s": 0.0057, "leak_50gal_per_day": 0.035, "src_leak": "https://www.epa.gov/watersense/fix-leak-week (3,000 gal/yr; 50 gal/day) converted by me"
+ },
+ "measured_pressure_changes": {
+  "marsili2023_table1_at_meter_m": {"cols":["dh_plus_close","dh_minus_open","dh_stabilized","distance_m"],"T1_balltap":[67.9,23.1,15.6,1],"T2":[11.3,7.4,0.9,23],"F1_toilet":[5.2,6.1,1.0,23],"T3":[3.9,3.1,0.4,30],"T4":[3.9,4.7,0.7,30],"F2_toilet":[3.2,5.2,0.8,30],"T5":[2.8,4.4,0.5,33],"T6":[3.4,5.6,2.1,38],"T7":[4.7,7.8,2.3,38],"S1_shower":[4.8,7.1,1.8,38],"sampling_Hz":500,"static_head_m":30,"url":"https://sfera.unife.it/retrieve/76953ee8-ecbf-4f5f-bd25-134efc699520/2023_AQUA_Marsili.pdf"},
+  "uw_figure_readings_psi_stabilized_drop": {"HydroSense_Fig2_kitchen_faucet":1.6,"HydroSense_Fig6_faucet":3.1,"HydroSense_Fig6_toilet":1.2,"HydroSense_Fig6_tub":6.8,"PMC2012_Fig16_H1_shower":1.0,"PMC2012_Fig16_H1_toilet":3.0,"PMC2012_Fig16_H1_faucet":3.4,"Longitudinal_Fig1_H2_kitchen_sink":3.4,"Longitudinal_Fig1_H2_toilet_compound":12.6,"Longitudinal_Fig5a_H2_bath_sink":5.5,"Longitudinal_Fig5c_H3_toilet":26,"note":"my readings off figures, +/-20%; flows not stated"},
+  "external_no_use_changes": {"marsili2024_fig2_steps_m":[-3.5,3.7],"marsili2024_quiet_ripple_m":0.3,"marsili2023_fig6_night_ripple_m":0.2,"marsili2023_fig6_night_drift_m_per_h":0.7,"marsili2023_fig6_day_spikes_m":"+/-2 to 6","note":"my readings off figures"}
+ },
+ "uw_detection_thresholds": {"derivative_psi_per_s_at_45psi":2,"window_range_psi_at_45psi":1,"window_s":1,"sampling_Hz":[1000,500],"src":"HydroSense p.240; PMC2012 p.92; Longitudinal p.56"},
+ "uw_unknown_transients_per_day": {"H1":1.6,"H2":2.4,"H3":6.1,"A1":9.4,"A2":2.6,"src":"Longitudinal Table 2 (unknown events / days of data), computed by me"}
+}
