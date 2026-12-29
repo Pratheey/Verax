@@ -1092,7 +1092,6 @@ footer nav { display:flex;flex-wrap:wrap;gap:12px 24px; }
  to { opacity:1;transform:none; }
 }
 #home .hero .banner-copy .hero-subtitle { font-weight:800;color:#244db5; }
-.home-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap">
@@ -1101,40 +1100,64 @@ footer nav { display:flex;flex-wrap:wrap;gap:12px 24px; }
 <a class="outline" href="#demo">Try simulation <span aria-hidden="true">↗</span></a><button id="menu" aria-expanded="false" aria-controls="nav">Menu</button></div></header>
 <main id="main" tabindex="-1"><article id="home"><div class="chapter-banner hero"><div class="wrap banner-inner">
 <div class="banner-copy"><h1>Verax</h1><div class="banner-line" aria-hidden="true"><span></span><img src="assets/mark.svg" width="44" height="38" alt=""></div><p class="hero-subtitle">Residential Lead Sampling Verification</p>
-<p>A laboratory can measure lead in drinking water down to parts per billion. But how does it know what happened in the six hours before the sample was collected?</p>
-<p>Verax is a reusable monitoring device designed to help water utilities answer that question.</p>
 <div class="actions"><a class="action" href="#innovation">Explore Our Innovation <span>→</span></a><a class="play" href="#innovation-verax-videos"><b>▷</b> Watch Our Video</a></div></div>
 <figure class="hero-render">
 <img src="assets/logger-drawing.webp" width="1536" height="1024" fetchpriority="high" alt="Illustrated Verax pressure logger connected to an outdoor faucet">
 <span class="hero-indicator" aria-hidden="true"></span>
 </figure></div></div><div class="wrap body"><div class="reading">
-<section id="home-the-problem"><h2>The Problem</h2><div class="section-content">
-<p>Before collecting a residential lead sample, residents must leave water stagnant in their plumbing for at least six hours under applicable sampling requirements.</p>
-<p>Imagine a family of five preparing for a lead test. One person is responsible for collecting the sample, but any of the five could use water during the night. Something as simple as flushing a toilet could interrupt stagnation without the person collecting the sample ever knowing.</p>
-<p>Traditional sampling forms give utilities limited information about these events.</p>
-<dl class="business-overview home-metrics"><div><dt>Minimum stagnation period</dt><dd>6 hours  <sup><a href="#sources-ref-2" aria-label="Reference 2">[2]</a></sup></dd></div><div><dt>Updated EPA lead action level</dt><dd>10 ppb  <sup><a href="#sources-ref-2" aria-label="Reference 2">[2]</a></sup> <sup><a href="#sources-ref-3" aria-label="Reference 3">[3]</a></sup></dd></div></dl>
- <div class="tracebox"><div class="label">Illustrative pressure trace</div><div id="mini"></div><p>A pressure change gives the reviewer a time to investigate.</p></div><details class="section-more"><summary>See the overnight illustration</summary><figure class="field-figure night-art">
- <div class="field-window"><div class="field-ink" data-sheet="project" role="img" aria-label="A house at night under a full moon" style="--field-art:var(--field-project);background-position:0% 0%"></div></div>
- <figcaption>Six hours is a long time to keep track of water use in an entire household.</figcaption>
- </figure></details></div></section><section id="home-our-solution"><h2>Our Solution</h2><div class="section-content">
-<p>Verax attaches to an outdoor faucet and records household water pressure throughout stagnation. Changes in pressure can indicate that water has been used elsewhere in the house.</p>
-<p>Our proposed algorithm is designed to identify potential interruptions and document them in a digital record associated with the lead sample.</p>
-<div class="product-story"><figure class="field-figure product-drawing">
- <div class="field-window"><div class="field-ink" data-sheet="project" role="img" aria-label="A hand at an outdoor spigot" style="--field-art:var(--field-project);background-position:50% 50%"></div></div>
- <figcaption>V1 attaches at a compatible outdoor faucet.</figcaption>
- </figure>
- <div class="product-stages">
- <a class="" href="#innovation-verax-v1"><strong>Installation</strong><span>Attach Verax to a compatible outdoor faucet. No permanent plumbing modifications are required.</span></a>
- <a class="" href="#innovation-detection-algorithm"><strong>Monitoring</strong><span>Leave the device connected throughout the stagnation period.</span></a>
- <a class="" href="#demo"><strong>Verification</strong><span>The utility receives a timestamped monitoring record associated with the collected sample.</span></a>
- </div></div></div></section><section id="home-our-products"><h2>Our Products</h2><div class="section-content">
+<section id="home-introduction"><h2>Introduction</h2><div class="section-content">
+<p>Water utilities across the United States regularly collect residential drinking water samples to monitor lead concentrations. These samples help utilities identify potential sources of lead exposure and make decisions about drinking water infrastructure.</p>
+<p>However, the reliability of a lead test depends on more than the accuracy of the laboratory. It also depends on how the water sample was collected.</p>
+<p>With Verax, we're addressing an overlooked part of residential lead testing: the sampling process itself.</p>
+</div></section><section id="home-residential-lead-testing"><h2>Residential Lead Testing</h2><div class="section-content">
+<p>In many residential lead monitoring programs, utilities provide homeowners with collection bottles, instructions and a sampling form. From that point on, the responsibility of collecting the sample correctly falls largely on the resident.</p>
+<h3>01 | Stagnation</h3>
+<p>The resident must ensure that water remains stagnant in their plumbing for at least six hours under applicable sampling requirements.</p>
+<h3>02 | Collection</h3>
+<p>The resident collects the required volumes of water in the correct sequence, following the utility's instructions.</p>
+<h3>03 | Certification</h3>
+<p>The resident documents the sampling conditions and certifies that the instructions were followed.</p>
+<h3>04 | Laboratory Analysis</h3>
+<p>The collected samples are returned for laboratory analysis, where their lead concentrations are measured.</p>
+</div></section><section id="home-the-problem"><h2>The Problem</h2><div class="section-content">
+<p>Imagine a family of five preparing for a residential lead test. One person is responsible for collecting the sample, but any of the five could interrupt stagnation.</p>
+<p>If someone flushes a toilet at three in the morning, the person collecting the sample at six may have no idea that water was used during the night.</p>
+<p>When we began researching residential lead testing, we found this particularly surprising. Laboratories can measure lead concentrations down to parts per billion, yet utilities often have little independent information about what happened in the hours before collection.</p>
+<p>Even a resident who believes they've followed every instruction could unknowingly submit a sample collected under incorrect conditions.</p>
+</div></section><section id="home-our-solution"><h2>Our Solution</h2><div class="section-content">
+<p>Verax is a reusable monitoring device that attaches to an outdoor faucet and records household water pressure throughout the stagnation period.</p>
+<p>When someone uses water inside the house, it can produce a measurable change in pressure. Our detection algorithm is designed to identify these changes and document potential interruptions.</p>
+<p>Each monitoring session is associated with a unique sample ID, allowing utilities to review the conditions before collection alongside the laboratory results.</p>
+<h3>Attach</h3>
+<p>Connect Verax to a compatible outdoor faucet without permanently modifying the household's plumbing.</p>
+<h3>Monitor</h3>
+<p>Record household water pressure throughout the required stagnation period.</p>
+<h3>Verify</h3>
+<p>Generate a digital verification record documenting potential water-use events, monitoring duration and data completeness.</p>
+</div></section><section id="home-our-products"><h2>Our Products</h2><div class="section-content">
 <h3>Verax V1</h3>
-<p>A reusable pressure logger with water-use detection software and a digital verification record.</p>
+<p><strong>Stagnation Verification</strong></p>
+<p>Our first-generation product consists of a reusable pressure logger, a household water-use detection algorithm and a tamper-evident digital verification record.</p>
+<p>V1 gives utilities additional information about what happened before a residential lead sample was collected.</p>
+<a class="action" href="#innovation-verax-v1">Explore V1 <span>→</span></a>
 <h3>Verax V2</h3>
-<p>An automated sampling system that builds on V1 by documenting the volume and sequence of water collected.</p>
-<div class="actions"><a class="action" href="#innovation-verax-v1">Explore V1 <span>→</span></a><a class="action" href="#innovation-verax-v2">Explore V2 <span>→</span></a></div></div></section><section id="home-our-mission"><h2>Our Mission</h2><div class="section-content">
-<p>We want utilities to have better information about how residential lead samples are collected without making the process significantly more difficult for residents.</p>
-<p>Developed by Team Verax for the 2026–2027 Conrad Challenge.</p>
+<p><strong>Automated Sample Collection</strong></p>
+<p>Our second-generation product extends Verax to the collection process itself. A motorized platform moves collection bottles beneath a running faucet, while load cells measure the volume of water collected.</p>
+<p>Water flows directly from the faucet into the bottles, without passing through additional tubing or valves.</p>
+<p>V2 is our next stage of product development.</p>
+<a class="action" href="#innovation-verax-v2">Explore V2 <span>→</span></a>
+<figure class="field-figure cad-render ">
+ <div class="field-window"><img src="assets/cad-hero.webp" width="1600" height="1600" loading="lazy" alt="Three-quarter view of the white Verax V1 logger with a blue swivel ring and green recording indicator"></div>
+ <figcaption>Verax V1 enclosure and recording indicator.</figcaption></figure></div></section><section id="home-equipment-reuse"><h2>Equipment Reuse</h2><div class="section-content">
+<p>We designed Verax to work alongside the sampling kits utilities already distribute. Once a resident completes their sampling procedure, the device can be returned, inspected and distributed to another household.</p>
+<p>This allows utilities to monitor multiple households using the same equipment without requiring residents to purchase their own devices.</p>
+</div></section><section id="home-our-research"><h2>Our Research</h2><div class="section-content">
+<p>Our research examines whether indoor water use can be detected from an outdoor faucet, how utilities currently document residential sampling conditions and how Verax could improve the process.</p>
+<a class="action" href="#validation">View Our Research <span>→</span></a>
+</div></section><section id="home-team-verax"><h2>Team Verax</h2><div class="section-content">
+<p>We are four high school students from Fullerton, California, developing Verax for the 2026–2027 Conrad Challenge.</p>
+<p>Our project began with a question we encountered while researching residential lead testing: how can someone collecting a water sample know what happened throughout their entire household during the preceding six hours?</p>
+<a class="action" href="#team">Meet Our Team <span>→</span></a>
 </div></section>
 <div class="chapter-next"><a class="action" href="#innovation">Next · Innovation <span>→</span></a></div></div></div></article><article id="innovation" class="wiki-chapter" hidden>
  <div class="chapter-rail"><nav class="contents" aria-label="On this page"><h2>On this page</h2><ol>
@@ -2087,7 +2110,6 @@ function trace(mode,position){
  (position!==undefined?'<path d="M'+x+' 26v148" stroke="var(--cobalt)" stroke-width="2"/>':'')+
  '<g fill="var(--muted)" font-size="18"><text x="20" y="21">56 psi</text><text x="20" y="201">00:00</text><text x="290" y="201" text-anchor="middle">03:00</text><text x="560" y="201" text-anchor="end">06:00</text></g></svg>'
 }
-get('mini').innerHTML=trace(1)
 const cursor=get('cursor')
 options('scenarios',i=>{
  cursor.value=180
