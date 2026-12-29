@@ -1,23 +1,63 @@
 export const siteCopy = {
  home: [
+  ['Introduction', `
+<p>Water utilities across the United States regularly collect residential drinking water samples to monitor lead concentrations. These samples help utilities identify potential sources of lead exposure and make decisions about drinking water infrastructure.</p>
+<p>However, the reliability of a lead test depends on more than the accuracy of the laboratory. It also depends on how the water sample was collected.</p>
+<p>With Verax, we're addressing an overlooked part of residential lead testing: the sampling process itself.</p>
+`],
+  ['Residential Lead Testing', `
+<p>In many residential lead monitoring programs, utilities provide homeowners with collection bottles, instructions and a sampling form. From that point on, the responsibility of collecting the sample correctly falls largely on the resident.</p>
+<h3>01 | Stagnation</h3>
+<p>The resident must ensure that water remains stagnant in their plumbing for at least six hours under applicable sampling requirements.</p>
+<h3>02 | Collection</h3>
+<p>The resident collects the required volumes of water in the correct sequence, following the utility's instructions.</p>
+<h3>03 | Certification</h3>
+<p>The resident documents the sampling conditions and certifies that the instructions were followed.</p>
+<h3>04 | Laboratory Analysis</h3>
+<p>The collected samples are returned for laboratory analysis, where their lead concentrations are measured.</p>
+`],
   ['The Problem', `
-<p>Before collecting a residential lead sample, residents must leave water stagnant in their plumbing for at least six hours under applicable sampling requirements.</p>
-<p>Imagine a family of five preparing for a lead test. One person is responsible for collecting the sample, but any of the five could use water during the night. Something as simple as flushing a toilet could interrupt stagnation without the person collecting the sample ever knowing.</p>
-<p>Traditional sampling forms give utilities limited information about these events.</p>
+<p>Imagine a family of five preparing for a residential lead test. One person is responsible for collecting the sample, but any of the five could interrupt stagnation.</p>
+<p>If someone flushes a toilet at three in the morning, the person collecting the sample at six may have no idea that water was used during the night.</p>
+<p>When we began researching residential lead testing, we found this particularly surprising. Laboratories can measure lead concentrations down to parts per billion, yet utilities often have little independent information about what happened in the hours before collection.</p>
+<p>Even a resident who believes they've followed every instruction could unknowingly submit a sample collected under incorrect conditions.</p>
 `],
   ['Our Solution', `
-<p>Verax attaches to an outdoor faucet and records household water pressure throughout stagnation. Changes in pressure can indicate that water has been used elsewhere in the house.</p>
-<p>Our proposed algorithm is designed to identify potential interruptions and document them in a digital record associated with the lead sample.</p>
+<p>Verax is a reusable monitoring device that attaches to an outdoor faucet and records household water pressure throughout the stagnation period.</p>
+<p>When someone uses water inside the house, it can produce a measurable change in pressure. Our detection algorithm is designed to identify these changes and document potential interruptions.</p>
+<p>Each monitoring session is associated with a unique sample ID, allowing utilities to review the conditions before collection alongside the laboratory results.</p>
+<h3>Attach</h3>
+<p>Connect Verax to a compatible outdoor faucet without permanently modifying the household's plumbing.</p>
+<h3>Monitor</h3>
+<p>Record household water pressure throughout the required stagnation period.</p>
+<h3>Verify</h3>
+<p>Generate a digital verification record documenting potential water-use events, monitoring duration and data completeness.</p>
 `],
   ['Our Products', `
 <h3>Verax V1</h3>
-<p>A reusable pressure logger with water-use detection software and a digital verification record.</p>
+<p><strong>Stagnation Verification</strong></p>
+<p>Our first-generation product consists of a reusable pressure logger, a household water-use detection algorithm and a tamper-evident digital verification record.</p>
+<p>V1 gives utilities additional information about what happened before a residential lead sample was collected.</p>
+<a class="action" href="#innovation-verax-v1">Explore V1 <span>→</span></a>
 <h3>Verax V2</h3>
-<p>An automated sampling system that builds on V1 by documenting the volume and sequence of water collected.</p>
+<p><strong>Automated Sample Collection</strong></p>
+<p>Our second-generation product extends Verax to the collection process itself. A motorized platform moves collection bottles beneath a running faucet, while load cells measure the volume of water collected.</p>
+<p>Water flows directly from the faucet into the bottles, without passing through additional tubing or valves.</p>
+<p>V2 is our next stage of product development.</p>
+<a class="action" href="#innovation-verax-v2">Explore V2 <span>→</span></a>
 `],
-  ['Our Mission', `
-<p>We want utilities to have better information about how residential lead samples are collected without making the process significantly more difficult for residents.</p>
-<p>Developed by Team Verax for the 2026–2027 Conrad Challenge.</p>
+  ['Equipment Reuse', `
+<p>We designed Verax to work alongside the sampling kits utilities already distribute. Once a resident completes their sampling procedure, the device can be returned, inspected and distributed to another household.</p>
+<p>This allows utilities to monitor multiple households using the same equipment without requiring residents to purchase their own devices.</p>
+`],
+  ['Our Research', `
+<p>Our research examines whether indoor water use can be detected from an outdoor faucet, how utilities currently document residential sampling conditions and how Verax could improve the process.</p>
+<a class="action" href="#validation">View Our Research <span>→</span></a>
+`],
+  ['Team Verax', `
+<p>We are four high school students from Fullerton, California, developing Verax for the 2026–2027 Conrad Challenge.</p>
+<p>Our project began with a question we encountered while researching residential lead testing: how can someone collecting a water sample know what happened throughout their entire household during the preceding six hours?</p>
+<a class="action" href="#team">Meet Our Team <span>→</span></a>
 `]
  ],
  innovation: [

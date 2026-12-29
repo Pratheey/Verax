@@ -173,7 +173,6 @@ function trace(mode,position){
  (position!==undefined?'<path d="M'+x+' 26v148" stroke="var(--cobalt)" stroke-width="2"/>':'')+
  '<g fill="var(--muted)" font-size="18"><text x="20" y="21">56 psi</text><text x="20" y="201">00:00</text><text x="290" y="201" text-anchor="middle">03:00</text><text x="560" y="201" text-anchor="end">06:00</text></g></svg>'
 }
-get('mini').innerHTML=trace(1)
 const cursor=get('cursor')
 options('scenarios',i=>{
  cursor.value=180

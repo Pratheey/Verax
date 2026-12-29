@@ -108,21 +108,11 @@ const business=sections('business',{
  'Fundraising':`<p>The figure uses a separate allocation of the rounded target by purpose.${cite(14)}</p>`+businessCharts.funding
 })
 const homeSections=sections('home',{
- 'The Problem':`<dl class="business-overview home-metrics"><div><dt>Minimum stagnation period</dt><dd>6 hours ${cite(2)}</dd></div><div><dt>Updated EPA lead action level</dt><dd>10 ppb ${cite(2,3)}</dd></div></dl>
- <div class="tracebox">${label('Illustrative pressure trace')}<div id="mini"></div><p>A pressure change gives the reviewer a time to investigate.</p></div>`+gallery('See the overnight illustration',illustration('home',0,'night-art')),
- 'Our Solution':`<div class="product-story">${illustration('home',1,'product-drawing')}
- <div class="product-stages">
- ${link('innovation-verax-v1','<strong>Installation</strong><span>Attach Verax to a compatible outdoor faucet. No permanent plumbing modifications are required.</span>')}
- ${link('innovation-detection-algorithm','<strong>Monitoring</strong><span>Leave the device connected throughout the stagnation period.</span>')}
- ${link('demo','<strong>Verification</strong><span>The utility receives a timestamped monitoring record associated with the collected sample.</span>')}
- </div></div>`,
- 'Our Products':`<div class="actions">${action('innovation-verax-v1','Explore V1')}${action('innovation-verax-v2','Explore V2')}</div>`
+ 'Our Products':cadRender('hero')
 })
 
 const home=`<article id="home"><div class="chapter-banner hero"><div class="wrap banner-inner">
 <div class="banner-copy"><h1>Verax</h1>${bannerLine}<p class="hero-subtitle">Residential Lead Sampling Verification</p>
-<p>A laboratory can measure lead in drinking water down to parts per billion. But how does it know what happened in the six hours before the sample was collected?</p>
-<p>Verax is a reusable monitoring device designed to help water utilities answer that question.</p>
 <div class="actions">${action('innovation','Explore Our Innovation')}${link('innovation-verax-videos','<b>▷</b> Watch Our Video','play')}</div></div>
 <figure class="hero-render">
 <img src="assets/logger-drawing.webp" width="1536" height="1024" fetchpriority="high" alt="Illustrated Verax pressure logger connected to an outdoor faucet">

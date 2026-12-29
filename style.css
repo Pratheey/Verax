@@ -1084,4 +1084,3 @@ footer nav { display:flex;flex-wrap:wrap;gap:12px 24px; }
  to { opacity:1;transform:none; }
 }
 #home .hero .banner-copy .hero-subtitle { font-weight:800;color:#244db5; }
-.home-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
