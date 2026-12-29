@@ -807,11 +807,14 @@ footer nav { display:flex;flex-wrap:wrap;gap:12px 24px; }
  padding:clamp(13px,2vw,24px);
 }
 .team-profile-body p { margin:0;line-height:1.55; }
-.team-profile-art {
- aspect-ratio:1;
+.team-profile-photo {
+ display:block;
+ width:100%;
+ aspect-ratio:4/5;
+ object-fit:cover;
+ object-position:center 31%;
  border:1px solid #b6cbee;
  border-radius:12px 4px 12px 4px;
- background:#e9f2ff url(assets/team-role-drawings.webp) var(--plate-x) var(--plate-y)/200% 200% no-repeat;
 }
 .team-notes { margin-top:24px; }
 @media (prefers-reduced-motion:no-preference) {
@@ -820,7 +823,7 @@ footer nav { display:flex;flex-wrap:wrap;gap:12px 24px; }
 }
 @media (max-width:1050px) and (min-width:876px) {
  .team-profile-body { grid-template-columns:minmax(0,1fr);align-items:start; }
- .team-profile-art { width:88px; }
+ .team-profile-photo { width:112px; }
 }
 @media (max-width:620px) {
  .team-grid { grid-template-columns:minmax(0,1fr); }
@@ -996,4 +999,76 @@ footer nav { display:flex;flex-wrap:wrap;gap:12px 24px; }
  .technical-flow { grid-auto-flow:row;grid-template-columns:minmax(0,1fr);gap:18px; }
  .technical-flow li:not(:last-child)::after { top:100%;left:calc(50% - 5px);translate:0;rotate:90deg; }
  .technical-branches { grid-template-columns:minmax(0,1fr); }
+}
+
+.video-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px; }
+.video-card { min-width:0;border:1px solid #a6bbdf;border-radius:6px;background:#f1f6ff;overflow:hidden; }
+.video-frame { aspect-ratio:16/9;background:var(--night); }
+.video-frame iframe { display:block;width:100%;height:100%;border:0; }
+.video-card a { display:block;padding:10px 14px;color:var(--cobalt);font-weight:700; }
+.video-card a:hover { text-decoration:underline; }
+
+.cad-render { width:min(100%,900px);margin-inline:auto; }
+.cad-render.cover-art { width:min(100%,480px); }
+.cad-render img { display:block;width:100%;height:auto; }
+.cad-pair { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start; }
+.cad-pair .cad-render { width:min(100%,440px); }
+@media (max-width:500px) {
+ .cad-pair { grid-template-columns:minmax(0,1fr);gap:0; }
+}
+
+.business-overview,.business-model output dl {
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+ margin:0 0 22px;
+}
+.business-overview div,.business-model output dl div {
+ padding:12px 14px;
+ background:#f8fbff;
+ border:1px solid #a6bbdf;
+ border-top:3px solid var(--cobalt);
+}
+.business-overview dt,.business-model dt { font-size:14px;color:#344b72; }
+.business-overview dd,.business-model dd {
+ margin:4px 0 0;
+ color:var(--night);
+ font:800 clamp(19px,2.5vw,32px)/1.2 var(--display);
+ overflow-wrap:anywhere;
+}
+.business-chart { margin:20px 0;border:1px solid #a6bbdf;background:#f8fbff; }
+.business-chart figcaption { margin:0 0 14px;font-weight:750; }
+.business-chart ul { display:grid;gap:10px;list-style:none;margin:0;padding:0; }
+.business-chart li { display:grid;grid-template-columns:minmax(0,1fr) minmax(48px,1.2fr) auto;gap:10px;align-items:center;font-size:14px; }
+.business-bar { display:block;height:10px;background:#dbe9fc;border-radius:3px; }
+.business-bar i { display:block;width:var(--bar);height:100%;border-radius:3px;background:var(--cobalt); }
+.model-inputs { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px; }
+.model-inputs input { width:100%;height:auto;padding:8px 10px;border:1px solid #819cc8;border-radius:4px;font:inherit;color:var(--ink); }
+.business-model output { display:block;margin:10px 0 0; }
+.business-model .outline { width:fit-content; }
+.business-model > p { margin-top:13px; }
+@media(max-width:500px) {
+ .model-inputs { grid-template-columns:minmax(0,1fr); }
+ .business-chart li { grid-template-columns:minmax(0,1fr) auto;gap:3px 8px; }
+ .business-chart strong { grid-area:1 / 2; }
+ .business-bar { grid-column:1 / -1; }
+}
+
+.plan-figure {
+ margin: 24px 0;
+ border: 1px solid var(--rule);
+ background: #fff;
+}
+.plan-figure a { display: block; }
+.plan-figure img {
+ display: block;
+ width: 100%;
+ height: auto;
+}
+.plan-figure figcaption {
+ padding: 12px 16px;
+ border-top: 1px solid var(--rule);
+ background: var(--canvas);
+ color: var(--ink);
+ font-size: .9rem;
 }

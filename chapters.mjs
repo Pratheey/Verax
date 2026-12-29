@@ -1,5 +1,8 @@
-import { pressurePath, electronics, sampler, sampleLink, trialSetup, enclosure } from "./technical.mjs"
-import { illustration, exploded } from "./illustrations.mjs"
+import { planFigures } from "./plan-figures.mjs"
+import { businessOverview, businessSections } from "./business.mjs"
+import { cadRender, cadPair, cadAlternate } from "./cad-renders.mjs"
+import { pressurePath, electronics, sampler, sampleLink, trialSetup } from "./technical.mjs"
+import { illustration } from "./illustrations.mjs"
 import {panel as figure} from "./evidence.mjs"
 export const mark='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 38"><path fill="#244DB5" d="M0 1h11l10 17-5.5 9zM33 1h11L22 38l-5-9z"/></svg>'
 const groups={
@@ -36,8 +39,13 @@ const contents=(id,sections)=>`<nav class="contents" aria-label="On this page"><
 ${sections.map(([h],i)=>`<li>${link(id+'-'+i,h)}</li>`).join('')}</ol></nav>`
 const illustrationSection={problem:2,solution:-1,engineering:-1,innovation:-1,engagement:0,business:2,impact:2,roadmap:2,team:0,faq:3}
 const technicalSections={
- engineering:{0:pressurePath,1:exploded+electronics},
- solution:{3:sampler},
+ engineering:{
+  0:cadRender('section-labeled')+cadAlternate('section','See the unlabeled section')+pressurePath,
+  1:cadRender('exploded-labeled')+cadAlternate('exploded','See the unlabeled exploded view')+electronics,
+  4:cadPair('top','side')
+ },
+ solution:{0:cadPair('front','back'),1:cadRender('spigot')+cadRender('states'),3:sampler},
+ business:{2:cadRender('kit')},
  innovation:{1:sampleLink},
  validation:{0:trialSetup}
 }
@@ -45,8 +53,15 @@ const sectionArt=(id,index)=>technicalSections[id]?.[index] ?? (
  id!=='home' && index===(illustrationSection[id] ?? 1) ? illustration(id,1,'reading-art') : ''
 )
 const chapter=(id,sections,next)=>`<div class="wrap body"><div class="reading">
-${sections.map(([h,c],i)=>`<section id="${id}-${i}"><h2>${h}</h2><div class="section-content">${c}${sectionArt(id,i)}</div></section>`).join('')}
+${sections.map(([h,c],i)=>`<section id="${id}-${i}"><h2>${h}</h2><div class="section-content">${c}${planFigures(id,h)}${sectionArt(id,i)}</div></section>`).join('')}
 ${next?`<div class="chapter-next">${action(next,'Next · '+names[next])}</div>`:''}</div></div>`
+const videoIds=['qFbyP5zd8VU','EWrx_7wa5bg','BSZM3HeR4yk']
+const projectVideos=`<div class="video-grid">
+${videoIds.map((id,index)=>`<div class="video-card">
+<div class="video-frame"><iframe title="Verax video ${index+1}" src="https://www.youtube-nocookie.com/embed/${id}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+<a href="https://youtu.be/${id}">Watch video ${index+1} on YouTube</a>
+</div>`).join('')}
+</div>`
 const additionalSections={
  problem:[
   ['Why utilities sample at the tap',`<p>Water can leave a treatment plant with little lead and pick it up farther down the line. A sample from a kitchen tap tells the utility what reached that address, including the effect of the service line and the plumbing in the home.${cite(1,4)}</p>`],
@@ -55,7 +70,8 @@ const additionalSections={
  solution:[
   ['What goes in the record',`<p>A proposed record ties together the kit ID, logger ID, start and end times, baseline pressure, possible events, and gaps in the data. V2 would add the order, collection time, and measured volume of each bottle.</p>
   ${table(['Record status','What it means'],['No detected interruption','The recorder covered the monitoring window and found no event.'],['Review pressure','A pressure change is worth checking against the collection record.'],['Incomplete','Missing readings or another recording issue prevent a full assessment.'])}`],
-  ['The plan for five bottles',`<p>In V2, the resident opens the faucet and a moving platform positions each bottle under the stream. The system would weigh each bottle and subtract its empty weight to estimate volume. We plan to test an initial target within 2% of one liter, along with spill and bottle identification during each switch.${cite(13)}</p>`]
+  ['The plan for five bottles',`<p>In V2, the resident opens the faucet and a moving platform positions each bottle under the stream. The system would weigh each bottle and subtract its empty weight to estimate volume. We plan to test an initial target within 2% of one liter, along with spill and bottle identification during each switch.${cite(13)}</p>`],
+  ['Verax videos',projectVideos]
  ],
  engineering:[
   ['Preliminary hardware specifications',`<p>These are proposed specifications. The trials will help us choose the sampling rate, and the data transfer method is still open.${cite(13)}</p>
@@ -78,7 +94,7 @@ const additionalSections={
  ]
 }
 const bannerLine=' <div class="banner-line" aria-hidden="true"><span></span><img src="assets/mark.svg" width="44" height="38" alt=""></div>'
-const coverArt={engineering:enclosure,innovation:illustration("solution",0,"cover-art"),solution:illustration("solution",1,"cover-art")}
+const coverArt={innovation:cadRender("desk","cover-art"),solution:cadRender("hero","cover-art"),demo:cadRender("night","cover-art")}
 const page=(id,lead,sections,next)=>{
  const allSections=[...sections,...(additionalSections[id] ?? [])]
  return `<article id="${id}" class="wiki-chapter" hidden>
@@ -100,16 +116,16 @@ ${[['solution','Attach it','The closed sensor connects to a compatible outdoor f
 ['demo','Review the record','The utility can match the trace and any gaps to the kit ID.']].map(([id,title,description])=>link(id,`<strong>${title}</strong><span>${description}</span>`)).join('')}
 </div></div>`
 const teamProfiles=[
- ['Zaid Anees','Research & writing','Zaid develops the scientific rationale, reviews lead sampling forms, and brings the team’s findings into the Innovation Brief.'],
- ['Pratheek Danam','Business & website','Pratheek works on the market estimates and cost model, plans the website, and helps write the presentation script.'],
- ['Ismail Churaev','Testing & utility research','Ismail works on the pressure gauge studies, explores what utilities need from the logger, and helps review sampling forms.'],
- ['Anish Madishetty','CAD & animation','Anish develops the CAD illustrations and creates animations and videos that explain how Verax is designed to work.']
+ ['Zaid Anees','zaid-anees','Research & writing','Zaid develops the scientific rationale, reviews lead sampling forms, and brings the team’s findings into the Innovation Brief.'],
+ ['Pratheek Danam','pratheek-danam','Business & website','Pratheek works on the market estimates and cost model, plans the website, and helps write the presentation script.'],
+ ['Ismail Churaev','ismail-churaev','Testing & utility research','Ismail works on the pressure gauge studies, explores what utilities need from the logger, and helps review sampling forms.'],
+ ['Anish Madishetty','anish-madishetty','CAD & animation','Anish develops the CAD illustrations and creates animations and videos that explain how Verax is designed to work.']
 ]
 const teamGrid=`<ul class="team-grid" role="list">
-${teamProfiles.map(([name,role,bio],index)=>`<li class="team-profile">
+${teamProfiles.map(([name,portrait,role,bio])=>`<li class="team-profile">
 <div class="team-profile-heading"><h3>${name}</h3><p>${role}</p></div>
 <div class="team-profile-body">
-<div class="team-profile-art" aria-hidden="true" style="--plate-x:${(index%2)*100}%;--plate-y:${Math.floor(index/2)*100}%"></div>
+<img class="team-profile-photo" src="assets/team-${portrait}.webp" loading="lazy" alt="">
 <p>${bio}</p>
 </div></li>`).join('')}
 </ul>`
@@ -130,7 +146,7 @@ ${chapter('home',[
 ['Water use before sampling',`<div class="home-columns"><div>${illustration('home',0,'night-art')}<p>Say someone flushes a toilet overnight. That can change which water ends up in the morning sample. The lab can measure the lead in the bottle, but the result leaves the utility with a question about what happened before the sample was taken.${cite(2)}</p>${link('problem','Why stagnation matters →','more')}</div>
 <div class="tracebox">${label('Illustrative pressure trace')}<div id="mini"></div><p>A pressure change gives us a time to investigate. It can’t tell us which pipe the water moved through.</p></div></div>`],
 ['A pressure record for each sample',`<p>The resident still fills the kit. Our V1 design adds an overnight pressure history to the sample ID the utility already uses.</p>
-${productStory}`],
+${productStory}${link('solution-6','Watch the videos','more')}`],
 ['Reusing the logger',`<p>We designed the logger for reuse across homes. If it ships with the bottles, the utility could spend less on shipping and follow up while the night is still fresh in the resident’s mind.</p>${link('business','Explore the economics →','more')} &nbsp; ${link('impact','What we’ll measure →','more')}`]
 ])}
 <section class="project-map wrap" aria-labelledby="project-map-title">
@@ -164,7 +180,7 @@ page('demo','Pick a scenario and see what the logger would show before a 6 a.m. 
 ['Sample record',`<div class="record">${label('Simulation &nbsp; / &nbsp; VX-0042')}<div id="result" aria-live="polite"></div></div><p>This example uses scripted events and one-minute display intervals. It doesn’t run a trained detector, verify a signature or make a sampling decision. In practice the utility would review any flag alongside the resident’s report.${cite(2,13)}</p>`]
 ],'validation')+
 page('engineering',`A toilet refilling might leave a clear dip in pressure. A glass of water from the fridge is smaller and might be harder to catch.${cite(13)}`,[
-['01 · Pressure path',`<p>We chose a closed connection because continuously drawing water to monitor stagnation would defeat the purpose. A hose-thread adapter would couple an outdoor spigot to a pressure transducer. The logger sits away from the kitchen sample stream, but its wetted parts still connect to drinking water.</p><p>Our candidate 0–100 psi sensor must resolve small changes and withstand expected pressures. Before use, we need to check the actual range, transient loads, gasket fit, contact materials, backflow requirements and possible leaks. A site without a suitable connection needs another workflow.</p>${figure('cad','V1 assembly, connector fit and enclosure cross-section · CAD review pending')}`],
+['01 · Pressure path',`<p>We chose a closed connection because continuously drawing water to monitor stagnation would defeat the purpose. A hose-thread adapter would couple an outdoor spigot to a pressure transducer. The logger sits away from the kitchen sample stream, but its wetted parts still connect to drinking water.</p><p>Our candidate 0–100 psi sensor must resolve small changes and withstand expected pressures. Before use, we need to check the actual range, transient loads, gasket fit, contact materials, backflow requirements and possible leaks. A site without a suitable connection needs another workflow.</p>`],
 ['02 · Electronics and firmware',`${table(['Candidate part','Why we chose it','Check before assembly'],['Analog sensor + ADS1115','Digitize small voltage changes.','Match input limits and supply rails.'],['ESP32 Feather V2','Buffer readings locally outdoors.','Measure power draw and storage with timestamps.'],['PCF8523 clock','Keep time during an outage.','Measure drift against a reference.'],['Battery + enclosure','Target eight hours without mains power.','Test seals, temperature, charging and strain relief.'])}
 <p>Our working enclosure is 100 × 68 × 36 mm. The board, wiring, battery and fitting still need a physical fit check. We’ll compare candidate sampling rates against short events before fixing one. Higher rates use more storage and power.${cite(13,14)}</p>`],
 ['03 · Event detection',`<p>A single pressure threshold would assume the same baseline in every home. Instead we plan to estimate local pressure and its usual spread during a quiet interval. We’ll compare the magnitude, duration and slope of each departure with independently timed draws.</p><p>Firmware would first check timestamps, sensor range and continuity. Then it would group nearby changes into candidate events. We’ll choose thresholds on development homes and freeze them before testing new homes. We need separate counts for missed draws and false alarms.</p>`],
@@ -189,7 +205,7 @@ page('engagement',`Residents, utility staff and lab staff all handle the kit. We
 ${figure('feedback','Interview and expert notes · consent, observation, design change and follow-up')}<p>We have no interview outcomes to report yet. Our decision to separate the sampler from V1 came from our own design review. We can evaluate the pressure record while the bottle-change mechanism is still being developed.</p>`]
 ],'impact')+
 page('business',`The utility that runs the sampling round would pay $45 per household sampling event under our proposal. That covers the logger and its pressure record. The $45 doesn’t cover lab analysis.${cite(14)}`,[
-['Utility customers',`<p>A monitoring coordinator has to match returned kits to homes, follow up on unusual collections and answer questions about the results. We’d start with Southern California utilities that already send out kits. We want to learn how much time a record saves and how often it changes a decision.</p><p>Suppose repeating a collection costs $100. A $45 lease would have to prevent 45 repeats per 100 events to pay for itself through that saving alone. We have no evidence that happens. A pilot needs to measure the value of documentation, staff time and better follow-up as well.</p>`],
+['Utility customers',`${businessOverview}<p>A monitoring coordinator has to match returned kits to homes, follow up on unusual collections and answer questions about the results. We’d start with Southern California utilities that already send out kits. We want to learn how much time a record saves and how often it changes a decision.</p><p>Suppose repeating a collection costs $100. A $45 lease would have to prevent 45 repeats per 100 events to pay for itself through that saving alone. We have no evidence that happens. A pilot needs to measure the value of documentation, staff time and better follow-up as well.</p>`],
 ['Sampling round size',`<p>We used EPA system counts by population and service line status, multiplied by homes per round and modeled monitoring frequency. One household counts once even if the lab analyzes two bottles. These scenarios use older inventory data and assume every eligible event could use a logger.${cite(2,12,14)}</p>
 ${table(['Market scenario','Events per year','At $45 per event'],['US first year · TAM','≈450,000','≈$20.25M'],['US if all qualify for reduced triennial monitoring','≈170,000','≈$7.65M'],['Initial segment · SAM','≈180,000','≈$8.1M'],['Year three goal · SOM','1,800','$81,000'])}<p>Our initial segment assumes about 1,400 systems serving over 10,000 people with known lead lines and two rounds a year. Compare it with the first-year national case. The smaller national scenario assumes a different schedule. Our goal equals 15 systems sampling 60 homes twice each, roughly 1% of the initial segment. We have no contracted volume.</p>`],
 ['Cost calculator',`<p>How much would it cost to ship the logger with the bottles? Compare that with sending it in its own box. Both estimates cover the modeled cost of using V1 once.</p>
@@ -201,7 +217,7 @@ ${table(['Market scenario','Events per year','At $45 per event'],['US first year
 ['Estimated cost per logger',`${table(['Pilot components','Estimated cost'],['Pressure sensor and adapter','$80.95'],['Controller and converter','$34.90'],['Clock, cell, boost supply and battery','$24.80'],['Case, seal and hardware','$15.45'],['One logger, parts only','$156.10'])}
 <p>Our standalone estimate includes about $17 round-trip shipping, $3.33 for ten minutes of handling at $20 per hour, $7.81 for a 5% loss allowance, $3.90 for wear over 40 uses and roughly $3 for labels, seals, battery wear and support. Bundling assumes no extra freight. We need real package weights and return rates to test that assumption.${cite(14)}</p><p>At scale we’d test a molded case and a lower-cost sensor against the same pressure reference. Assembly labor, tooling, certification, rejected units and servicing need vendor quotes before we can price production.</p>${figure('cost','Supplier quotes, assembly yield, measured lifetime and final per-use costs')}`],
 ['Funding and distribution',`<p>We’re targeting about $85,000 for V1 in stages. Our working budgets are $3,300 for six loggers, multi-home tests and IP advice, $14,300 for a 30-logger pilot covering 120 events, then $67,000 for a larger build, tooling and certification. The total is $84,600 before rounding.${cite(14)}</p><details class="section-more"><summary>Keep reading</summary><p>We’ll pursue student innovation grants first, then a paid utility pilot. If returns, reliability and staff adoption justify expansion, we’ll approach environmental labs about distributing loggers with their kits. No partners or funding are confirmed.</p></details>`]
-],'roadmap')+
+,...businessSections(table)],'roadmap')+
 page('impact',`What happens if you rent or can’t get to an outdoor faucet? A logger that only works for homeowners with an accessible faucet could leave out households the utility needs to reach.`,[
 ['Participation',`<p>Renters may have no access to a spigot. In a building with shared plumbing, another apartment could trigger a flag. We would track which sites are excluded, offer utility-assisted setup, translated paper instructions and a phone-free return path, and preserve conventional collection for households that can’t use the logger.</p>`],
 ['Public health and privacy',`<p>The record could give staff something to check when a lab result looks unusual. A quiet trace says nothing about whether water is safe. A flagged trace should never be used to dismiss a high lead result or blame a resident.${cite(1,2)}</p><details class="section-more"><summary>Keep reading</summary><p>Pressure events could reveal household routines. We propose using kit IDs instead of names, leaving the address key with the utility, limiting access and agreeing on a short retention period before any residential study.</p></details>`],

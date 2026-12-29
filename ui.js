@@ -174,4 +174,49 @@ options('shipping',i=>{
  }
  volume.oninput()
 })
+const modelCurrency=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2})
+const modelCount=new Intl.NumberFormat('en-US')
+const businessCalculations={
+ 'break-even':([price,cost,fixed,events])=>{
+  const contributionCents=Math.round(price*100)-Math.round(cost*100)
+  const breakEven=contributionCents>0 ? modelCount.format(Math.ceil(fixed*100/contributionCents))+' events' : 'No break-even at this price'
+  return [
+   ['Break-even volume',breakEven],
+   ['Annual operating result',modelCurrency.format(events*contributionCents/100-fixed)],
+   ['Annual revenue',modelCurrency.format(events*price)],
+   ['Annual expenses',modelCurrency.format(events*cost+fixed)]
+  ]
+ },
+ roi:([events,repeatRate,repeatCost,prevented,other,price])=>{
+  const savings=events*(repeatRate/100)*(prevented/100)*repeatCost+other
+  const expense=events*price
+  const benefit=savings-expense
+  return [
+   ['Potential annual savings',modelCurrency.format(savings)],
+   ['Annual Verax expense',modelCurrency.format(expense)],
+   ['Net financial benefit',modelCurrency.format(benefit)],
+   ['Estimated ROI',expense>0 ? (100*benefit/expense).toFixed(1)+'%' : 'Not defined at zero cost']
+  ]
+ },
+ fleet:([events,cycle,utilization,cost])=>{
+  const units=Math.ceil(events*cycle*100/(365*utilization))
+  return [['Required devices',modelCount.format(units)],['Fleet component cost',modelCurrency.format(units*cost)]]
+ }
+}
+document.querySelectorAll('.business-model').forEach(form=>{
+ const inputs=[...form.querySelectorAll('input')]
+ const output=form.querySelector('output')
+ const render=()=>{
+  if(inputs.some(input=>!input.validity.valid)){
+   output.textContent='Enter a number within the allowed range for each field.'
+   return
+  }
+  const values=businessCalculations[form.dataset.model](inputs.map(input=>input.valueAsNumber))
+  output.innerHTML='<dl>'+values.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join('')+'</dl>'
+ }
+ form.addEventListener('submit',event=>event.preventDefault())
+ form.addEventListener('input',render)
+ form.addEventListener('reset',()=>requestAnimationFrame(render))
+ render()
+})
 route()

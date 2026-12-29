@@ -52,8 +52,3 @@ export const trialSetup=diagram('trial-setup',steps([
  ['Quiet baseline','Observe pressure for ten minutes','water'],
  ['Timed fixture draw','Compare starting pressure with the lowest reading','board']
 ]), 'Planned gauge trial. Separate quiet intervals help distinguish fixture events from ordinary supply fluctuations.')
-
-export const enclosure=`<figure class="field-figure cover-art technical-cover">
-<div class="field-window"><img src="assets/logger-cutaway.webp" width="1672" height="941" alt="Color concept drawing of the Verax logger with its cover lifted, showing the inlet fitting and electronics"></div>
-<figcaption>V1 enclosure study. The sensor, electronics and battery are shown conceptually. Component locations and wires are illustrative. The enclosure still needs a fit check.</figcaption>
-</figure>`
