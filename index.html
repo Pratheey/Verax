@@ -856,20 +856,24 @@ footer nav { display:flex;flex-wrap:wrap;gap:12px 24px; }
  box-shadow:7px 8px 0 #b6cbee;
 }
 .hero-render img { display:block;width:100%;height:auto; }
-.hero-render .field-window { position:relative; }
 .hero-indicator {
  position:absolute;
- inset:0;
- background:radial-gradient(ellipse at 44% 60.5%,#a4ffad80,transparent 12%);
- mix-blend-mode:screen;
+ left:68.2%;
+ top:67.8%;
+ width:1.55%;
+ aspect-ratio:1;
+ translate:-50% -50%;
+ border-radius:50%;
+ background:#ff9438;
+ box-shadow:0 0 12px 3px #ff8c3e;
  opacity:0;
  pointer-events:none;
 }
 @media (prefers-reduced-motion:no-preference) {
  .scene-playing .hero-render { animation:cover-settle 850ms var(--motion-easing) both; }
- .scene-playing .hero-indicator { animation:logger-beat 1.5s ease-in-out 900ms 3; }
+ .scene-playing .hero-indicator { animation:logger-beat 1.3s ease-in-out 900ms 3; }
  .cad-render.in-view .field-window { animation:cad-reveal 780ms var(--motion-easing) both; }
- .cad-render.in-view:not(.hero-render) img { animation:cad-settle 880ms var(--motion-easing) both; }
+ .cad-render.in-view img { animation:cad-settle 880ms var(--motion-easing) both; }
 }
 @keyframes logger-beat {
  0%,60%,100% { opacity:0; }
@@ -1100,11 +1104,10 @@ footer nav { display:flex;flex-wrap:wrap;gap:12px 24px; }
 <p>A laboratory can measure lead in drinking water down to parts per billion. But how does it know what happened in the six hours before the sample was collected?</p>
 <p>Verax is a reusable monitoring device designed to help water utilities answer that question.</p>
 <div class="actions"><a class="action" href="#innovation">Explore Our Innovation <span>→</span></a><a class="play" href="#innovation-verax-videos"><b>▷</b> Watch Our Video</a></div></div>
-<figure class="field-figure cad-render hero-render">
- <div class="field-window">
- <img src="assets/cad-hero.webp" width="1600" height="1600" fetchpriority="high" alt="Three-quarter view of the white Verax V1 logger with a blue swivel ring and green recording indicator"><span class="hero-indicator" aria-hidden="true"></span>
- </div>
- <figcaption>Verax V1 enclosure and recording indicator.</figcaption></figure></div></div><div class="wrap body"><div class="reading">
+<figure class="hero-render">
+<img src="assets/logger-drawing.webp" width="1536" height="1024" fetchpriority="high" alt="Illustrated Verax pressure logger connected to an outdoor faucet">
+<span class="hero-indicator" aria-hidden="true"></span>
+</figure></div></div><div class="wrap body"><div class="reading">
 <section id="home-the-problem"><h2>The Problem</h2><div class="section-content">
 <p>Before collecting a residential lead sample, residents must leave water stagnant in their plumbing for at least six hours under applicable sampling requirements.</p>
 <p>Imagine a family of five preparing for a lead test. One person is responsible for collecting the sample, but any of the five could use water during the night. Something as simple as flushing a toilet could interrupt stagnation without the person collecting the sample ever knowing.</p>
@@ -1129,9 +1132,7 @@ footer nav { display:flex;flex-wrap:wrap;gap:12px 24px; }
 <p>A reusable pressure logger with water-use detection software and a digital verification record.</p>
 <h3>Verax V2</h3>
 <p>An automated sampling system that builds on V1 by documenting the volume and sequence of water collected.</p>
-<details class="section-more"><summary>See the original Verax illustration</summary><figure class="field-figure">
- <div class="field-window"><img src="assets/logger-drawing.webp" width="1536" height="1024" loading="lazy" alt="Illustrated Verax pressure logger connected to an outdoor faucet"></div>
- <figcaption>Earlier Verax logger concept.</figcaption></figure></details><div class="actions"><a class="action" href="#innovation-verax-v1">Explore V1 <span>→</span></a><a class="action" href="#innovation-verax-v2">Explore V2 <span>→</span></a></div></div></section><section id="home-our-mission"><h2>Our Mission</h2><div class="section-content">
+<div class="actions"><a class="action" href="#innovation-verax-v1">Explore V1 <span>→</span></a><a class="action" href="#innovation-verax-v2">Explore V2 <span>→</span></a></div></div></section><section id="home-our-mission"><h2>Our Mission</h2><div class="section-content">
 <p>We want utilities to have better information about how residential lead samples are collected without making the process significantly more difficult for residents.</p>
 <p>Developed by Team Verax for the 2026–2027 Conrad Challenge.</p>
 </div></section>
@@ -1140,9 +1141,7 @@ footer nav { display:flex;flex-wrap:wrap;gap:12px 24px; }
 <li><a class="" href="#innovation-scientific-background">Scientific Background</a></li><li><a class="" href="#innovation-product-development">Product Development</a></li><li><a class="" href="#innovation-verax-v1">Verax V1</a></li><li><a class="" href="#innovation-detection-algorithm">Detection Algorithm</a></li><li><a class="" href="#innovation-digital-verification-record">Digital Verification Record</a></li><li><a class="" href="#innovation-interactive-simulator">Interactive Simulator</a></li><li><a class="" href="#innovation-verax-v2">Verax V2</a></li><li><a class="" href="#innovation-novelty">Novelty</a></li><li><a class="" href="#innovation-intellectual-property">Intellectual Property</a></li><li><a class="" href="#innovation-verax-videos">Verax videos</a></li></ol></nav></div>
  <div class="chapter-main"><div class="chapter-banner intro"><div class="wrap banner-inner"><div class="banner-copy">
  <h1>Our Innovation</h1><div class="banner-line" aria-hidden="true"><span></span><img src="assets/mark.svg" width="44" height="38" alt=""></div><p>Verax connects the six hours before collection to a specific residential lead sample.</p></div><figure class="field-figure cad-render cover-art">
- <div class="field-window">
- <img src="assets/cad-desk.webp" width="2000" height="1400" loading="lazy" alt="Oblique view of the assembled Verax logger resting on a flat surface">
- </div>
+ <div class="field-window"><img src="assets/cad-desk.webp" width="2000" height="1400" loading="lazy" alt="Oblique view of the assembled Verax logger resting on a flat surface"></div>
  <figcaption>Assembled V1 logger, with the status face and threaded ring visible.</figcaption></figure></div></div>
  <div class="wrap body"><div class="reading">
 <section id="innovation-scientific-background"><h2>Scientific Background</h2><div class="section-content">
@@ -1182,9 +1181,7 @@ footer nav { display:flex;flex-wrap:wrap;gap:12px 24px; }
 <p>The resident connects Verax to an outdoor faucet, opens the faucet and activates the device before beginning stagnation.</p>
 <p>Because Verax measures pressure through a closed chamber, the faucet does not need to continuously discharge water during monitoring.</p>
 <figure class="field-figure cad-render ">
- <div class="field-window">
- <img src="assets/cad-section-labeled.webp" width="2000" height="1500" loading="lazy" alt="Labeled section showing the hose thread and washer, closed pressure stem, pressure sensor, O-ring, gasket, batteries, logger board, status light, desiccant, and lab-only USB-C">
- </div>
+ <div class="field-window"><img src="assets/cad-section-labeled.webp" width="2000" height="1500" loading="lazy" alt="Labeled section showing the hose thread and washer, closed pressure stem, pressure sensor, O-ring, gasket, batteries, logger board, status light, desiccant, and lab-only USB-C"></div>
  <figcaption>The hose washer seals the inlet. Water stops in the pressure stem at the sensor. The board, batteries, and status light sit in the enclosure below.</figcaption></figure><div class="diagram"><svg viewBox="0 0 620 260" role="img" aria-label="Concept schematic from threaded adapter through pressure sensor and controller to timestamped record">
 <g stroke="var(--cobalt)" stroke-width="2" fill="var(--canvas)"><path d="M38 110h60v40H38zM50 98h33v64H50z"/><path d="M98 130H550" stroke-dasharray="5 6"/>
 <rect x="125" y="36" width="347" height="188" rx="15" fill="none" stroke="var(--muted)"/>
@@ -1193,9 +1190,7 @@ footer nav { display:flex;flex-wrap:wrap;gap:12px 24px; }
 <g id="part2"><path d="M509 72h50l27 27v88h-77zM559 72v27h27M525 122h44m-44 16h44m-44 16h31"/></g></g>
 <g fill="var(--ink)" font-size="18" text-anchor="middle"><text x="190" y="61">01</text><text x="350" y="61">02</text><text x="548" y="61">03</text></g></svg>
 <div class="choices" id="parts"><button>01 Sensor</button><button>02 Controller</button><button>03 Record</button></div><p aria-live="polite" id="explain"></p></div><details class="section-more"><summary>Explore the hardware and installation drawings</summary><details class="section-more"><summary>Unlabeled section</summary><figure class="field-figure cad-render ">
- <div class="field-window">
- <img src="assets/cad-section.webp" width="2000" height="1500" loading="lazy" alt="Side section through the inlet, pressure sensor, and electronics enclosure">
- </div>
+ <div class="field-window"><img src="assets/cad-section.webp" width="2000" height="1500" loading="lazy" alt="Side section through the inlet, pressure sensor, and electronics enclosure"></div>
  <figcaption>Unlabeled section through the inlet and electronics enclosure.</figcaption></figure></details><figure class="field-figure technical-figure pressure-path">
 
 <div class="pressure-cutaway" aria-hidden="true">
@@ -1204,13 +1199,9 @@ footer nav { display:flex;flex-wrap:wrap;gap:12px 24px; }
 <ol class="technical-flow" role="list">
 <li class="tech-brass"><strong>Hose-thread adapter</strong><span>Connects to the spigot</span></li><li class="tech-water"><strong>Closed sensing chamber</strong><span>Carries water pressure to the sensor</span></li><li class="tech-board"><strong>Pressure transducer</strong><span>Produces an analog voltage</span></li><li class="tech-signal"><strong>Electrical leads</strong><span>Carry the signal to the converter</span></li>
 </ol><figcaption>V1 pressure path, shown as a functional cutaway. The blue chamber ends at the sensing element. The logger has no outlet for continuous flow.</figcaption></figure><figure class="field-figure cad-render ">
- <div class="field-window">
- <img src="assets/cad-exploded-labeled.webp" width="2400" height="1300" loading="lazy" alt="Exploded assembly labeled with rear cover and screws, silicone gasket, tamper seal, desiccant, battery tray and two AAA batteries, logger board, sensor and O-ring, pressure stem, washer, swivel ring, locking nut, housing, diffuser, bonding tape, and front panel">
- </div>
+ <div class="field-window"><img src="assets/cad-exploded-labeled.webp" width="2400" height="1300" loading="lazy" alt="Exploded assembly labeled with rear cover and screws, silicone gasket, tamper seal, desiccant, battery tray and two AAA batteries, logger board, sensor and O-ring, pressure stem, washer, swivel ring, locking nut, housing, diffuser, bonding tape, and front panel"></div>
  <figcaption>Exploded V1 assembly. The drawing identifies the hose fitting and seals, pressure sensor, logger board, battery tray, enclosure, and front indicator stack.</figcaption></figure><details class="section-more"><summary>Unlabeled exploded view</summary><figure class="field-figure cad-render ">
- <div class="field-window">
- <img src="assets/cad-exploded.webp" width="2400" height="1300" loading="lazy" alt="Separated Verax enclosure, pressure assembly, circuit board, batteries, and status face">
- </div>
+ <div class="field-window"><img src="assets/cad-exploded.webp" width="2400" height="1300" loading="lazy" alt="Separated Verax enclosure, pressure assembly, circuit board, batteries, and status face"></div>
  <figcaption>Unlabeled exploded view showing how the major assemblies fit together.</figcaption></figure></details><figure class="field-figure technical-figure electronics-map">
 <ol class="technical-flow" role="list">
 <li class="tech-brass"><strong>Analog pressure sensor</strong><span>Pressure → analog voltage</span></li><li class="tech-water"><strong>ADS1115</strong><span>Voltage → digital reading</span></li><li class="tech-board"><strong>ESP32 Feather V2</strong><span>Pairs readings with time and buffers the record</span></li>
@@ -1218,29 +1209,17 @@ footer nav { display:flex;flex-wrap:wrap;gap:12px 24px; }
  <div><dt>PCF8523 clock → controller</dt><dd>Provides the time reference.</dd></div>
  <div><dt>Battery → device electronics</dt><dd>Supplies power during monitoring. Rail voltages and wiring are still to be checked.</dd></div>
 </dl><figcaption>Proposed V1 electronics and signal flow. This diagram describes what each module does. Connector pinout and wiring are still open.</figcaption></figure><div class="cad-pair"><figure class="field-figure cad-render ">
- <div class="field-window">
- <img src="assets/cad-front.webp" width="1400" height="1600" loading="lazy" alt="Front face with a green check and a tightening direction marked above it">
- </div>
+ <div class="field-window"><img src="assets/cad-front.webp" width="1400" height="1600" loading="lazy" alt="Front face with a green check and a tightening direction marked above it"></div>
  <figcaption>Front face and status indicator.</figcaption></figure><figure class="field-figure cad-render ">
- <div class="field-window">
- <img src="assets/cad-back.webp" width="1600" height="1600" loading="lazy" alt="Rear cover with setup instructions and sample-matching serial number">
- </div>
+ <div class="field-window"><img src="assets/cad-back.webp" width="1600" height="1600" loading="lazy" alt="Rear cover with setup instructions and sample-matching serial number"></div>
  <figcaption>Rear cover showing the setup label and a sample-matching serial number.</figcaption></figure></div><div class="cad-pair"><figure class="field-figure cad-render ">
- <div class="field-window">
- <img src="assets/cad-top.webp" width="1600" height="1600" loading="lazy" alt="Top view into the blue hose threads and washer">
- </div>
+ <div class="field-window"><img src="assets/cad-top.webp" width="1600" height="1600" loading="lazy" alt="Top view into the blue hose threads and washer"></div>
  <figcaption>Top view of the hose-thread inlet and washer.</figcaption></figure><figure class="field-figure cad-render ">
- <div class="field-window">
- <img src="assets/cad-side.webp" width="1400" height="1600" loading="lazy" alt="Side profile showing the ribbed housing and rear cover seam">
- </div>
+ <div class="field-window"><img src="assets/cad-side.webp" width="1400" height="1600" loading="lazy" alt="Side profile showing the ribbed housing and rear cover seam"></div>
  <figcaption>Side profile of the enclosure and rear cover seam.</figcaption></figure></div><figure class="field-figure cad-render ">
- <div class="field-window">
- <img src="assets/cad-spigot.webp" width="1600" height="1600" loading="lazy" alt="Verax V1 attached below a brass outdoor spigot">
- </div>
+ <div class="field-window"><img src="assets/cad-spigot.webp" width="1600" height="1600" loading="lazy" alt="Verax V1 attached below a brass outdoor spigot"></div>
  <figcaption>V1 mounted on an outdoor spigot using its blue threaded ring.</figcaption></figure><figure class="field-figure cad-render ">
- <div class="field-window">
- <img src="assets/cad-states.webp" width="3000" height="1392" loading="lazy" alt="Verax indicator states, from no light to amber blink to green pulse">
- </div>
+ <div class="field-window"><img src="assets/cad-states.webp" width="3000" height="1392" loading="lazy" alt="Verax indicator states, from no light to amber blink to green pulse"></div>
  <figcaption>Proposed status signals: no light means do not use and contact the lab, blinking amber means ready for the spigot to open, and pulsing green means recording.</figcaption></figure></details></div></section><section id="innovation-detection-algorithm"><h2>Detection Algorithm</h2><div class="section-content">
 <p>One of the difficulties with pressure-based monitoring is that two houses can respond very differently to the same water-use event.</p>
 <p>A toilet flush might cause a substantial pressure drop in one house and a much smaller drop in another. Using a single threshold across every household could cause us to miss events or mistake normal fluctuations for water use.</p>
@@ -1575,9 +1554,7 @@ footer nav { display:flex;flex-wrap:wrap;gap:12px 24px; }
 <p>Our model assumes a 5% equipment loss allowance, approximately 40 uses per logger and ten minutes of handling per deployment.</p>
 <p>We use rounded costs of $35 and $18 in our financial projections.</p>
 <figure class="field-figure cad-render ">
- <div class="field-window">
- <img src="assets/cad-kit.webp" width="2000" height="1600" loading="lazy" alt="Open kit box containing a sample bottle, the Verax logger, and a setup card">
- </div>
+ <div class="field-window"><img src="assets/cad-kit.webp" width="2000" height="1600" loading="lazy" alt="Open kit box containing a sample bottle, the Verax logger, and a setup card"></div>
  <figcaption>Proposed kit packaging with a logger and one example of a labeled first-draw bottle.</figcaption></figure></div></section><section id="business-revenue-and-cost-per-use"><h2>Revenue and Cost Per Use</h2><div class="section-content">
 <div class="scroll"><table><thead><tr><th scope="col">Metric</th><th scope="col">Standalone</th><th scope="col">Bundled</th></tr></thead><tbody>
 <tr><th scope="row">Revenue per event</th><td>$45</td><td>$45</td></tr>
@@ -1922,9 +1899,7 @@ footer nav { display:flex;flex-wrap:wrap;gap:12px 24px; }
 <li><a class="" href="#demo-six-hours-at-the-spigot">Six hours at the spigot</a></li><li><a class="" href="#demo-sample-record">Sample record</a></li></ol></nav></div>
  <div class="chapter-main"><div class="chapter-banner intro"><div class="wrap banner-inner"><div class="banner-copy">
  <h1>Sample simulator</h1><div class="banner-line" aria-hidden="true"><span></span><img src="assets/mark.svg" width="44" height="38" alt=""></div><p>Explore three possible nights before a 6 a.m. collection. The pressure readings and sample IDs are simulated to demonstrate how Verax presents a record.</p></div><figure class="field-figure cad-render cover-art">
- <div class="field-window">
- <img src="assets/cad-night.webp" width="1600" height="1600" loading="lazy" alt="Verax fitted to an outdoor spigot at night, with the green check illuminated">
- </div>
+ <div class="field-window"><img src="assets/cad-night.webp" width="1600" height="1600" loading="lazy" alt="Verax fitted to an outdoor spigot at night, with the green check illuminated"></div>
  <figcaption>The green check indicates recording during the overnight window.</figcaption></figure></div></div>
  <div class="wrap body"><div class="reading">
 <section id="demo-six-hours-at-the-spigot"><h2>Six hours at the spigot</h2><div class="section-content"><div id="scenarios" class="choices"><button>Quiet night</button><button>Pressure drop</button><button>Data gap</button></div><div class="tracebox"><div id="plot"></div><label for="cursor">Inspect a reading</label><input type="range" id="cursor" min="0" max="360" value="180"><output id="reading" for="cursor"></output></div></div></section><section id="demo-sample-record"><h2>Sample record</h2><div class="section-content"><div class="record"><div class="label">Simulation &nbsp; / &nbsp; VX-0042</div><div id="result" aria-live="polite"></div></div><p>This demonstration uses scripted events at one-minute display intervals. It illustrates the record interface, not measured algorithm performance or an authenticated sampling decision. <sup><a href="#sources-ref-2" aria-label="Reference 2">[2]</a></sup> <sup><a href="#sources-ref-13" aria-label="Reference 13">[13]</a></sup></p><figure class="field-figure reading-art">
