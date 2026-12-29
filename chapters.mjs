@@ -1,3 +1,4 @@
+import { pressurePath, electronics, sampler, sampleLink, trialSetup, enclosure } from "./technical.mjs"
 import { illustration, exploded } from "./illustrations.mjs"
 import {panel as figure} from "./evidence.mjs"
 export const mark='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 38"><path fill="#244DB5" d="M0 1h11l10 17-5.5 9zM33 1h11L22 38l-5-9z"/></svg>'
@@ -33,10 +34,16 @@ const action=(id,t)=>link(id,t+' <span>→</span>','action')
 const table=(heads,...rows)=>`<div class="scroll"><table><thead><tr>${heads.map(h=>'<th scope="col">'+h+'</th>').join('')}</tr></thead><tbody>${rows.map(([h,...r])=>'<tr><th scope="row">'+h+'</th>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`
 const contents=(id,sections)=>`<nav class="contents" aria-label="On this page"><h2>On this page</h2><ol>
 ${sections.map(([h],i)=>`<li>${link(id+'-'+i,h)}</li>`).join('')}</ol></nav>`
-const illustrationSection={problem:2,solution:3,engagement:0,business:2,impact:2,roadmap:2,faq:3}
-const sectionArt=(id,index)=>index===(illustrationSection[id] ?? 1) && id!=='home'
- ? (id==='engineering' ? exploded : illustration(id,1,'reading-art'))
- : ''
+const illustrationSection={problem:2,solution:-1,engineering:-1,innovation:-1,engagement:0,business:2,impact:2,roadmap:2,team:0,faq:3}
+const technicalSections={
+ engineering:{0:pressurePath,1:exploded+electronics},
+ solution:{3:sampler},
+ innovation:{1:sampleLink},
+ validation:{0:trialSetup}
+}
+const sectionArt=(id,index)=>technicalSections[id]?.[index] ?? (
+ id!=='home' && index===(illustrationSection[id] ?? 1) ? illustration(id,1,'reading-art') : ''
+)
 const chapter=(id,sections,next)=>`<div class="wrap body"><div class="reading">
 ${sections.map(([h,c],i)=>`<section id="${id}-${i}"><h2>${h}</h2><div class="section-content">${c}${sectionArt(id,i)}</div></section>`).join('')}
 ${next?`<div class="chapter-next">${action(next,'Next · '+names[next])}</div>`:''}</div></div>`
@@ -71,6 +78,7 @@ const additionalSections={
  ]
 }
 const bannerLine=' <div class="banner-line" aria-hidden="true"><span></span><img src="assets/mark.svg" width="44" height="38" alt=""></div>'
+const coverArt={engineering:enclosure,innovation:illustration("solution",0,"cover-art"),solution:illustration("solution",1,"cover-art")}
 const page=(id,lead,sections,next)=>{
  const allSections=[...sections,...(additionalSections[id] ?? [])]
  return `<article id="${id}" class="wiki-chapter" hidden>
@@ -80,7 +88,7 @@ const page=(id,lead,sections,next)=>{
 
 <div class="wrap banner-inner"><div class="banner-copy">
 <h1>${names[id]}</h1>${bannerLine}<p>${lead}</p>
-</div>${illustration(id,0,'cover-art')}</div>
+</div>${coverArt[id] ?? illustration(id,0,'cover-art')}</div>
 </div>
 ${chapter(id,allSections,next)}</div></article>`
 }
@@ -91,15 +99,33 @@ ${[['solution','Attach it','The closed sensor connects to a compatible outdoor f
 ['engineering','Record the night','The logger records pressure and time during the sampling window.'],
 ['demo','Review the record','The utility can match the trace and any gaps to the kit ID.']].map(([id,title,description])=>link(id,`<strong>${title}</strong><span>${description}</span>`)).join('')}
 </div></div>`
+const teamProfiles=[
+ ['Zaid Anees','Research & writing','Zaid develops the scientific rationale, reviews lead sampling forms, and brings the team’s findings into the Innovation Brief.'],
+ ['Pratheek Danam','Business & website','Pratheek works on the market estimates and cost model, plans the website, and helps write the presentation script.'],
+ ['Ismail Churaev','Testing & utility research','Ismail works on the pressure gauge studies, explores what utilities need from the logger, and helps review sampling forms.'],
+ ['Anish Madishetty','CAD & animation','Anish develops the CAD illustrations and creates animations and videos that explain how Verax is designed to work.']
+]
+const teamGrid=`<ul class="team-grid" role="list">
+${teamProfiles.map(([name,role,bio],index)=>`<li class="team-profile">
+<div class="team-profile-heading"><h3>${name}</h3><p>${role}</p></div>
+<div class="team-profile-body">
+<div class="team-profile-art" aria-hidden="true" style="--plate-x:${(index%2)*100}%;--plate-y:${Math.floor(index/2)*100}%"></div>
+<p>${bio}</p>
+</div></li>`).join('')}
+</ul>`
 export const pages=`
 <article id="home">
 <div class="chapter-banner hero">
-<figure class="hero-render"><img src="assets/logger-drawing.webp" alt="Illustrated Verax pressure logger connected to an outdoor faucet"></figure>
 <div class="wrap banner-inner"><div class="banner-copy">
 <h1>Verax</h1>${bannerLine}
 <p>Verax records water pressure at an outdoor faucet in the hours before someone takes a water sample for lead testing.</p>
 <div class="actions">${action('solution','See how it works')}${link('demo','<b>▷</b> Run simulation','play')}</div>
-</div></div></div>
+</div>
+<figure class="hero-render">
+<img src="assets/logger-drawing.webp" width="1536" height="1024" fetchpriority="high" alt="Illustrated Verax pressure logger connected to an outdoor faucet">
+<span class="hero-indicator" aria-hidden="true"></span>
+</figure>
+</div></div>
 ${chapter('home',[
 ['Water use before sampling',`<div class="home-columns"><div>${illustration('home',0,'night-art')}<p>Say someone flushes a toilet overnight. That can change which water ends up in the morning sample. The lab can measure the lead in the bottle, but the result leaves the utility with a question about what happened before the sample was taken.${cite(2)}</p>${link('problem','Why stagnation matters →','more')}</div>
 <div class="tracebox">${label('Illustrative pressure trace')}<div id="mini"></div><p>A pressure change gives us a time to investigate. It can’t tell us which pipe the water moved through.</p></div></div>`],
@@ -190,7 +216,7 @@ page('roadmap',`So far, we have a design and a simulated pressure record. We’l
 ],'team')+
 page('team',`We’re students working on Verax for the 2026–2027 Conrad Water Challenge. We want residents and utilities to have a record of what happened before someone filled the bottle.${cite(15)}`,[
 ['How the project started',`<p>We started with a device that would fill bottles. Then we ran into a question it couldn’t answer. Even if we collected exactly the right liter, how would we know what happened before anyone turned on the tap?</p><details class="section-more"><summary>Keep reading</summary><p>That question changed our first build. We put the logger first and kept the moving platform as a second design. We want people reading a record to see where the evidence ends, especially when the device misses part of the night.</p></details>`],
-['Project responsibilities',`${table(['Team member','Focus'],['Zaid Anees','Scientific rationale, sampling forms and Innovation Brief integration'],['Pratheek Danam','Market and cost models, web planning and presentation script'],['Ismail','Gauge studies, utility discovery and forms review'],['Anish','CAD, animations and video editing'])}<p>These are our assigned areas of work. Our research builds on published pressure-sensing work, EPA guidance and the monitoring rules cited throughout this site.</p>`]
+['Meet the team',`${teamGrid}<p class="team-notes">Our research builds on published pressure-sensing work, EPA guidance and the monitoring rules cited throughout this site.</p>`]
 ],'sources')+
 page('faq','Common questions about the logger, the samples, and what the pressure readings can tell a utility.',[
  ['Does Verax detect lead?',`<p>The lab measures lead in the water. Verax records the pressure conditions before sample collection.</p>`],

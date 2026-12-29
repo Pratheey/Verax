@@ -9,7 +9,7 @@ const revealObserver='IntersectionObserver' in window ? new IntersectionObserver
   if(!isIntersecting)continue
   revealObserver.unobserve(target)
   if(reducedMotion.matches)continue
-  if(target.matches('.field-figure,.product-stages a')){
+  if(target.matches('.field-figure,.product-stages a,.team-profile')){
    target.classList.add('in-view')
    continue
   }
@@ -25,7 +25,7 @@ function animatePage(page){
  contentsLinks=[...page.querySelectorAll(".contents a")]
  page.classList.add('page-enter','scene-playing')
  revealObserver?.disconnect()
- for(const item of page.querySelectorAll('.reading h2, .steps > a, .tracebox, .diagram, .calc, .project-links a, .field-figure, .product-stages a')){
+ for(const item of page.querySelectorAll('.reading h2, .steps > a, .tracebox, .diagram, .calc, .project-links a, .field-figure, .product-stages a, .team-profile')){
   item.classList.remove('in-view')
   revealObserver?.observe(item)
  }
