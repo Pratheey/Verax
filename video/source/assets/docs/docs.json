@@ -1,0 +1,466 @@
+{
+  "thumbs": [
+    {
+      "id": 16,
+      "issuer": "US EPA (federal template)",
+      "file": "thumb_16.png",
+      "w": 600,
+      "h": 777,
+      "page": 1,
+      "q1_rects": [
+        [
+          285,
+          177,
+          450,
+          189
+        ]
+      ]
+    },
+    {
+      "id": 17,
+      "issuer": "New York City DEP",
+      "file": "thumb_17.png",
+      "w": 600,
+      "h": 464,
+      "page": 1,
+      "q1_rects": [
+        [
+          68,
+          70,
+          146,
+          77
+        ]
+      ]
+    },
+    {
+      "id": 18,
+      "issuer": "Denver Water (single-family kit)",
+      "file": "thumb_18.png",
+      "w": 600,
+      "h": 800,
+      "page": 1,
+      "q1_rects": [
+        [
+          37,
+          466,
+          109,
+          475
+        ]
+      ]
+    },
+    {
+      "id": 19,
+      "issuer": "Cleveland Water (after partial lead line replacement)",
+      "file": "thumb_19.png",
+      "w": 600,
+      "h": 778,
+      "page": 1,
+      "q1_rects": [
+        [
+          53,
+          498,
+          164,
+          507
+        ]
+      ]
+    },
+    {
+      "id": 20,
+      "issuer": "City of Grand Rapids",
+      "file": "thumb_20.png",
+      "w": 600,
+      "h": 777,
+      "page": 1,
+      "q1_rects": [
+        [
+          52,
+          191,
+          493,
+          203
+        ]
+      ]
+    },
+    {
+      "id": 21,
+      "issuer": "Kentucky Division of Water (lead service line homes)",
+      "file": "thumb_21.png",
+      "w": 600,
+      "h": 777,
+      "page": 1,
+      "q1_rects": [
+        [
+          495,
+          390,
+          557,
+          402
+        ]
+      ]
+    },
+    {
+      "id": 22,
+      "issuer": "Minnesota Department of Health",
+      "file": "thumb_22.png",
+      "w": 600,
+      "h": 777,
+      "page": 1,
+      "q1_rects": [
+        [
+          88,
+          546,
+          503,
+          559
+        ]
+      ]
+    },
+    {
+      "id": 23,
+      "issuer": "Texas TCEQ",
+      "file": "thumb_23.png",
+      "w": 600,
+      "h": 777,
+      "page": 1,
+      "q1_rects": [
+        [
+          276,
+          225,
+          492,
+          237
+        ]
+      ]
+    },
+    {
+      "id": 24,
+      "issuer": "Maryland Department of the Environment",
+      "file": "thumb_24.png",
+      "w": 600,
+      "h": 777,
+      "page": 1,
+      "q1_rects": [
+        [
+          62,
+          236,
+          334,
+          247
+        ]
+      ]
+    },
+    {
+      "id": 25,
+      "issuer": "North Carolina DEQ",
+      "file": "thumb_25.png",
+      "w": 600,
+      "h": 788,
+      "page": 1,
+      "q1_rects": [
+        [
+          413,
+          177,
+          536,
+          193
+        ]
+      ]
+    },
+    {
+      "id": 26,
+      "issuer": "Nebraska DWEE (Form 7)",
+      "file": "thumb_26.png",
+      "w": 600,
+      "h": 777,
+      "page": 1,
+      "q1_rects": [
+        [
+          52,
+          358,
+          535,
+          370
+        ]
+      ]
+    },
+    {
+      "id": 27,
+      "issuer": "New Mexico Environment Department",
+      "file": "thumb_27.png",
+      "w": 600,
+      "h": 777,
+      "page": 1,
+      "q1_rects": [
+        [
+          88,
+          195,
+          548,
+          206
+        ]
+      ]
+    },
+    {
+      "id": 28,
+      "issuer": "Vermont DEC",
+      "file": "thumb_28.png",
+      "w": 600,
+      "h": 777,
+      "page": 2,
+      "q1_rects": [
+        [
+          49,
+          159,
+          415,
+          171
+        ]
+      ]
+    },
+    {
+      "id": 29,
+      "issuer": "Alaska DEC",
+      "file": "thumb_29.png",
+      "w": 600,
+      "h": 777,
+      "page": 1,
+      "q1_rects": [
+        [
+          82,
+          462,
+          497,
+          475
+        ]
+      ]
+    },
+    {
+      "id": 30,
+      "issuer": "North Dakota DEQ",
+      "file": "thumb_30.png",
+      "w": 600,
+      "h": 777,
+      "page": 1,
+      "q1_rects": [
+        [
+          90,
+          222,
+          427,
+          234
+        ]
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": 16,
+      "issuer": "US EPA (federal template)",
+      "file": "page_16_p1.png",
+      "w": 1600,
+      "h": 2071,
+      "page": 1,
+      "highlights": [
+        {
+          "key": "q2",
+          "quote": "Collect samples from a kitchen or bathroom tap that has not been used for at least 6 hours",
+          "rects": [
+            [
+              159,
+              473,
+              1198,
+              503
+            ]
+          ]
+        },
+        {
+          "key": "q3",
+          "quote": "Water was last used:",
+          "rects": [
+            [
+              189,
+              1388,
+              433,
+              1417
+            ]
+          ]
+        },
+        {
+          "key": "q4",
+          "quote": "I have read the above directions and have taken a tap sample in accordance with these directions.",
+          "rects": [
+            [
+              189,
+              1578,
+              1410,
+              1608
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "issuer": "Cleveland Water (after partial lead line replacement)",
+      "file": "page_19_p1.png",
+      "w": 1600,
+      "h": 2073,
+      "page": 1,
+      "highlights": [
+        {
+          "key": "q1",
+          "quote": "the house for at least 6 hours",
+          "rects": [
+            [
+              142,
+              1328,
+              436,
+              1352
+            ]
+          ]
+        },
+        {
+          "key": "q2_q7",
+          "quote": "IF ANY WATER IS USED IN THE HOUSE DURING A 6-HOUR PERIOD, YOU CANNOT SAMPLE AND MUST WAIT TO SAMPLE UNTIL THE WATER HAS NOT BEEN USED FOR 6 HOURS.",
+          "rects": [
+            [
+              232,
+              1401,
+              759,
+              1426
+            ],
+            [
+              118,
+              1438,
+              740,
+              1462
+            ],
+            [
+              118,
+              1474,
+              741,
+              1499
+            ],
+            [
+              118,
+              1511,
+              225,
+              1536
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "issuer": "Kentucky Division of Water (lead service line homes)",
+      "file": "page_21_p1.png",
+      "w": 1600,
+      "h": 2071,
+      "page": 1,
+      "highlights": [
+        {
+          "key": "q2",
+          "quote": "Do not use any water in your home (e.g., drinking, cooking, washing, flushing toilets) for at least 6",
+          "rects": [
+            [
+              282,
+              1041,
+              1484,
+              1070
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "issuer": "Kentucky Division of Water (lead service line homes)",
+      "file": "page_21_p3.png",
+      "w": 1600,
+      "h": 2071,
+      "page": 3,
+      "highlights": [
+        {
+          "key": "q4",
+          "quote": "I have read the above directions and have taken a tap sample in accordance with these directions.",
+          "rects": [
+            [
+              207,
+              1698,
+              1302,
+              1725
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "issuer": "Maryland Department of the Environment",
+      "file": "page_24_p1.png",
+      "w": 1600,
+      "h": 2071,
+      "page": 1,
+      "highlights": [
+        {
+          "key": "q1",
+          "quote": "The water must stand in the plumbing for a minimum of 6 hours",
+          "rects": [
+            [
+              166,
+              631,
+              890,
+              658
+            ]
+          ]
+        },
+        {
+          "key": "q2",
+          "quote": "This means the water in the building cannot be used for any reason, including toilet flushing, showers, etc.",
+          "rects": [
+            [
+              74,
+              398,
+              1369,
+              425
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "issuer": "Nebraska DWEE (Form 7)",
+      "file": "page_26_p1.png",
+      "w": 1600,
+      "h": 2071,
+      "page": 1,
+      "highlights": [
+        {
+          "key": "q1",
+          "quote": "Samples must be collected a minimum of 6 hours, but no longer than 8 hours, without",
+          "rects": [
+            [
+              141,
+              956,
+              1426,
+              986
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "issuer": "Nebraska DWEE (Form 7)",
+      "file": "page_26_p4.png",
+      "w": 1600,
+      "h": 2071,
+      "page": 4,
+      "highlights": [
+        {
+          "key": "q5",
+          "quote": "Improper (i.e., too little/much) Stagnation Time",
+          "rects": [
+            [
+              789,
+              484,
+              1461,
+              514
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
