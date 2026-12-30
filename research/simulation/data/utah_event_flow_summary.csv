@@ -1,0 +1,5 @@
+Label,events,flow_p25_gpm,flow_median_gpm,flow_p75_gpm,duration_median_s
+clotheswasher,2526,2.758,3.178,3.75,276.0
+toilet,32382,1.805,2.358,2.983,56.0
+shower,6365,1.669,1.947,2.173,352.0
+faucet,138693,0.498,0.747,1.04,12.0
