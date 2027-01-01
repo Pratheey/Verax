@@ -91,7 +91,7 @@ thead{background:var(--chapter);color:white}
 tbody tr:nth-child(even){background:var(--wash)}
 tbody tr:nth-child(odd){background:var(--canvas)}
 tbody th{width:30%}
-figure{margin:26px 0 0;border-left:3px solid var(--cobalt);padding:20px}
+figure{margin:26px 0 0;padding:20px}
 figure img{max-width:100%}
 figcaption{font-size:17px;margin-top:6px}
 .reading .action,.diagram,.calc{margin-top:24px}
@@ -1125,6 +1125,153 @@ footer nav { display:flex;flex-wrap:wrap;gap:12px 24px; }
  border:1px solid var(--chapter-rule);
 }
 .computer-model > h3 { margin-top:0; }
+
+/* Innovation uses the same panels, figures and drawing palette as Research. */
+.innovation-visually-hidden {
+ position:absolute;
+ width:1px;
+ height:1px;
+ clip-path:inset(50%);
+ overflow:hidden;
+}
+.innovation-clip { width:100%; }
+.innovation-clip video,.innovation-clip img,.cutaway-view img,.innovation-change-content img,#innovation-what-comes-next img { display:block;width:100%;height:auto; }
+.innovation-clip .outline { margin:12px; }
+.concept-scene {
+ display:grid;
+ grid-template-columns:minmax(52px,1fr) minmax(0,2fr) minmax(0,2fr);
+ gap:clamp(10px,2vw,22px);
+ align-items:center;
+ padding:clamp(12px,3vw,28px);
+ background:var(--night);
+ color:var(--paper);
+}
+.concept-house { position:relative;width:70%;aspect-ratio:1;margin:20% auto 0;border:2px solid var(--blue-pencil); }
+.concept-house::before { content:'';position:absolute;inset:-37% 13% auto;aspect-ratio:1;border:2px solid var(--blue-pencil);border-right:0;border-bottom:0;transform:rotate(45deg); }
+.concept-house i { position:absolute;inset:30% 33%;border:2px solid var(--blue-pencil); }
+.concept-scene:not([data-stage="0"]) .concept-house i { background:var(--paper); }
+.concept-reading { min-width:0; }
+.concept-reading svg { display:block;width:100%;fill:none;stroke:var(--blue-pencil);stroke-width:4; }
+.concept-dip,.concept-scene[data-stage="3"] .concept-steady { display:none; }
+.concept-scene[data-stage="3"] .concept-dip { display:block; }
+
+.innovation-demo {
+ display:grid;
+ grid-template-columns:minmax(0,2fr) minmax(0,1fr);
+ gap:18px;
+ align-items:center;
+ margin:16px 0;
+}
+.innovation-trace svg { display:block;width:100%;overflow:visible; }
+.innovation-trace text { fill:var(--ink);font-size:12px; }
+.innovation-gridline,.innovation-alert { fill:none;stroke:var(--rule); }
+.innovation-alert { stroke:var(--muted);stroke-dasharray:5 4; }
+#innovation-pressure { fill:none;stroke:var(--cobalt);stroke-width:2.5; }
+#innovation-marker circle { fill:var(--cobalt); }
+.innovation-status { text-align:center; }
+.innovation-ring {
+ width:min(150px,82%);
+ margin:0 auto;
+ padding:6px;
+ border-radius:50%;
+ background:conic-gradient(var(--cobalt) var(--progress,0%),var(--rule) 0);
+}
+.innovation-ring img { display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:var(--paper);border-radius:50%; }
+#innovation-clock { font-family:var(--display);font-size:24px;font-weight:800;font-variant-numeric:tabular-nums; }
+#innovation-status { min-height:3.5em;margin:5px 0; }
+.innovation-controls { grid-column:1/-1; }
+.innovation-controls .action { background:var(--cobalt);color:var(--paper);padding-inline:16px;min-height:44px; }
+.innovation-controls button[aria-disabled="true"] { opacity:.65;cursor:wait; }
+#innovation-record { grid-column:1/-1; }
+.innovation-demo [hidden] { display:none; }
+
+.innovation-ranges { display:grid;gap:12px;padding:0; }
+.innovation-ranges li { display:grid;gap:4px; }
+.innovation-ranges li span { font-size:.875em; }
+.innovation-range-track { height:14px;background:var(--wash);position:relative; }
+.innovation-range-track :is(i,b,em) { position:absolute; }
+.innovation-range-track i { height:100%;background:var(--blue-pencil); }
+.innovation-range-track b { height:100%;width:3px;background:var(--night); }
+.innovation-range-track em { height:8px;width:8px;top:3px;border-radius:50%;background:var(--ink); }
+
+.innovation-cutaway,.innovation-changes { display:grid;gap:18px;align-items:start; }
+.innovation-cutaway { grid-template-columns:minmax(0,2fr) minmax(0,1fr); }
+.innovation-cutaway figure { margin:0; }
+.cutaway-view { position:relative; }
+.cutaway-parts { position:absolute;inset:0;pointer-events:none; }
+.cutaway-parts button {
+ position:absolute;
+ left:var(--x);
+ top:var(--y);
+ transform:translate(-50%,-50%);
+ display:grid;
+ place-items:center;
+ width:34px;
+ height:34px;
+ padding:0;
+ border:2px solid var(--cobalt);
+ border-radius:50%;
+ background:var(--paper);
+ color:var(--cobalt);
+ font-weight:800;
+ pointer-events:auto;
+}
+.cutaway-parts button[aria-pressed="true"] { background:var(--cobalt);color:var(--paper); }
+.innovation-changes { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.innovation-changes h3 { font-size:clamp(20px,2vw,28px); }
+.innovation-change-content,.innovation-quote-mark { padding:12px; }
+.innovation-change-content figure { margin:0; }
+.innovation-change-content svg { display:block;width:100%;height:70px;fill:none;stroke:var(--cobalt);stroke-width:1.4; }
+.innovation-change-content > span { display:block;color:var(--cobalt);text-align:center; }
+.innovation-quote-mark { font:800 48px/1 var(--display);color:var(--cobalt); }
+@media (max-width:760px) {
+ .innovation-demo,.innovation-cutaway,.innovation-changes { grid-template-columns:minmax(0,1fr); }
+ .innovation-status { grid-row:1; }
+ .cutaway-parts { position:static;display:flex;flex-wrap:wrap;gap:6px;padding:8px; }
+ .cutaway-parts button { position:static;transform:none; }
+}
+#innovation-ranges { padding:14px; }
+#innovation-ranges li { grid-template-columns:minmax(0,1fr); }
+#innovation-ranges strong { grid-area:auto; }
+.innovation-controls [data-draw="toilet"] { flex-basis:100%;font-size:18px; }
+@media (min-width:761px) {
+ .innovation-changes { gap:24px; }
+ .innovation-changes > div { position:relative;overflow:visible; }
+ .innovation-changes > div:not(:last-child)::after {
+  content:"→";
+  position:absolute;
+  left:calc(100% + 4px);
+  top:24px;
+  color:var(--cobalt);
+ }
+}
+
+.detector-demo svg { display:block;width:100%;height:auto; }
+.detector-demo svg text { fill:var(--ink);font-size:15px; }
+.detector-demo svg path { fill:none; }
+.detector-pressure { stroke:var(--cobalt);stroke-width:3; }
+.detector-baseline { stroke:var(--rule); }
+.detector-level { stroke:var(--muted);stroke-dasharray:6 5; }
+.detector-test circle { fill:var(--cobalt); }
+.detector-demo[data-mode="first"] .detector-test,
+.detector-demo[data-mode="test"] .detector-first { display:none; }
+.impact-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.impact-city-grid {
+ display:grid;
+ grid-template-columns:repeat(10,minmax(0,1fr));
+ gap:clamp(3px,1vw,6px);
+ width:min(100%,400px);
+}
+.impact-city-grid span {
+ display:grid;
+ place-items:center;
+ aspect-ratio:1;
+ border:1px solid var(--chapter-rule);
+ border-radius:3px;
+ background:var(--steel);
+ line-height:1;
+}
+.impact-city-grid .city-missed { background:#ff9438;color:var(--ink); }
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap">
@@ -1138,6 +1285,7 @@ footer nav { display:flex;flex-wrap:wrap;gap:12px 24px; }
 <img src="assets/logger-drawing.webp" width="1536" height="1024" fetchpriority="high" alt="Illustrated Verax pressure logger connected to an outdoor faucet">
 <span class="hero-indicator" aria-hidden="true"></span>
 </figure></div></div><div class="wrap body"><div class="reading">
+
 <section id="home-introduction"><h2>Introduction</h2><div class="section-content">
 <p>Water utilities across the United States regularly collect residential drinking water samples to monitor lead concentrations. However, in many cases, the utilities aren't the ones collecting these samples. Residents are given a set of instructions, collection bottles and a form to complete. It's then largely up to them to ensure that the entire sampling procedure is carried out correctly.</p>
 <p>The problems with this approach become apparent when we consider what's expected of the resident. They're responsible for ensuring that water remains stagnant for at least six hours, collecting the correct volumes of water in the right sequence and accurately documenting the entire process. Even if residents follow the instructions to the best of their ability, there are factors outside their control that could affect the sample.</p>
@@ -1200,170 +1348,31 @@ footer nav { display:flex;flex-wrap:wrap;gap:12px 24px; }
 </div></section>
 <div class="chapter-next"><a class="action" href="#innovation">Next · Innovation <span>→</span></a></div></div></div></article><article id="innovation" class="wiki-chapter" hidden>
  <div class="chapter-rail"><nav class="contents" aria-label="On this page"><h2>On this page</h2><ol>
-<li><a class="" href="#innovation-scientific-background">Scientific Background</a></li><li><a class="" href="#innovation-product-development">Product Development</a></li><li><a class="" href="#innovation-verax-v1">Verax V1</a></li><li><a class="" href="#innovation-detection-algorithm">Detection Algorithm</a></li><li><a class="" href="#innovation-digital-verification-record">Digital Verification Record</a></li><li><a class="" href="#innovation-interactive-simulator">Interactive Simulator</a></li><li><a class="" href="#innovation-verax-v2">Verax V2</a></li><li><a class="" href="#innovation-novelty">Novelty</a></li><li><a class="" href="#innovation-intellectual-property">Intellectual Property</a></li><li><a class="" href="#innovation-verax-videos">Verax videos</a></li></ol></nav></div>
+<li><a class="" href="#innovation-how-it-works">How It Works</a></li><li><a class="" href="#innovation-see-it-work">See It Work</a></li><li><a class="" href="#innovation-interactive-model">Interactive Model</a></li><li><a class="" href="#innovation-what-our-models-found">What Our Models Found</a></li><li><a class="" href="#innovation-what-we-expect-to-measure">What We Expect to Measure</a></li><li><a class="" href="#innovation-device-design">Device Design</a></li><li><a class="" href="#innovation-what-we-changed-and-why">What We Changed and Why</a></li><li><a class="" href="#innovation-what-makes-verax-different">What Makes Verax Different</a></li><li><a class="" href="#innovation-what-comes-next">What Comes Next</a></li><li><a class="" href="#innovation-protecting-our-work">Protecting Our Work</a></li></ol></nav></div>
  <div class="chapter-main"><div class="chapter-banner intro"><div class="wrap banner-inner"><div class="banner-copy">
- <h1>Our Innovation</h1><div class="banner-line" aria-hidden="true"><span></span><img src="assets/mark.svg" width="44" height="38" alt=""></div><p>Verax connects the six hours before collection to a specific residential lead sample.</p></div><figure class="field-figure cad-render cover-art">
+ <h1>Our Innovation</h1><div class="banner-line" aria-hidden="true"><span></span><img src="assets/mark.svg" width="44" height="38" alt=""></div><p><strong>Verax tells you when your water is ready for a lead test.</strong></p><p>It attaches to an outdoor faucet, watches the home’s water pressure overnight and is designed to warn the resident if anyone uses water. They find out before they fill the bottle, while there’s still time to wait another night.</p></div><figure class="field-figure cad-render cover-art">
  <div class="field-window"><img src="assets/cad-desk.webp" width="2000" height="1400" loading="lazy" alt="Oblique view of the assembled Verax logger resting on a flat surface"></div>
  <figcaption>Assembled V1 logger, with the status face and threaded ring visible.</figcaption></figure></div></div>
  <div class="wrap body"><div class="reading">
-<section id="innovation-scientific-background"><h2>Scientific Background</h2><div class="section-content">
-<p>Water can leave a treatment facility with very little lead and accumulate lead on its way to a household faucet. Lead-containing pipes, solder and plumbing fixtures can release lead into drinking water.</p>
-<p>The concentration measured in a sample depends partly on how long the water has been in contact with these materials. This is why applicable residential lead sampling protocols require a stagnation period of at least six hours.</p>
-<p>Under first- and fifth-liter sampling requirements, water is collected sequentially to help utilities investigate lead contributions from different parts of the plumbing system.</p>
-<p>When we began researching these procedures, we noticed two opportunities for improvement: monitoring the hours before collection and documenting the collection itself.</p>
-<p>Residents should follow their utility’s current instructions. The federal LCRI has a general compliance date of November 1, 2027. At applicable Tier 1 and 2 sites with lead service lines, the rule calls for five consecutive one-liter bottles and analysis of the first and fifth liters. <sup><a href="#sources-ref-1" aria-label="Reference 1">[1]</a></sup> <sup><a href="#sources-ref-2" aria-label="Reference 2">[2]</a></sup> <sup><a href="#sources-ref-3" aria-label="Reference 3">[3]</a></sup> <sup><a href="#sources-ref-4" aria-label="Reference 4">[4]</a></sup></p><details class="section-more"><summary>See the plumbing and bottle illustrations</summary><figure class="field-figure reading-art">
- <div class="field-window"><div class="field-ink" data-sheet="project" role="img" aria-label="Cutaway of water moving through a pipe" style="--field-art:var(--field-project);background-position:100% 0%"></div></div>
- <figcaption>Water can pick up lead as it moves through plumbing.</figcaption>
- </figure><figure class="field-figure reading-art">
- <div class="field-window"><div class="field-ink" data-sheet="project" role="img" aria-label="Two glass sample bottles on a countertop" style="--field-art:var(--field-project);background-position:50% 0%"></div></div>
- <figcaption>Two bottles from the same tap can capture water that sat in different parts of the plumbing.</figcaption>
- </figure></details></div></section><section id="innovation-product-development"><h2>Product Development</h2><div class="section-content">
-<p>Our original design was a machine that could automatically collect five consecutive liters of water from a kitchen faucet.</p>
-<p>However, even if our machine collected every bottle perfectly, we still wouldn't know whether someone had used water during the night.</p>
-<p>We decided to divide our innovation into two versions. V1 addresses stagnation, while V2 extends the system to automated sample collection.</p>
-</div></section><section id="innovation-verax-v1"><h2>Verax V1</h2><div class="section-content">
-<h3>Operating Principle</h3>
-<p>When someone opens a faucet or flushes a toilet, the movement of water through the plumbing system can produce a change in pressure elsewhere in the house.</p>
-<p>This means we may be able to monitor household water use from a single location.</p>
-<p>We chose an outdoor faucet because it provides an accessible connection to the plumbing system without requiring residents to modify their pipes.</p>
-<h3>Hardware</h3>
-<p>Verax connects to a standard three-quarter-inch garden hose thread. Water enters a closed sensing chamber, allowing the pressure transducer to take measurements without continuously drawing water from the plumbing.</p>
-<p>A microcontroller records these measurements alongside their timestamps. The device stores the data locally throughout the monitoring period.</p>
-<div class="scroll"><table><thead><tr><th scope="col">Component</th><th scope="col">Function</th></tr></thead><tbody>
-<tr><th scope="row">Pressure transducer</th><td>Measures household water pressure</td></tr>
-<tr><th scope="row">ADS1115</th><td>Converts analog sensor readings into digital measurements</td></tr>
-<tr><th scope="row">ESP32</th><td>Processes and records sensor readings</td></tr>
-<tr><th scope="row">Real-time clock</th><td>Provides timestamps</td></tr>
-<tr><th scope="row">Battery</th><td>Powers the device overnight</td></tr>
-<tr><th scope="row">LED and button</th><td>Allow residents to operate the logger</td></tr>
-<tr><th scope="row">Protective enclosure</th><td>Houses the electronics</td></tr>
-</tbody></table></div>
-<p>Our initial enclosure design measures 100 × 68 × 36 mm. The fittings and wetted materials still need leak, compatibility and backflow review before residential testing. We selected a candidate sensor with a measurement range of 0–100 psi and established an initial operating target of at least eight hours.</p>
-<h3>Installation</h3>
-<p>The resident connects Verax to an outdoor faucet, opens the faucet and activates the device before beginning stagnation.</p>
-<p>Because Verax measures pressure through a closed chamber, the faucet does not need to continuously discharge water during monitoring.</p>
-<figure class="field-figure cad-render ">
- <div class="field-window"><img src="assets/cad-section-labeled.webp" width="2000" height="1500" loading="lazy" alt="Labeled section showing the hose thread and washer, closed pressure stem, pressure sensor, O-ring, gasket, batteries, logger board, status light, desiccant, and lab-only USB-C"></div>
- <figcaption>The hose washer seals the inlet. Water stops in the pressure stem at the sensor. The board, batteries, and status light sit in the enclosure below.</figcaption></figure><div class="diagram"><svg viewBox="0 0 620 260" role="img" aria-label="Concept schematic from threaded adapter through pressure sensor and controller to timestamped record">
-<g stroke="var(--cobalt)" stroke-width="2" fill="var(--canvas)"><path d="M38 110h60v40H38zM50 98h33v64H50z"/><path d="M98 130H550" stroke-dasharray="5 6"/>
-<rect x="125" y="36" width="347" height="188" rx="15" fill="none" stroke="var(--muted)"/>
-<g id="part0"><path d="M146 112h24V94h57v72h-57v-18h-24z"/><path d="M186 101v58m10-58v58"/></g>
-<g id="part1"><rect x="278" y="69" width="147" height="122" rx="6"/><path d="M300 93h56v56h-56zM356 110h43m-43 13h43m-43 13h43m-94 29h92"/></g>
-<g id="part2"><path d="M509 72h50l27 27v88h-77zM559 72v27h27M525 122h44m-44 16h44m-44 16h31"/></g></g>
-<g fill="var(--ink)" font-size="18" text-anchor="middle"><text x="190" y="61">01</text><text x="350" y="61">02</text><text x="548" y="61">03</text></g></svg>
-<div class="choices" id="parts"><button>01 Sensor</button><button>02 Controller</button><button>03 Record</button></div><p aria-live="polite" id="explain"></p></div><details class="section-more"><summary>Explore the hardware and installation drawings</summary><details class="section-more"><summary>Unlabeled section</summary><figure class="field-figure cad-render ">
- <div class="field-window"><img src="assets/cad-section.webp" width="2000" height="1500" loading="lazy" alt="Side section through the inlet, pressure sensor, and electronics enclosure"></div>
- <figcaption>Unlabeled section through the inlet and electronics enclosure.</figcaption></figure></details><figure class="field-figure technical-figure pressure-path">
 
-<div class="pressure-cutaway" aria-hidden="true">
- <div class="cutaway-thread"></div><div class="cutaway-chamber"><i></i></div><div class="cutaway-sensor"></div><div class="cutaway-leads"></div>
-</div>
-<ol class="technical-flow" role="list">
-<li class="tech-brass"><strong>Hose-thread adapter</strong><span>Connects to the spigot</span></li><li class="tech-water"><strong>Closed sensing chamber</strong><span>Carries water pressure to the sensor</span></li><li class="tech-board"><strong>Pressure transducer</strong><span>Produces an analog voltage</span></li><li class="tech-signal"><strong>Electrical leads</strong><span>Carry the signal to the converter</span></li>
-</ol><figcaption>V1 pressure path, shown as a functional cutaway. The blue chamber ends at the sensing element. The logger has no outlet for continuous flow.</figcaption></figure><figure class="field-figure cad-render ">
- <div class="field-window"><img src="assets/cad-exploded-labeled.webp" width="2400" height="1300" loading="lazy" alt="Exploded assembly labeled with rear cover and screws, silicone gasket, tamper seal, desiccant, battery tray and two AAA batteries, logger board, sensor and O-ring, pressure stem, washer, swivel ring, locking nut, housing, diffuser, bonding tape, and front panel"></div>
- <figcaption>Exploded V1 assembly. The drawing identifies the hose fitting and seals, pressure sensor, logger board, battery tray, enclosure, and front indicator stack.</figcaption></figure><details class="section-more"><summary>Unlabeled exploded view</summary><figure class="field-figure cad-render ">
- <div class="field-window"><img src="assets/cad-exploded.webp" width="2400" height="1300" loading="lazy" alt="Separated Verax enclosure, pressure assembly, circuit board, batteries, and status face"></div>
- <figcaption>Unlabeled exploded view showing how the major assemblies fit together.</figcaption></figure></details><figure class="field-figure technical-figure electronics-map">
-<ol class="technical-flow" role="list">
-<li class="tech-brass"><strong>Analog pressure sensor</strong><span>Pressure → analog voltage</span></li><li class="tech-water"><strong>ADS1115</strong><span>Voltage → digital reading</span></li><li class="tech-board"><strong>ESP32 Feather V2</strong><span>Pairs readings with time and buffers the record</span></li>
-</ol><dl class="technical-branches">
- <div><dt>PCF8523 clock → controller</dt><dd>Provides the time reference.</dd></div>
- <div><dt>Battery → device electronics</dt><dd>Supplies power during monitoring. Rail voltages and wiring are still to be checked.</dd></div>
-</dl><figcaption>Proposed V1 electronics and signal flow. This diagram describes what each module does. Connector pinout and wiring are still open.</figcaption></figure><div class="cad-pair"><figure class="field-figure cad-render ">
- <div class="field-window"><img src="assets/cad-front.webp" width="1400" height="1600" loading="lazy" alt="Front face with a green check and a tightening direction marked above it"></div>
- <figcaption>Front face and status indicator.</figcaption></figure><figure class="field-figure cad-render ">
- <div class="field-window"><img src="assets/cad-back.webp" width="1600" height="1600" loading="lazy" alt="Rear cover with setup instructions and sample-matching serial number"></div>
- <figcaption>Rear cover showing the setup label and a sample-matching serial number.</figcaption></figure></div><div class="cad-pair"><figure class="field-figure cad-render ">
- <div class="field-window"><img src="assets/cad-top.webp" width="1600" height="1600" loading="lazy" alt="Top view into the blue hose threads and washer"></div>
- <figcaption>Top view of the hose-thread inlet and washer.</figcaption></figure><figure class="field-figure cad-render ">
- <div class="field-window"><img src="assets/cad-side.webp" width="1400" height="1600" loading="lazy" alt="Side profile showing the ribbed housing and rear cover seam"></div>
- <figcaption>Side profile of the enclosure and rear cover seam.</figcaption></figure></div><figure class="field-figure cad-render ">
- <div class="field-window"><img src="assets/cad-spigot.webp" width="1600" height="1600" loading="lazy" alt="Verax V1 attached below a brass outdoor spigot"></div>
- <figcaption>V1 mounted on an outdoor spigot using its blue threaded ring.</figcaption></figure><figure class="field-figure cad-render ">
- <div class="field-window"><img src="assets/cad-states.webp" width="3000" height="1392" loading="lazy" alt="Verax indicator states, from no light to amber blink to green pulse"></div>
- <figcaption>Proposed status signals: no light means do not use and contact the lab, blinking amber means ready for the spigot to open, and pulsing green means recording.</figcaption></figure></details></div></section><section id="innovation-detection-algorithm"><h2>Detection Algorithm</h2><div class="section-content">
-<p>One of the difficulties with pressure-based monitoring is that two houses can respond very differently to the same water-use event.</p>
-<p>A toilet flush might cause a substantial pressure drop in one house and a much smaller drop in another. Using a single threshold across every household could cause us to miss events or mistake normal fluctuations for water use.</p>
-<p>Our algorithm is designed to account for these differences by establishing a household-specific pressure baseline.</p>
-<h3>Baseline Calibration</h3>
-<p>The device measures normal pressure and its variation during a quiet period.</p>
-<h3>Signal Processing</h3>
-<p>Sensor noise is reduced while preserving short pressure changes that may indicate water use.</p>
-<h3>Event Detection</h3>
-<p>The algorithm examines the magnitude, duration and rate of pressure changes.</p>
-<h3>Record Generation</h3>
-<p>Potential interruptions are recorded with timestamps. Missing measurements and interruptions in monitoring are also identified.</p>
-<p>Our experimental results will help us determine the thresholds and calibration methods used in the final algorithm.</p>
-</div></section><section id="innovation-digital-verification-record"><h2>Digital Verification Record</h2><div class="section-content">
-<p>Detecting a pressure event is only useful to a utility if it can connect that event to the correct sample.</p>
-<p>Each Verax monitoring session is associated with a unique sampling kit ID. When the sample reaches the laboratory, its identification number can be used to retrieve the corresponding monitoring record.</p>
-<div class="scroll"><table><thead><tr><th scope="col">Record field</th><th scope="col">Information</th></tr></thead><tbody>
-<tr><th scope="row">Sample ID</th><td>Identification number associated with the collection kit</td></tr>
-<tr><th scope="row">Device ID</th><td>Logger used during monitoring</td></tr>
-<tr><th scope="row">Start and end times</th><td>Duration of the monitoring session</td></tr>
-<tr><th scope="row">Pressure events</th><td>Time and characteristics of potential interruptions</td></tr>
-<tr><th scope="row">Data completeness</th><td>Missing or interrupted measurements</td></tr>
-<tr><th scope="row">Tamper indicators</th><td>Potential interference with the device or record</td></tr>
-<tr><th scope="row">Review status</th><td>Summary of the monitoring findings</td></tr>
-</tbody></table></div>
-<p>We are designing the record to be tamper-evident through timestamped measurements, device identification and digital signatures.</p>
-<p>The record gives utilities additional evidence when reviewing a sample. Decisions regarding regulatory sample validity remain with the appropriate authorities.</p>
-<figure class="field-figure technical-figure sample-link">
-<ol class="technical-flow" role="list">
-<li class="tech-water"><strong>Pressure logger</strong><span>Records pressure and time before collection</span></li><li class="tech-brass"><strong>Sampling kit ID</strong><span>Links the monitoring window to the sample</span></li><li class="tech-board"><strong>Laboratory bottle</strong><span>Carries the matching ID to the lab</span></li>
-</ol><figcaption>Proposed Verax sample record. The lab measures the lead concentration. A utility reviewer can consult the associated pressure record.</figcaption></figure> <sup><a href="#sources-ref-2" aria-label="Reference 2">[2]</a></sup> <sup><a href="#sources-ref-13" aria-label="Reference 13">[13]</a></sup><details class="section-more"><summary>See the sample ID illustration</summary><figure class="field-figure reading-art">
- <div class="field-window"><div class="field-ink" data-sheet="wiki" role="img" aria-label="A hand attaching a tag to a sample bottle" style="--field-art:var(--field-wiki);background-position:50% 50%"></div></div>
- <figcaption>The kit ID connects the bottle with its monitoring record.</figcaption>
- </figure></details></div></section><section id="innovation-interactive-simulator"><h2>Interactive Simulator</h2><div class="section-content">
-<p>These examples use simulated pressure measurements to demonstrate the intended operation of Verax.</p>
-<a class="action" href="#demo">Open the sample simulator <span>→</span></a></div></section><section id="innovation-verax-v2"><h2>Verax V2</h2><div class="section-content">
-<h3>Automated Sample Collection</h3>
-<p>Our second-generation design automates sequential water collection.</p>
-<p>One of our main concerns was introducing contamination through the sampling device itself. When lead is being measured at concentrations of parts per billion, adding unnecessary tubing or valves to the collection process creates another potential source of contamination.</p>
-<p>Our solution was to move the bottles instead of redirecting the water.</p>
-<p>A motorized platform positions collection bottles underneath the faucet. Load cells measure the mass of water entering each bottle. Once approximately one liter has been collected, the platform moves the next bottle into position.</p>
-<p>Water flows directly from the faucet into the collection bottles without passing through the automated mechanism.</p>
-<p>The collection times and measured volumes can then be incorporated into the verification record developed for V1.</p>
-<p>Our main engineering challenge for V2 is maintaining continuous collection while minimizing water loss between bottles.</p>
-<figure class="field-figure technical-figure technical-cover">
-<div class="field-window"><img src="assets/sampler-concept.webp" width="1774" height="887" loading="lazy" alt="Concept drawing of five bottles on a straight motorized platform under a kitchen faucet"></div>
-<figcaption>V2 sampler concept. The platform moves along the rail to position each bottle below the tap.</figcaption>
-</figure><figure class="field-figure technical-figure sampler-map">
+<section id="innovation-how-it-works"><h2>How It Works</h2><div class="section-content"><p>Lead gets into water from the pipes, solder and fixtures it sits in. A home has to go at least six hours without using water before a lead sample is taken. One flush can pull in fresh water and restart that process. <sup><a href="#sources-ref-2" aria-label="Reference 2">[2]</a></sup></p>
+   <p><strong>1. Attach.</strong> The resident screws Verax onto an outdoor faucet by turning one blue ring, then opens the faucet. No tools.</p>
+   <p><strong>2. Check.</strong> They run a faucet inside for a few seconds. If Verax sees the pressure change, the home is compatible and the six-hour timer starts.</p>
+   <p><strong>3. Watch.</strong> Verax learns what normal pressure looks like in that home, then checks every change for its size, its length and how fast it happened. If someone uses water, the timer resets and the event is saved.</p>
+   <p><strong>4. Sample.</strong> After six hours with no water use detected, Verax signals that the home is ready. The resident fills the same bottles the utility already uses, and the record goes to the utility under the same ID as the bottle.</p></div></section><section id="innovation-see-it-work"><h2>See It Work</h2><div class="section-content"><figure class="field-figure innovation-clip">
 
-<div class="sampler-drawing" aria-hidden="true">
- <span class="sampler-spout"></span><span class="sampler-stream"></span>
- <div class="sampler-bottles"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
- <div class="sampler-platform"></div>
-</div>
-<ol class="technical-flow" role="list">
-<li class="tech-water"><strong>Faucet</strong><span>Water drops directly into the active bottle</span></li><li class="tech-brass"><strong>Moving platform</strong><span>Indexes five bottles beneath the stream</span></li><li class="tech-board"><strong>Load cells</strong><span>Estimate collected mass after subtracting empty bottle mass</span></li>
-</ol><figcaption>V2 collection concept. The drawing shows the first bottle under the faucet. The proposed platform moves the bottles while the household faucet stays in place.</figcaption></figure></div></section><section id="innovation-novelty"><h2>Novelty</h2><div class="section-content">
-<p>Pressure-based water monitoring already exists. HydroSense, a research project developed at the University of Washington, demonstrated how household water-use events could be detected through pressure measurements at a single location.</p>
-<p>We also examined commercial water monitors such as Flume, Flo by Moen and Phyn.</p>
-<p>These technologies helped us understand what was already possible. However, their primary applications are household consumption monitoring and leak detection.</p>
-<p>Verax applies these principles to residential lead sampling.</p>
-<p>We are developing a system that connects the stagnation period to an individual sample, identifies potential interruptions and provides a record that utilities can review.</p>
-<p>The device is also designed for temporary installation and repeated deployment across different households. A utility can distribute Verax with its sampling bottles, recover it after collection and send it to another resident.</p>
-<p>V2 extends this same record to the collection process.</p>
-<div class="scroll"><table><thead><tr><th scope="col">Technology</th><th scope="col">Primary application</th></tr></thead><tbody>
-<tr><th scope="row">HydroSense</th><td>Single-point household water-use detection</td></tr>
-<tr><th scope="row">Flume</th><td>Household water consumption monitoring</td></tr>
-<tr><th scope="row">Flo by Moen</th><td>Water monitoring and leak protection</td></tr>
-<tr><th scope="row">Traditional lead sampling kits</th><td>Residential water collection</td></tr>
-<tr><th scope="row">Verax</th><td>Monitoring and documenting residential lead sampling conditions</td></tr>
-</tbody></table></div>
- <sup><a href="#sources-ref-5" aria-label="Reference 5">[5]</a></sup> <sup><a href="#sources-ref-6" aria-label="Reference 6">[6]</a></sup> <sup><a href="#sources-ref-7" aria-label="Reference 7">[7]</a></sup> <sup><a href="#sources-ref-16" aria-label="Reference 16">[16]</a></sup><figure class="plan-figure">
-  <a href="assets/plan-competition.webp" target="_blank" rel="noopener" aria-label="Open full-size competitive positioning">
-   <img src="assets/plan-competition.webp" width="1728" height="1152" loading="lazy" decoding="async" alt="Competitive positioning">
-  </a>
-  <figcaption>Qualitative comparison of sampling kits, staff collection, household monitors, and the proposed Verax designs by sampling specialization and independent monitoring.</figcaption>
- </figure></div></section><section id="innovation-intellectual-property"><h2>Intellectual Property</h2><div class="section-content">
-<p>Our prior-art research examines existing pressure-monitoring technologies, water-use detection methods and sampling equipment.</p>
-<p>We do not claim to have invented single-point pressure sensing. Our work focuses on its integration with sample identification, stagnation assessment and utility sampling procedures.</p>
-<p>As we develop Verax, our competitive advantage will come from the software, household pressure datasets and sampling-specific verification system.</p>
-<p>We plan to protect our software through copyright and retain proprietary calibration methods as trade secrets. We are not pursuing a patent filing at this stage.</p>
- <sup><a href="#sources-ref-9" aria-label="Reference 9">[9]</a></sup> <sup><a href="#sources-ref-10" aria-label="Reference 10">[10]</a></sup> <sup><a href="#sources-ref-11" aria-label="Reference 11">[11]</a></sup></div></section><section id="innovation-verax-videos"><h2>Verax videos</h2><div class="section-content"><div class="video-grid">
+ <div class="concept-scene" id="innovation-concept" data-stage="0">
+  <div class="concept-house" aria-hidden="true"><i></i></div>
+  <img src="assets/cad-night.webp" alt="White Verax logger on an outdoor faucet at night" loading="lazy">
+  <div class="concept-reading"><span id="concept-event">House at night</span>
+   <svg viewBox="0 0 320 70" aria-hidden="true"><path class="concept-steady" d="M2 22h316"/><path class="concept-dip" d="M2 22h118q12 0 16 25h35q13 0 17-25h130"/></svg>
+   <strong id="concept-status">Counting</strong>
+  </div>
+ </div>
+ <figcaption>Concept animation.</figcaption>
+ <button type="button" class="outline" id="innovation-playback">Pause animation</button>
+ <span id="innovation-playback-status" class="innovation-visually-hidden" aria-live="polite"></span>
+</figure><details class="section-more" id="innovation-verax-videos"><summary>Verax videos</summary><div class="video-grid">
 <div class="video-card">
 <div class="video-frame"><iframe title="Verax video 1" src="https://www.youtube-nocookie.com/embed/qFbyP5zd8VU" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
 <a href="https://youtu.be/qFbyP5zd8VU">Watch video 1 on YouTube</a>
@@ -1374,42 +1383,201 @@ footer nav { display:flex;flex-wrap:wrap;gap:12px 24px; }
 <div class="video-frame"><iframe title="Verax video 3" src="https://www.youtube-nocookie.com/embed/BSZM3HeR4yk" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
 <a href="https://youtu.be/BSZM3HeR4yk">Watch video 3 on YouTube</a>
 </div>
-</div></div></section>
+</div></details></div></section><section id="innovation-interactive-model"><h2>Interactive Model</h2><div class="section-content"><p>Try a fixture to see how it changes pressure at the outdoor faucet. In this demo, a drop of at least 1 psi restarts the six-hour timer. Smaller drops leave the timer running. Each 12 seconds represents six hours, and you can fill the sample bottle when the timer finishes.</p><div class="innovation-demo tracebox" id="innovation-demo">
+ <div class="innovation-trace">
+  <svg viewBox="0 0 460 145" role="img" aria-label="Live simulated pressure trace with an alert level at 55 psi">
+   <text x="8" y="34">56 psi</text><path class="innovation-gridline" d="M64 30H450"/>
+   <text x="8" y="65">Alert level</text><path class="innovation-alert" d="M64 61H450"/>
+   <path id="innovation-pressure"/><g id="innovation-marker"><circle r="4"/><text y="-9"></text></g>
+  </svg>
+ </div>
+ <div class="innovation-status">
+  <div class="innovation-ring" id="innovation-ring"><img src="assets/cad-front.webp" alt="White Verax V1 logger" loading="lazy"></div>
+  <div id="innovation-clock">0:00</div>
+  <p id="innovation-status" aria-live="polite">Counting. No water use detected.</p>
+ </div>
+ <div class="choices innovation-controls">
+  <button type="button" class="action" data-draw="toilet">Flush the toilet</button>
+  <button type="button" data-draw="shower">Take a shower</button>
+  <button type="button" data-draw="kitchen">Run the kitchen faucet</button>
+  <button type="button" data-draw="fridge">Use the fridge dispenser</button>
+  <button type="button" id="innovation-reset">Start over</button>
+  <button type="button" class="action" id="innovation-fill" hidden>Fill the bottle</button>
+ </div>
+ <div id="innovation-record" class="record" aria-live="polite" hidden></div>
+</div>
+<p>Simulated demo. Pressure drops are typical values from our computer model of compatible homes.</p><a class="action" href="#demo">Open the full simulator <span>→</span></a></div></section><section id="innovation-what-our-models-found"><h2>What Our Models Found</h2><div class="section-content"><dl class="business-overview">
+   <div><dt>Fewer bad samples with a Verax alert</dt><dd>94%</dd></div>
+   <div><dt>Toilet refills detected</dt><dd>99.9%</dd></div>
+   <div><dt>Sensor for the whole house</dt><dd>1</dd></div>
+   <div><dt>Permanent changes to the plumbing</dt><dd>0</dd></div>
+  </dl><p><em>Detection and alert results come from our computer models of compatible homes, which have a pressure regulator ahead of the outdoor faucet.</em></p><a class="action" href="#validation-computer-models">See all of our computer models <span>→</span></a></div></section><section id="innovation-what-we-expect-to-measure"><h2>What We Expect to Measure</h2><div class="section-content"><p>The pipes in a house are connected, so opening a tap in the bathroom can change the pressure at a faucet in the yard. Researchers at the University of Washington used this idea in 2009 to identify fixtures with 97.9% accuracy across ten homes. <sup><a href="#sources-ref-5" aria-label="Reference 5">[5]</a></sup></p>
+   <p>Before testing our own homes, we used a computer model to predict what each fixture should do. Then we check those predictions with a pressure gauge.</p>
+   <div id="innovation-ranges" class="business-chart"></div>
+   <p><em>Bars show the middle 90% of simulated homes with a regulator ahead of the outdoor faucet.</em></p></div></section><section id="innovation-device-design"><h2>Device Design</h2><div class="section-content"><p>V1 is a water-drop-shaped case, 72 × 110 × 38 mm, that hangs from the faucet. Select a part to see what it does.</p><div class="innovation-cutaway">
+ <figure class="field-figure">
+  <div class="cutaway-view">
+   <img src="assets/cad-section-labeled.webp" alt="Labeled cutaway of the white Verax V1 logger" loading="lazy">
+   <div class="cutaway-parts" role="group" aria-label="Verax parts"><button type="button" aria-label="1. Blue ring" aria-pressed="true" data-name="Blue ring" data-description="Fits a standard 3/4-inch garden hose connection. Turning it is the whole installation." style="--x:40%;--y:9%">1</button><button type="button" aria-label="2. Closed stem" aria-pressed="false" data-name="Closed stem" data-description="Water stops here. It never reaches the electronics, and Verax doesn’t use any water while it’s monitoring." style="--x:50%;--y:25%">2</button><button type="button" aria-label="3. Pressure sensor" aria-pressed="false" data-name="Pressure sensor" data-description="Reads from 0 to 100 psi." style="--x:50%;--y:34%">3</button><button type="button" aria-label="4. Bluetooth microcontroller" aria-pressed="false" data-name="Bluetooth microcontroller" data-description="Times, stores and sends the readings." style="--x:55%;--y:52%">4</button><button type="button" aria-label="5. Two AAA batteries" aria-pressed="false" data-name="Two AAA batteries" data-description="Designed to run for at least eight hours." style="--x:46%;--y:62%">5</button><button type="button" aria-label="6. Status light" aria-pressed="false" data-name="Status light" data-description="Shows that Verax is recording." style="--x:62%;--y:65%">6</button><button type="button" aria-label="7. Tamper seal" aria-pressed="false" data-name="Tamper seal" data-description="Covers one case screw and shows if the logger has been opened." style="--x:43%;--y:85%">7</button></div>
+  </div>
+  <figcaption>CAD render.</figcaption>
+ </figure>
+ <div class="record" id="innovation-part-description" aria-live="polite"><h3>Blue ring</h3><p>Fits a standard 3/4-inch garden hose connection. Turning it is the whole installation.</p></div>
+</div></div></section><section id="innovation-what-we-changed-and-why"><h2>What We Changed and Why</h2><div class="section-content"><div class="innovation-changes"><div class="team-profile">
+ <div class="team-profile-heading"><h3>From filling bottles to watching the water</h3></div>
+ <div class="innovation-change-content">
+  <figure><svg viewBox="0 0 74 32" aria-hidden="true"><path d="M9 10v15h7V10h-2V6h-3v4zm12 0v15h7V10h-2V6h-3v4zm12 0v15h7V10h-2V6h-3v4zm12 0v15h7V10h-2V6h-3v4zm12 0v15h7V10h-2V6h-3v4z"/></svg><figcaption><strong>Before:</strong> a machine that filled five sample bottles.</figcaption></figure>
+  <span aria-hidden="true">↓</span>
+  <figure><img src="assets/cad-spigot.webp" alt="White Verax V1 CAD render" loading="lazy"><figcaption><strong>After:</strong> a logger that watches the hours before the sample. <span>CAD render.</span></figcaption></figure>
+  <p><strong>Why:</strong> a perfectly filled bottle still can’t tell you if someone flushed at 3 a.m.</p>
+ </div>
+</div><div class="team-profile">
+ <div class="team-profile-heading"><h3>From a box to a drop</h3></div>
+ <div class="innovation-change-content">
+  <figure><svg viewBox="0 0 74 32" aria-hidden="true"><rect x="20" y="4" width="34" height="25" rx="3"/><circle cx="37" cy="14" r="3"/></svg><figcaption><strong>Before:</strong> a rectangular case with an on/off button.</figcaption></figure>
+  <span aria-hidden="true">↓</span>
+  <figure><img src="assets/cad-hero.webp" alt="White Verax V1 CAD render" loading="lazy"><figcaption><strong>After:</strong> a water-drop case with no button. <span>CAD render.</span></figcaption></figure>
+  <p><strong>Why:</strong> opening the faucet starts it, so there’s one less step to forget.</p>
+ </div>
+</div><div class="team-profile">
+ <div class="team-profile-heading"><h3>From a record to a warning</h3></div>
+ <div class="innovation-change-content">
+  <figure><svg viewBox="0 0 74 32" aria-hidden="true"><path d="M25 3h20l6 6v20H25zM45 3v6h6M30 13h15m-15 5h15m-15 5h10"/></svg><figcaption><strong>Before:</strong> the utility found out about a bad night afterward.</figcaption></figure>
+  <span aria-hidden="true">↓</span>
+  <figure><img src="assets/cad-states.webp" alt="White Verax V1 CAD render" loading="lazy"><figcaption><strong>After:</strong> the resident finds out before taking the sample. <span>CAD render.</span></figcaption></figure>
+  <p><strong>Why:</strong> it’s better to stop a bad sample than to explain one.</p>
+ </div>
+</div></div></div></section><section id="innovation-what-makes-verax-different"><h2>What Makes Verax Different</h2><div class="section-content"><div class="scroll"><table><thead><tr><th scope="col">Method</th><th scope="col">Tells the resident when to sample</th><th scope="col">Linked to the lead sample</th><th scope="col">Travels between homes</th><th scope="col">Works without home WiFi</th></tr></thead><tbody>
+   <tr><th scope="row">Paper form</th><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><th scope="row">Utility smart meter</th><td>No</td><td>No</td><td>No</td><td>Yes</td></tr><tr><th scope="row">Flume</th><td>No</td><td>No</td><td>Not designed to</td><td>No</td></tr><tr><th scope="row">Flo by Moen</th><td>No</td><td>No</td><td>No</td><td>No</td></tr><tr><th scope="row">Verax (by design)</th><td><strong>Yes</strong></td><td><strong>Yes</strong></td><td><strong>Yes</strong></td><td><strong>Yes</strong></td></tr></tbody></table></div>
+   <p>Water monitors already exist, and they’re good at finding leaks. We didn’t find one built for a lead test. <sup><a href="#sources-ref-5" aria-label="Reference 5">[5]</a></sup> <sup><a href="#sources-ref-6" aria-label="Reference 6">[6]</a></sup> <sup><a href="#sources-ref-7" aria-label="Reference 7">[7]</a></sup></p>
+   <p>Every restart is saved, so a bad night can’t be hidden. The signal also comes before the lab result exists, so nobody can use Verax to throw out a high lead number.</p></div></section><section id="innovation-what-comes-next"><h2>What Comes Next</h2><div class="section-content"><p>V2 adds a motorized platform that slides five bottles under the faucet and weighs each one as it fills. The water goes straight into the bottle, with no tubes or valves that could add lead.</p>
+   <figure class="field-figure"><div class="field-window"><img src="assets/sampler-concept.webp" alt="V2 concept with five bottles on a motorized platform" loading="lazy"></div><figcaption>V2 concept.</figcaption></figure></div></section><section id="innovation-protecting-our-work"><h2>Protecting Our Work</h2><div class="section-content"><p>Three University of Washington patents cover pressure-based water sensing, and our work is in the lead-testing system built around the sensor. <sup><a href="#sources-ref-9" aria-label="Reference 9">[9]</a></sup> <sup><a href="#sources-ref-10" aria-label="Reference 10">[10]</a></sup> <sup><a href="#sources-ref-11" aria-label="Reference 11">[11]</a></sup> We plan to copyright our software and keep our calibration methods as trade secrets.</p></div></section>
 <div class="chapter-next"><a class="action" href="#validation">Next · Research <span>→</span></a></div></div></div></div></article><article id="validation" class="wiki-chapter" hidden>
  <div class="chapter-rail"><nav class="contents" aria-label="On this page"><h2>On this page</h2><ol>
-<li><a class="" href="#validation-research-objectives">Research Objectives</a></li><li><a class="" href="#validation-pressure-gauge-experiments">Pressure Gauge Experiments</a></li><li><a class="" href="#validation-simulation-study">Simulation Study</a></li><li><a class="" href="#validation-computer-models">Computer Models</a></li><li><a class="" href="#validation-overnight-monitoring">Overnight Monitoring</a></li><li><a class="" href="#validation-sampling-form-audit">Sampling Form Audit</a></li><li><a class="" href="#validation-customer-discovery">Customer Discovery</a></li><li><a class="" href="#validation-v2-testing">V2 Testing</a></li><li><a class="" href="#validation-development-progress">Development Progress</a></li></ol></nav></div>
+<li><a class="" href="#validation-sampling-form-review">Sampling Form Review</a></li><li><a class="" href="#validation-expert-interviews">Expert Interviews</a></li><li><a class="" href="#validation-pressure-detection-model">Pressure Detection Model</a></li><li><a class="" href="#validation-test-flush-calibration">Test Flush Calibration</a></li><li><a class="" href="#validation-sensor-requirements">Sensor Requirements</a></li><li><a class="" href="#validation-citywide-sampling-model">Citywide Sampling Model</a></li><li><a class="" href="#validation-validation-plan">Validation Plan</a></li><li><a class="" href="#validation-what-changed-because-of-our-research">What Changed Because of Our Research</a></li><li><a class="" href="#validation-how-the-models-work">How the Models Work</a></li><li><a class="" href="#validation-computational-modeling">Computational Modeling</a></li><li><a class="" href="#validation-simulation-study">Simulation Study</a></li><li><a class="" href="#validation-pressure-signals-on-real-water-mains">Pressure Signals on Real Water Mains</a></li><li><a class="" href="#validation-computer-models">Computer Models</a></li></ol></nav></div>
  <div class="chapter-main"><div class="chapter-banner intro"><div class="wrap banner-inner"><div class="banner-copy">
- <h1>Research and Validation</h1><div class="banner-line" aria-hidden="true"><span></span><img src="assets/mark.svg" width="44" height="38" alt=""></div><p>We’re testing whether indoor water use can be observed from an outdoor faucet and whether that information can help utilities.</p></div><figure class="field-figure cover-art">
+ <h1>Our Research</h1><div class="banner-line" aria-hidden="true"><span></span><img src="assets/mark.svg" width="44" height="38" alt=""></div><p><strong>We read the forms, asked the experts and built eight computer models.</strong></p><p>Here's what we learned, including the parts that made us change our design.</p></div><figure class="field-figure cover-art">
  <div class="field-window"><div class="field-ink" data-sheet="research" role="img" aria-label="A faucet bench test with a pressure gauge" style="--field-art:var(--field-research);background-position:0% 0%"></div></div>
- <figcaption>The planned bench trials compare a known draw with the pressure response.</figcaption>
  </figure></div></div>
  <div class="wrap body"><div class="reading">
-<section id="validation-research-objectives"><h2>Research Objectives</h2><div class="section-content">
-<p>Before building an electronic pressure logger, we needed to answer a more fundamental question: could we observe indoor water use from an outdoor faucet?</p>
-<p>We also wanted to understand how utilities currently document residential sampling conditions and whether the information provided by Verax would be useful to them.</p>
-</div></section><section id="validation-pressure-gauge-experiments"><h2>Pressure Gauge Experiments</h2><div class="section-content">
-<h3>Experimental Design</h3>
-<p>We designed an experiment using a mechanical water pressure gauge attached to an outdoor faucet.</p>
-<p>Each experiment begins with a ten-minute baseline measurement. We then activate different fixtures inside the house and record the pressure response at the outdoor faucet.</p>
-<p>We included fixtures with different water demands because detecting a shower or toilet flush alone would tell us very little about our ability to detect smaller interruptions.</p>
-<div class="scroll"><table><thead><tr><th scope="col">Household activity</th><th scope="col">Trials per household</th></tr></thead><tbody>
-<tr><th scope="row">Toilet flush</th><td>5</td></tr>
-<tr><th scope="row">Kitchen faucet</th><td>5</td></tr>
-<tr><th scope="row">Bathroom faucet at low flow</th><td>5</td></tr>
-<tr><th scope="row">Shower</th><td>3</td></tr>
-<tr><th scope="row">Refrigerator water dispenser or ice maker</th><td>3</td></tr>
-<tr><th scope="row">Total</th><td>21</td></tr>
-</tbody></table></div>
-<p>For each trial, we record the baseline pressure, minimum observed pressure and whether the event produced a distinguishable pressure change.</p>
-<p>Repeating the experiment across different households allows us to examine how plumbing configurations influence our measurements.</p>
-<p>Experimental results are pending.</p>
-<figure class="field-figure technical-figure trial-setup">
-<ol class="technical-flow" role="list">
-<li class="tech-brass"><strong>Outdoor faucet</strong><span>Connect a gauge to the monitoring point</span></li><li class="tech-water"><strong>Quiet baseline</strong><span>Observe pressure for ten minutes</span></li><li class="tech-board"><strong>Timed fixture draw</strong><span>Compare starting pressure with the lowest reading</span></li>
-</ol><figcaption>Planned gauge trial. Separate quiet intervals help distinguish fixture events from ordinary supply fluctuations.</figcaption></figure> <sup><a href="#sources-ref-13" aria-label="Reference 13">[13]</a></sup><details class="section-more"><summary>See the gauge illustration</summary><figure class="field-figure reading-art">
- <div class="field-window"><div class="field-ink" data-sheet="project" role="img" aria-label="A round mechanical pressure gauge" style="--field-art:var(--field-project);background-position:100% 100%"></div></div>
- <figcaption>The gauge is a reference for the electronic readings.</figcaption>
- </figure></details></div></section><section id="validation-simulation-study"><h2>Simulation Study</h2><div class="section-content">
+<dl class="business-overview"><div><dt>lead sampling forms reviewed</dt><dd>10</dd></div><div><dt>experts contacted</dt><dd>12</dd></div><div><dt>simulated water draws</dt><dd>500,000</dd></div><div><dt>computer models</dt><dd>8</dd></div></dl>
+<section id="validation-sampling-form-review"><h2>Sampling Form Review</h2><div class="section-content">
+<p>Before a lead sample, a resident has to keep the water off for at least six hours. We wanted to know how anyone checks that, so we pulled ten sampling forms and instructions used across the United States, including the EPA's own template.</p>
+<p>All ten have the resident write down when the water was last used and sign their name. None of them includes an independent check. None says what to do if somebody uses water by accident, and only Vermont's tells the resident to warn the rest of the household.</p>
+<p>Right now, the whole system runs on one person's memory of what everybody else did that night.</p>
+<figure class="plan-figure">
+<a href="assets/new1_forms.webp" target="_blank" rel="noopener"><img src="assets/new1_forms.webp" alt="Dot chart of ten lead sampling forms. All ten have the resident write the times and sign. One says to tell the household. None says what to do if water is used, and none includes an independent check." loading="lazy"></a>
+<figcaption><strong>Sampling Form Review</strong><br>
+Forms and instructions from EPA, six states, and three local water systems or counties. <sup><a href="#sources-ref-20" aria-label="Reference 20">[20]</a></sup>
+</figcaption>
+</figure>
+</div></section><section id="validation-expert-interviews"><h2>Expert Interviews</h2><div class="section-content">
+<p>We emailed 12 experts and have heard back from two so far.</p>
+<p><strong>A compliance manager at a city water utility</strong> told us they count on residents to write down truthful times. They've needed only two resamples in two years, because a resample only follows a high result. That answer changed how we saw the problem. If a flush makes a result too low, nothing happens, and nobody goes back to check.</p>
+<p><strong>A specialist at a university household water program</strong> told us people will use an extra device if it's easy and they understand why it matters. We took out the on/off button and cut setup down to one blue ring.</p>
+</div></section><section id="validation-pressure-detection-model"><h2>Pressure Detection Model</h2><div class="section-content">
+<p>The pipes in a house are connected. Open a tap in one room and the pressure can drop everywhere else.</p>
+<p>We built a model that makes thousands of virtual homes, each with its own pipes, and runs the water in them. Toilets came through clearly. In homes with a pressure regulator ahead of the outdoor faucet, the model caught 99.9% of toilet refills.</p>
+<figure class="plan-figure">
+<a href="assets/simulation-1.webp" target="_blank" rel="noopener"><img src="assets/simulation-1.webp" alt="Bar chart of simulated detection rates by fixture." loading="lazy"></a>
+<figcaption><strong>Pressure Detection Model</strong><br>
+Simulated data.
+</figcaption>
+</figure>
+<p><a class="action" href="#validation-simulation-study">Read the full simulation study <span>→</span></a></p>
+</div></section><section id="validation-test-flush-calibration"><h2>Test Flush Calibration</h2><div class="section-content">
+<p>Our first detector had a problem. It used the same alert level for every home, and in homes without a pressure regulator it missed a quarter of the large draws. We can't just skip those homes, because plenty of them could have lead pipes.</p>
+<p>So we tried something new. During setup, the resident flushes a toilet once. Verax records what that flush looks like in that house and sets its own alert level from it. It also looks for the sharp drop of a valve opening, because pressure changes from the street tend to be slower.</p>
+
+<div class="tracebox detector-demo" id="research-detector" data-mode="first">
+ <div class="choices" role="group" aria-label="Detector">
+  <button type="button" data-detector="first" aria-pressed="true">First detector</button>
+  <button type="button" data-detector="test" aria-pressed="false">Test flush detector</button>
+ </div>
+ <svg viewBox="0 0 540 215" role="img" aria-labelledby="detector-title detector-description">
+  <title id="detector-title">Test Flush Calibration: Simulated Pressure Without a Regulator</title>
+  <desc id="detector-description">A slow street-pressure dip is followed by a sharp 0.8 psi toilet flush dip.</desc>
+  <path class="detector-baseline" d="M34 50H520"/>
+  <text x="34" y="42">Normal pressure</text>
+  <path class="detector-pressure" d="M34 50H66 M109 50H138 C167 50 184 97 213 97S258 50 298 50H340L346 130H375Q386 130 393 50H520"/>
+  <path class="detector-pressure detector-test" d="M66 50H76L81 103H91Q99 103 107 50H109"/>
+  <path class="detector-pressure detector-first" d="M66 50H109"/>
+  <g class="detector-first"><path class="detector-level" d="M34 150H520"/><text x="34" y="172">Fixed alert · 1 psi below normal</text></g>
+  <g class="detector-test">
+   <path class="detector-level" d="M110 113H520"/>
+   <text x="119" y="135">Alert set from test flush</text>
+   <text x="51" y="74">Test flush</text><circle cx="346" cy="130" r="5"/>
+  </g>
+  <text x="161" y="195">Slow street dip</text><text x="334" y="195">Toilet flush · 0.8 psi</text>
+ </svg>
+ <p id="detector-status" aria-live="polite">The fixed alert is below the toilet flush. It misses the draw.</p>
+ <p class="label">Illustration of how each detector works.</p>
+</div>
+<p>One flush made a big difference. In homes with no regulator, detection of large draws went from 75% to 92%, and the share of monitoring periods with a false alarm fell from 38% to 17%. Bad samples dropped from 150 to 22 for every 1,000 homes.</p>
+<figure class="plan-figure">
+<a href="assets/new2_test_flush.webp" target="_blank" rel="noopener"><img src="assets/new2_test_flush.webp" alt="Bar chart. Large draws caught rise from 75% to 92% in homes with no regulator, and from 59% to 88% when the faucet comes before the regulator. Homes with a regulator stay at about 100%." loading="lazy"></a>
+<figcaption><strong>Test Flush Calibration: Detection by Plumbing Type</strong><br>
+Simulated data.
+</figcaption>
+</figure>
+<figure class="plan-figure">
+<a href="assets/new3_hard_homes.webp" target="_blank" rel="noopener"><img src="assets/new3_hard_homes.webp" alt="Bar chart of bad samples per 1,000 homes with no regulator: 150 without Verax, 69 with the first detector and 22 with the test flush detector." loading="lazy"></a>
+<figcaption><strong>Test Flush Calibration: Bad Samples Without a Regulator</strong><br>
+Simulated data.
+</figcaption>
+</figure>
+<p>The test flush does a second job too. If Verax can't feel it, the home isn't a good fit, and the resident finds out in the first minute instead of after a wasted night. We haven't found another product that calibrates itself this way for a lead test.</p>
+</div></section><section id="validation-sensor-requirements"><h2>Sensor Requirements</h2><div class="section-content">
+<p>The pressure sensor was about half the cost of our first parts list, so we tested how good it really needs to be. In compatible homes, the model still caught about 95% of large draws with a sensor four times noisier than the one we'd planned around.</p>
+<p>That gives us room to bring the price down.</p>
+</div></section><section id="validation-citywide-sampling-model"><h2>Citywide Sampling Model</h2><div class="section-content">
+<p>A city decides if it has a lead problem by testing a group of homes. We modeled a city with a real problem, at 12 parts per billion, and disturbed the samples in half of its homes. It missed the problem 30% of the time. With Verax, that fell to 12%.</p>
+<figure class="plan-figure">
+<a href="assets/model1_city_missed.webp" target="_blank" rel="noopener"><img src="assets/model1_city_missed.webp" alt="Line chart of the chance a city misses its lead problem, with and without Verax." loading="lazy"></a>
+<figcaption><strong>Citywide Sampling Model</strong></figcaption>
+</figure>
+</div></section><section id="validation-validation-plan"><h2>Validation Plan</h2><div class="section-content">
+<p>Our gauge test runs 21 draws in each home, from a toilet to a fridge dispenser. We wrote our predictions down first, so the test can prove us wrong.</p>
+<p>We also worked out how much proof is enough. If Verax catches 59 large draws in a row, we can say with 95% confidence that it catches at least 95% of them. Our plan covers 52, so we're adding at least seven more.</p>
+<figure class="plan-figure">
+<a href="assets/model5_proof.webp" target="_blank" rel="noopener"><img src="assets/model5_proof.webp" alt="Line chart of the detection rate that can be proven as more draws are tested." loading="lazy"></a>
+<figcaption><strong>Validation Plan</strong></figcaption>
+</figure>
+</div></section><section id="validation-what-changed-because-of-our-research"><h2>What Changed Because of Our Research</h2><div class="section-content">
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">What we learned</th>
+<th scope="col">What we did</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th scope="row">A record after the fact can't save a bad sample</th>
+<td>Verax warns the resident first</td>
+</tr>
+<tr class="even">
+<th scope="row">Every house reacts differently to a flush</th>
+<td>Each home gets its own test flush</td>
+</tr>
+<tr class="odd">
+<th scope="row">Some faucets block the signal</th>
+<td>Setup checks the home before the test starts</td>
+</tr>
+<tr class="even">
+<th scope="row">People skip steps that are confusing</th>
+<td>No on/off button</td>
+</tr>
+</tbody>
+</table></div>
+</div></section><section id="validation-how-the-models-work"><h2>How the Models Work</h2><div class="section-content">
+<details class="section-more"><summary>How the models work</summary><p>The models use pipe friction, regulator behavior, the volume of each draw and the way lead spreads into still water. The test flush model ran 24,000 simulated monitoring periods, each just under two hours long. We chose some inputs ourselves, including street pressure changes, sensor noise, family habits and lead levels. We also assumed that street pressure changes are slower than an indoor valve opening. The bad-sample results don't include the extra nights caused by false alarms, which is the next thing we want to improve in homes without a regulator. AI tools helped us write the code and find the forms.</p>
+<p><a class="action" href="assets/verax_computer_models.pdf" download>Download the computer models <span>↓</span></a></p></details>
+</div></section><section id="validation-computational-modeling"><h2>Computational Modeling</h2><div class="section-content"><p>Our team got into modeling through Genesis, our iGEM project. We changed the conditions in a simulation to see how a fungus might grow under stress. We brought that same approach to Verax by varying the plumbing and overnight water use across virtual homes.</p><p>We made these models to decide what to test in real homes. They helped us predict which fixtures would leave a clear pressure signal and where a fixed alert could miss water use. The interactive demos show how the device would respond. The studies explore what might happen across many different homes.</p></div></section><section id="validation-simulation-study"><h2>Simulation Study</h2><div class="section-content">
 <p>Before testing Verax in real homes, we wanted to know what to expect. We built a computer model that creates thousands of virtual homes, each with different pipes and plumbing, and then "uses" water inside them by flushing toilets, running showers and opening faucets. For each one, the model estimates how much the water pressure would change at the outdoor faucet and whether Verax would notice. We simulated 500,000 water draws and 24,000 hours of overnight monitoring. The model also estimates how a single flush during the night could make a home's lead level look lower than it really is. These results are predictions, and our household experiments will show how well they match real homes.</p>
 <dl class="business-overview" aria-label="Simulation highlights">
 <div>
@@ -1447,7 +1615,8 @@ High-lead samples that could read at or below 10 ppb after one flush
 </dl>
 <p><em>Simulated results. Compatible homes have a pressure regulator ahead of the outdoor faucet.</em></p>
 <p>Chart previews were recreated from the supplied figures. Where exact values were unavailable, plotted values are approximate.</p>
-<h3 id="why-we-built-a-model">Why We Built a Model</h3>
+<details class="section-more">
+<summary id="why-we-built-a-model">Why We Built a Model</summary>
 <p>Testing one house tells us about one house. Pipe sizes, pressure regulators and faucet connections can all change what our sensor sees.</p>
 <p>We wanted to know what to expect before testing real homes, so we simulated 500,000 water draws, 4,000 six-hour nights and 20,000 lead pipes. The overnight simulation calculated pressure once per second, for a total of 86.4 million readings.</p>
 <h3 id="detecting-water-use">Detecting Water Use</h3>
@@ -1508,7 +1677,10 @@ Detection with and without fast pressure pulses, in homes without a regulator. S
 <h3 id="what-comes-next">What Comes Next</h3>
 <p>The model gives us predictions. Our household experiments will show whether they're right. We'll compare measured pressure drops with these ranges and report the results that don't match.</p>
 <p>AI tools helped us write the code and this summary.</p>
-</div></section><section id="validation-computer-models"><h2>Computer Models</h2><div class="section-content">
+</details>
+</div></section><section id="validation-pressure-signals-on-real-water-mains"><h2>Pressure Signals on Real Water Mains</h2><div class="section-content"><p>Ismail’s analysis added a calculated toilet-refill dip to two recorded water-main pressure traces. The dip stands out on the calm trace and is much harder to see on the rough one. The pressure background comes from real recordings. The flush was simulated, and the study did not test a Verax device.</p>
+ <figure class="plan-figure"><a href="assets/research-pressure-recordings.webp" target="_blank" rel="noopener"><img src="assets/research-pressure-recordings.webp" width="2000" height="1600" loading="lazy" alt="Two water-main traces with a simulated toilet refill. A 1.9 psi dip is visible on the calmer Padua trace, and a 0.14 psi dip is difficult to distinguish on the noisier Imperial trace."></a><figcaption>Recorded water-main pressure with simulated toilet refills. Data from Meniconi et al. and Jara Arriagada and Stoianov, CC BY 4.0.</figcaption></figure>
+ <p><a href="https://github.com/Pratheey/Verax/tree/62d9b4d8ac0357d9f753257496e4825b83dd8edc/research/simulation">View Ismail’s notebook, data and source credits on GitHub</a> · <a href="https://github.com/Pratheey/Verax/blob/62d9b4d8ac0357d9f753257496e4825b83dd8edc/research/report/Verax_Technical_Brief_1.pdf">Read the draft technical brief</a></p></div></section><section id="validation-computer-models"><h2>Computer Models</h2><div class="section-content"><details class="section-more"><summary>Read the five computer models</summary>
 <p>We built five computer models to answer the biggest questions about Verax, from a single household to an entire city.</p>
 <dl class="business-overview" aria-label="Model highlights">
 <div>
@@ -1618,166 +1790,264 @@ chance of profit in year three
 <h3 id="how-the-models-work">How the Models Work</h3>
 <p>These models use pipe friction, still-water lead diffusion, the volume of each draw and standard confidence limits. They build on our first simulation study. We chose some inputs ourselves, including household size, how often people forget, lead levels, sales and costs. Models 1 and 2 assume that homes with an alert wait for another night, and that flushed water is replaced with lead-free water. Our household experiments will test the predictions. AI tools helped us write the code and these summaries.</p>
 <p><a href="assets/verax_computer_models.pdf">Download all five models</a></p>
-</div></section><section id="validation-overnight-monitoring"><h2>Overnight Monitoring</h2><div class="section-content">
-<p>Controlled fixture experiments help us determine whether water-use events can produce measurable pressure changes. Our next question is whether we can distinguish these events from normal pressure fluctuations over an entire night.</p>
-<p>We will compare timestamped logger measurements with independently documented household water use.</p>
-<p>This allows us to evaluate both missed events and false alarms.</p>
-<div class="scroll"><table><thead><tr><th scope="col">Performance measure</th><th scope="col">Target or evaluation method</th></tr></thead><tbody>
-<tr><th scope="row">Monitoring duration</th><td>At least 8 hours</td></tr>
-<tr><th scope="row">Controlled event detection</th><td>At least 95%</td></tr>
-<tr><th scope="row">False alarms</th><td>Number per monitored hour</td></tr>
-<tr><th scope="row">Data completeness</th><td>Percentage of expected measurements recorded</td></tr>
-<tr><th scope="row">Household compatibility</th><td>Performance across different plumbing configurations</td></tr>
-</tbody></table></div>
-<p>The 95% detection rate is our initial engineering target. We will report measured performance separately.</p>
-<figure class="field-figure reading-art">
- <div class="field-window"><div class="field-ink" data-sheet="wiki" role="img" aria-label="A stopwatch beside a pressure trace" style="--field-art:var(--field-wiki);background-position:50% 100%"></div></div>
- <figcaption>Independent times help us check which flags match real events.</figcaption>
- </figure><figure data-slot="trial"><span class="label">Pending evidence</span><figcaption>Observed traces and detection rates will be reported with trial counts.</figcaption></figure></div></section><section id="validation-sampling-form-audit"><h2>Sampling Form Audit</h2><div class="section-content">
-<p>While researching residential lead testing, we noticed that utilities use different instructions and certification forms.</p>
-<p>We designed an audit of 30 sampling forms to examine what utilities ask residents to document and whether they have any independent means of checking stagnation.</p>
-<p>Our audit considers the following questions:</p>
-<ul>
-<li>Does the form specify a minimum stagnation period?</li>
-<li>Does it require residents to record the start and end times?</li>
-<li>Does the resident certify that the instructions were followed?</li>
-<li>Is there a verification method beyond the resident's account?</li>
-<li>What instructions are provided if the sampling procedure is interrupted?</li>
-</ul>
-<p>Audit counts and reviewer agreement are pending.</p>
-<figure class="field-figure reading-art">
- <div class="field-window"><div class="field-ink" data-sheet="research" role="img" aria-label="A sampling form with checkboxes" style="--field-art:var(--field-research);background-position:0% 50%"></div></div>
- <figcaption>The audit compares what utilities ask residents to record.</figcaption>
- </figure> <sup><a href="#sources-ref-13" aria-label="Reference 13">[13]</a></sup></div></section><section id="validation-customer-discovery"><h2>Customer Discovery</h2><div class="section-content">
-<p>Developing a device that can detect water use is only part of the project. We also need to understand what utilities would actually do with that information.</p>
-<p>We identified utility personnel and environmental laboratory professionals as potential sources of feedback.</p>
-<p>Our outreach focuses on how residential samples are collected, what happens when sampling instructions are not followed and how much time and money utilities spend addressing collection problems.</p>
-<p>We also ask whether a monitoring device could be distributed with existing sampling kits.</p>
-<p>Interview findings and approved quotations are pending.</p>
-<details class="section-more"><summary>See the stakeholder illustration</summary><figure class="field-figure reading-art">
- <div class="field-window"><div class="field-ink" data-sheet="research" role="img" aria-label="Two people discussing a sample kit" style="--field-art:var(--field-research);background-position:100% 0%"></div></div>
- <figcaption>Utility and resident feedback can shape how a kit is used.</figcaption>
- </figure></details><figure data-slot="feedback"><span class="label">Pending evidence</span><figcaption>Interview findings will be shared after review.</figcaption></figure><figure class="plan-figure">
-  <a href="assets/plan-discovery.webp" target="_blank" rel="noopener" aria-label="Open full-size customer discovery cycle">
-   <img src="assets/plan-discovery.webp" width="1728" height="1152" loading="lazy" decoding="async" alt="Customer discovery cycle">
-  </a>
-  <figcaption>A feedback loop that starts with utility interviews, then uses design changes, pilot testing, and feedback to guide the next round.</figcaption>
- </figure></div></section><section id="validation-v2-testing"><h2>V2 Testing</h2><div class="section-content">
-<p>Our automated sampler introduces a different set of engineering challenges.</p>
-<p>We will evaluate the accuracy of the collected volumes at different faucet flow rates and measure the amount of water lost when the platform changes bottles.</p>
-<p>We also intend to compare manually and automatically collected samples through laboratory analysis to investigate whether the automated collection process preserves sample integrity.</p>
-</div></section><section id="validation-development-progress"><h2>Development Progress</h2><div class="section-content">
-<p>Our immediate priority is establishing the performance of V1 across different households. These measurements will help us refine the detection algorithm before moving toward utility pilots.</p>
-<p>The automated sampling mechanism will be developed separately as V2.</p>
-</div></section>
+</details></div></section>
 <div class="chapter-next"><a class="action" href="#business">Next · Business <span>→</span></a></div></div></div></div></article><article id="business" class="wiki-chapter" hidden>
  <div class="chapter-rail"><nav class="contents" aria-label="On this page"><h2>On this page</h2><ol>
-<li><a class="" href="#business-business-overview">Business Overview</a></li><li><a class="" href="#business-stakeholder-analysis">Stakeholder Analysis</a></li><li><a class="" href="#business-value-proposition">Value Proposition</a></li><li><a class="" href="#business-market-analysis">Market Analysis</a></li><li><a class="" href="#business-target-customers">Target Customers</a></li><li><a class="" href="#business-competitive-analysis">Competitive Analysis</a></li><li><a class="" href="#business-business-model-canvas">Business Model Canvas</a></li><li><a class="" href="#business-revenue-model">Revenue Model</a></li><li><a class="" href="#business-manufacturing-costs">Manufacturing Costs</a></li><li><a class="" href="#business-distribution-costs">Distribution Costs</a></li><li><a class="" href="#business-revenue-and-cost-per-use">Revenue and Cost Per Use</a></li><li><a class="" href="#business-financial-projections">Financial Projections</a></li><li><a class="" href="#business-break-even-analysis">Break-Even Analysis</a></li><li><a class="" href="#business-customer-return-on-investment">Customer Return on Investment</a></li><li><a class="" href="#business-equipment-reuse">Equipment Reuse</a></li><li><a class="" href="#business-swot-analysis">SWOT Analysis</a></li><li><a class="" href="#business-pestle-analysis">PESTLE Analysis</a></li><li><a class="" href="#business-porters-five-forces">Porter's Five Forces</a></li><li><a class="" href="#business-go-to-market-strategy">Go-to-Market Strategy</a></li><li><a class="" href="#business-fundraising">Fundraising</a></li><li><a class="" href="#business-commercial-roadmap">Commercial Roadmap</a></li><li><a class="" href="#business-risk-management">Risk Management</a></li></ol></nav></div>
+<li><a class="" href="#business-how-it-works-as-a-business">How It Works as a Business</a></li><li><a class="" href="#business-value-to-utilities">Value to Utilities</a></li><li><a class="" href="#business-starting-with-the-busiest-homes">Starting With the Busiest Homes</a></li><li><a class="" href="#business-launch-markets">Launch Markets</a></li><li><a class="" href="#business-our-market">Our Market</a></li><li><a class="" href="#business-unit-economics">Unit Economics</a></li><li><a class="" href="#business-financial-projections">Financial Projections</a></li><li><a class="" href="#business-a-smaller-fleet">A Smaller Fleet</a></li><li><a class="" href="#business-competitive-analysis">Competitive Analysis</a></li><li><a class="" href="#business-after-the-lead-pipes-are-gone">After the Lead Pipes Are Gone</a></li><li><a class="" href="#business-what-were-raising">What We're Raising</a></li><li><a class="" href="#business-our-plan">Our Plan</a></li><li><a class="" href="#business-the-full-analysis">The Full Analysis</a></li></ol></nav></div>
  <div class="chapter-main"><div class="chapter-banner intro"><div class="wrap banner-inner"><div class="banner-copy">
- <h1>Entrepreneurship</h1><div class="banner-line" aria-hidden="true"><span></span><img src="assets/mark.svg" width="44" height="38" alt=""></div><p>Our proposed lease gives utilities temporary use of a reusable logger and access to the associated monitoring record.</p></div><figure class="field-figure cover-art">
- <div class="field-window"><div class="field-ink" data-sheet="research" role="img" aria-label="A carton packed with bottles and a logger" style="--field-art:var(--field-research);background-position:50% 50%"></div></div>
- <figcaption>Bundling would let the logger travel with an existing sampling kit.</figcaption>
- </figure></div></div>
+ <h1>Business</h1><div class="banner-line" aria-hidden="true"><span></span><img src="assets/mark.svg" width="44" height="38" alt=""></div><p><strong>For $4,500, a city can protect a full round of lead testing.</strong></p><p>That's 100 homes at $45 each. Chicago pays about $31,000 on average to replace a single lead pipe. <sup><a href="#sources-ref-18" aria-label="Reference 18">[18]</a></sup></p></div><figure class="field-figure cad-render cover-art">
+ <div class="field-window"><img src="assets/cad-kit.webp" width="2000" height="1600" loading="lazy" alt="Open kit box containing a sample bottle, the Verax logger, and a setup card"></div>
+ <figcaption>Proposed kit packaging with a logger and one example of a labeled first-draw bottle.</figcaption></figure></div></div>
  <div class="wrap body"><div class="reading">
-<section id="business-business-overview"><h2>Business Overview</h2><div class="section-content">
-<p>Our customers are water utilities, but the people operating Verax are residents. This distinction influenced how we designed our business.</p>
-<p>We didn't want utilities to purchase a separate device for every household they test. Residential lead sampling occurs periodically, which means a device can be recovered and reused once a sampling event is completed.</p>
-<p>Our business model is based on a $45 lease per sampling event. Utilities receive temporary use of the logger and access to its verification record.</p>
-<div class="scroll"><table><thead><tr><th scope="col">Key metric</th><th scope="col">Estimate</th></tr></thead><tbody>
-<tr><th scope="row">Price per sampling event</th><td>$45</td></tr>
-<tr><th scope="row">Initial US market opportunity</th><td>$20.25 million</td></tr>
-<tr><th scope="row">Bundled contribution margin</th><td>60%</td></tr>
-<tr><th scope="row">Initial funding target</th><td>$85,000</td></tr>
-</tbody></table></div>
-<p>All financial estimates on this page apply to V1. The manufacturing costs and pricing of V2 will be developed separately.</p>
-</div></section><section id="business-stakeholder-analysis"><h2>Stakeholder Analysis</h2><div class="section-content">
-<h3>Water Utilities</h3>
-<p>Utilities coordinate residential sampling programs and review the resulting records. They are our primary customers.</p>
-<h3>Residents</h3>
-<p>Residents install and operate Verax. The device must be simple enough for someone with no technical experience to use correctly.</p>
-<h3>Environmental Laboratories</h3>
-<p>Laboratories analyze the collected samples. Those that already distribute sampling kits could also help us distribute Verax.</p>
-<h3>Regulatory Agencies</h3>
-<p>Federal and state agencies establish sampling requirements and oversee compliance. These requirements influence how we design and present our monitoring records.</p>
-<h3>Communities</h3>
-<p>Residents benefit from the information utilities obtain through drinking water monitoring.</p>
+<dl class="business-overview"><div><dt>per home tested</dt><dd>$45</dd></div><div><dt>contribution margin</dt><dd>60%</dd></div><div><dt>first-year US market</dt><dd>$20.25M</dd></div><div><dt>chance of profit in year three</dt><dd>95%</dd></div></dl><p><em>The profit result comes from 100,000 simulated business plans. The market figure is our estimate for the first year of new federal testing rules.</em></p>
+<section id="business-how-it-works-as-a-business"><h2>How It Works as a Business</h2><div class="section-content">
+<p>Utilities rent Verax for $45 per test. It goes out in the same box as the sample bottles, comes back when the test is done and gets sent to the next home.</p>
+<p>The resident uses it, but the utility pays for it. That's why we designed it to fit the kits utilities already mail instead of asking them to start something new.</p>
+</div></section><section id="business-value-to-utilities"><h2>Value to Utilities</h2><div class="section-content">
+<p>Our first idea was that Verax would save money on repeat samples. Then a utility told us it had only needed two in two years. We dropped that argument.</p>
+<p>What we're really selling is a result the utility can trust. Cities use lead tests to decide how to treat their water and where to act. A test that reads too low can send those decisions the wrong way, and nothing in the process today would catch it.</p>
 <figure class="plan-figure">
-  <a href="assets/plan-stakeholders.webp" target="_blank" rel="noopener" aria-label="Open full-size stakeholder ecosystem">
-   <img src="assets/plan-stakeholders.webp" width="1728" height="1152" loading="lazy" decoding="async" alt="Stakeholder ecosystem">
-  </a>
-  <figcaption>Proposed roles for utilities, residents, labs, distributors, regulators, and communities.</figcaption>
- </figure></div></section><section id="business-value-proposition"><h2>Value Proposition</h2><div class="section-content">
-<p>A utility receiving a conventional residential lead sample may have a completed certification form but little independent information about water use during the preceding night.</p>
-<p>Verax provides a timestamped pressure record associated with that sample.</p>
-<div class="scroll"><table><thead><tr><th scope="col">Customer need</th><th scope="col">Verax feature</th></tr></thead><tbody>
-<tr><th scope="row">Documentation of stagnation</th><td>Overnight pressure monitoring</td></tr>
-<tr><th scope="row">Identification of potential interruptions</th><td>Household-specific detection algorithm</td></tr>
-<tr><th scope="row">Matching records to samples</th><td>Unique sampling kit IDs</td></tr>
-<tr><th scope="row">Simple residential installation</th><td>Standard outdoor faucet connection</td></tr>
-<tr><th scope="row">Manageable deployment costs</th><td>Reusable equipment</td></tr>
-</tbody></table></div>
-<p>The value of Verax comes from providing this information within the utility's existing sampling process.</p>
+<a href="assets/new7_cost.webp" target="_blank" rel="noopener"><img src="assets/new7_cost.webp" alt="Bar chart. Verax in 100 homes costs $4,500. Replacing one lead pipe costs $12,500 on average nationally and $31,000 in Chicago." loading="lazy"></a>
+<figcaption><strong>Value to Utilities</strong><br>
+Pipe replacement costs from WBEZ, Grist and Inside Climate News, 2026. <sup><a href="#sources-ref-18" aria-label="Reference 18">[18]</a></sup>
+</figcaption>
+</figure>
+</div></section><section id="business-starting-with-the-busiest-homes"><h2>Starting With the Busiest Homes</h2><div class="section-content">
+<p>A utility doesn't have to use Verax everywhere. In our model, stopping one bad sample costs $726 in a one-person home and $164 in a home of five, because bigger households are more likely to slip.</p>
+<p>That gives utilities a simple way to start small. Send Verax to the largest households first.</p>
 <figure class="plan-figure">
-  <a href="assets/plan-value.webp" target="_blank" rel="noopener" aria-label="Open full-size value proposition canvas">
-   <img src="assets/plan-value.webp" width="1728" height="1152" loading="lazy" decoding="async" alt="Value proposition canvas">
-  </a>
-  <figcaption>Pairs utility needs such as traceable samples and manageable costs with proposed features such as timestamps, reusable kits, and independent pressure monitoring.</figcaption>
- </figure></div></section><section id="business-market-analysis"><h2>Market Analysis</h2><div class="section-content">
-<h3>Total Addressable Market</h3>
-<p>We calculated our market using the estimated number of residential lead sampling events in the United States. We chose this approach because the value of the entire water treatment industry tells us very little about how many Verax devices we could realistically deploy.</p>
-<p>Our model considers water system size, lead service line status and applicable monitoring frequencies.</p>
-<p>We estimate approximately 450,000 sampling events in the initial monitoring year. At $45 per event, this represents a market opportunity of $20.25 million.</p>
-<p>Under a reduced-monitoring scenario, we estimate approximately 170,000 annual sampling events, representing $7.65 million.</p>
-<h3>Serviceable Available Market</h3>
-<p>Our initial target consists of approximately 1,400 water systems serving more than 10,000 people with known lead service lines.</p>
-<p>Using the sampling frequencies in our initial-year model, we estimate approximately 180,000 eligible sampling events. At our proposed price, this represents an $8.1 million market.</p>
-<h3>Serviceable Obtainable Market</h3>
-<p>Our third-year goal is to reach 1,800 sampling events annually.</p>
-<p>For perspective, 15 utilities conducting two annual monitoring rounds of 60 households each would account for 1,800 events.</p>
-<p>This would generate $81,000 in annual revenue.</p>
-<div class="scroll"><table><thead><tr><th scope="col">Market</th><th scope="col">Estimated sampling events</th><th scope="col">Estimated value</th></tr></thead><tbody>
-<tr><th scope="row">Initial-year TAM</th><td>450,000</td><td>$20.25M</td></tr>
-<tr><th scope="row">Reduced-monitoring TAM</th><td>170,000</td><td>$7.65M</td></tr>
-<tr><th scope="row">Initial-year SAM</th><td>180,000</td><td>$8.1M</td></tr>
-<tr><th scope="row">Year-three sales target</th><td>1,800</td><td>$81,000</td></tr>
-</tbody></table></div>
-<p>These are planning estimates and sales targets. The initial-year SAM uses a different schedule from the reduced-monitoring scenario.</p>
- <sup><a href="#sources-ref-12" aria-label="Reference 12">[12]</a></sup> <sup><a href="#sources-ref-14" aria-label="Reference 14">[14]</a></sup><figure class="plan-figure">
-  <a href="assets/plan-market.webp" target="_blank" rel="noopener" aria-label="Open full-size market opportunity">
-   <img src="assets/plan-market.webp" width="1728" height="1152" loading="lazy" decoding="async" alt="Market opportunity">
-  </a>
-  <figcaption>Earlier planning estimates at $45 per event. Initial-year TAM: 450,000 events. Subsequent-year TAM: 170,000. Provisional initial-year SAM: 180,000. Year-three target: 1,800.</figcaption>
- </figure></div></section><section id="business-target-customers"><h2>Target Customers</h2><div class="section-content">
-<h3>Water Utilities</h3>
-<p>We intend to prioritize utilities with substantial lead monitoring requirements. These organizations already have established methods of distributing sampling kits and coordinating laboratory analysis.</p>
-<h3>Environmental Laboratories</h3>
-<p>Some laboratories distribute sampling materials to multiple utilities. A distribution agreement with one laboratory could therefore help us reach several utility customers.</p>
-<h3>Geographic Strategy</h3>
-<p>Our team is based in Fullerton, California, making Southern California a practical location for prototype testing.</p>
-<p>However, our commercial market is not limited to California. We intend to prioritize regions with substantial lead service line inventories, where residential lead monitoring is particularly relevant.</p>
+<a href="assets/new10_targeting.webp" target="_blank" rel="noopener"><img src="assets/new10_targeting.webp" alt="Bar chart. Cost per bad sample stopped falls from $726 in a one-person home to $164 in a five-person home." loading="lazy"></a>
+<figcaption>
+Simulated data.
+</figcaption>
+</figure>
+</div></section><section id="business-launch-markets"><h2>Launch Markets</h2><div class="section-content">
+<p>We test at home in California, where utilities have reported no lead service lines. We'd sell where the lead is.</p>
+<figure class="plan-figure">
+<a href="assets/new8_launch.webp" target="_blank" rel="noopener"><img src="assets/new8_launch.webp" alt="Bar chart of reported lead service lines: Chicago 387,000, Cleveland 235,000, New York 112,000, Detroit 80,000, Milwaukee 74,000, Denver 64,000 and St. Louis 63,000." loading="lazy"></a>
+<figcaption><strong>Launch Markets</strong><br>
+Lead service lines reported by utilities, compiled by NRDC. <sup><a href="#sources-ref-19" aria-label="Reference 19">[19]</a></sup>
+</figcaption>
+</figure>
+<p>Our first targets are around the Great Lakes, where four of these seven cities are. Most outdoor faucets there can't be used in freezing weather, so we'd start with warm-season testing.</p>
+</div></section><section id="business-our-market"><h2>Our Market</h2><div class="section-content">
+<p>We counted tests instead of borrowing the value of the whole water industry. Each home sampled is one chance to use Verax.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th scope="col">Category</th>
+<th scope="col">Tests per year</th>
+<th scope="col">Value at $45</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th scope="row">All US tests, first year of the new rules</th>
+<td>450,000</td>
+<td>$20.25M</td>
+</tr>
+<tr class="even">
+<th scope="row">Larger systems with known lead lines</th>
+<td>180,000</td>
+<td>$8.1M</td>
+</tr>
+<tr class="odd">
+<th scope="row">Our year-three goal</th>
+<td>1,800</td>
+<td>$81,000</td>
+</tr>
+</tbody>
+</table></div>
+<p>Our year-three goal is 1% of the tests in our target market. Fifteen utilities testing 60 homes twice a year would get us there. Testing slows down after the first year, and we estimate about 170,000 tests a year on a reduced schedule. <sup><a href="#sources-ref-12" aria-label="Reference 12">[12]</a></sup> <sup><a href="#sources-ref-14" aria-label="Reference 14">[14]</a></sup></p>
+</div></section><section id="business-unit-economics"><h2>Unit Economics</h2><div class="section-content">
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th scope="col">Category</th>
+<th scope="col">Mailed alone</th>
+<th scope="col">In the sample kit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th scope="row">Extra shipping</th>
+<td>$17.00</td>
+<td>$0.00</td>
+</tr>
+<tr class="even">
+<th scope="row">Lost equipment</th>
+<td>$7.81</td>
+<td>$7.81</td>
+</tr>
+<tr class="odd">
+<th scope="row">Wear</th>
+<td>$3.90</td>
+<td>$3.90</td>
+</tr>
+<tr class="even">
+<th scope="row">Handling</th>
+<td>$3.33</td>
+<td>$3.33</td>
+</tr>
+<tr class="odd">
+<th scope="row">Supplies and support</th>
+<td>$3.00</td>
+<td>$3.00</td>
+</tr>
+<tr class="even">
+<th scope="row"><strong>Cost per use</strong></th>
+<td><strong>$35</strong></td>
+<td><strong>$18</strong></td>
+</tr>
+<tr class="odd">
+<th scope="row"><strong>Left from $45</strong></th>
+<td><strong>$10</strong></td>
+<td><strong>$27</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Shipping was the biggest surprise in our numbers. Putting Verax in a kit that's already being mailed cuts our cost almost in half, so we want to work with the labs that send those kits.</p>
+<p>Our newest design should cost about $110 in parts, down from $156. We haven't counted that savings here yet.</p>
+</div></section><section id="business-financial-projections"><h2>Financial Projections</h2><div class="section-content">
+<p>We let a computer run our business 100,000 times with different sales and costs. It lost money in year one every time, which is normal for a company building its first devices. By year three it made a profit 95% of the time.</p>
+<figure class="plan-figure">
+<a href="assets/model4_profit.webp" target="_blank" rel="noopener"><img src="assets/model4_profit.webp" alt="Interval chart of yearly profit across 100,000 simulations." loading="lazy"></a>
+<figcaption><strong>Financial Projections</strong></figcaption>
+</figure>
+<p>We break even at 1,093 uses a year. At our goal of 1,800, we'd have about $19,100 left after expenses.</p>
+<form class="calc business-model" data-model="break-even">
+<div class="model-inputs"><label for="break-price">Price per event ($)<input type="number" id="break-price" name="break-price" value="45" min="0" max="10000" step="0.01" required></label><label for="break-cost">Variable cost per event ($)<input type="number" id="break-cost" name="break-cost" value="18" min="0" max="10000" step="0.01" required></label><label for="break-fixed">Annual fixed expenses ($)<input type="number" id="break-fixed" name="break-fixed" value="29500" min="0" max="10000000" step="1" required></label><label for="break-volume">Annual events<input type="number" id="break-volume" name="break-volume" value="1800" min="0" max="1000000" step="1" required></label></div>
+<output aria-live="polite"></output>
+<button type="reset" class="outline">Reset assumptions</button>
+<p>The $29,500 default is an illustrative assumption inferred from an earlier break-even estimate.</p>
+</form>
+</div></section><section id="business-a-smaller-fleet"><h2>A Smaller Fleet</h2><div class="section-content">
+<p>If every utility tested in the same month, we'd need 395 loggers to handle 1,800 tests a year. Spread each round over six months and we'd need 88. We'll schedule customers so their testing seasons don't pile up.</p>
+<figure class="plan-figure">
+<a href="assets/model4_fleet.webp" target="_blank" rel="noopener"><img src="assets/model4_fleet.webp" alt="Bar chart of loggers needed by how long each sampling round lasts." loading="lazy"></a>
+</figure>
 </div></section><section id="business-competitive-analysis"><h2>Competitive Analysis</h2><div class="section-content">
-<p>We examined both conventional sampling methods and existing household water monitors.</p>
-<h3>Traditional Sampling Kits</h3>
-<p>Conventional kits are inexpensive and familiar to utilities. They generally include bottles, collection instructions and a form completed by the resident.</p>
-<p>Verax is designed to work alongside these kits by providing additional information about the stagnation period.</p>
-<h3>Flume</h3>
-<p>Flume uses a sensor attached to a compatible water meter to monitor household water consumption and identify unusual usage.</p>
-<h3>Flo by Moen</h3>
-<p>Flo by Moen is designed for continuous household water monitoring and leak protection. It is installed within the plumbing system.</p>
-<h3>Phyn</h3>
-<p>Phyn offers household water monitoring and leak detection technologies that analyze changes in water use and pressure.</p>
-<h3>HydroSense</h3>
-<p>HydroSense demonstrated that household water-use events could be identified using pressure measurements from a single location. This research is particularly relevant to the development of our detection algorithm.</p>
-<h3>Competitive Comparison</h3>
-<div class="scroll"><table><thead><tr><th scope="col">Capability</th><th scope="col">Traditional kits</th><th scope="col">Household monitors</th><th scope="col">Verax V1</th><th scope="col">Verax V2</th></tr></thead><tbody>
-<tr><th scope="row">Residential lead sampling</th><td>Yes</td><td>Not primary application</td><td>Designed for this</td><td>Designed for this</td></tr>
-<tr><th scope="row">Independent water-use monitoring</th><td>Generally no</td><td>Varies</td><td>Planned</td><td>Builds on V1</td></tr>
-<tr><th scope="row">Sample-linked monitoring record</th><td>Varies</td><td>Not typical</td><td>Planned</td><td>Planned</td></tr>
-<tr><th scope="row">Reusable utility deployment</th><td>Varies</td><td>Varies</td><td>Yes, by design</td><td>Yes, by design</td></tr>
-<tr><th scope="row">Automated sequential collection</th><td>No</td><td>No</td><td>No</td><td>Planned</td></tr>
-</tbody></table></div>
-<p>We see existing water-monitoring technologies as evidence that household water-use detection is possible. Our focus is on developing that capability into a product designed around residential lead sampling.</p>
- <sup><a href="#sources-ref-5" aria-label="Reference 5">[5]</a></sup> <sup><a href="#sources-ref-6" aria-label="Reference 6">[6]</a></sup> <sup><a href="#sources-ref-7" aria-label="Reference 7">[7]</a></sup> <sup><a href="#sources-ref-16" aria-label="Reference 16">[16]</a></sup></div></section><section id="business-business-model-canvas"><h2>Business Model Canvas</h2><div class="section-content">
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">Category</th>
+<th scope="col">Sees water use on its own</th>
+<th scope="col">Made for lead tests</th>
+<th scope="col">Tells the resident when to sample</th>
+<th scope="col">Goes home to home</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th scope="row">Paper form</th>
+<td>No</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<th scope="row">Smart meter</th>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<th scope="row">Flume, Flo, Phyn</th>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+<td>Not designed to</td>
+</tr>
+<tr class="even">
+<th scope="row"><strong>Verax (by design)</strong></th>
+<td><strong>Yes</strong></td>
+<td><strong>Yes</strong></td>
+<td><strong>Yes</strong></td>
+<td><strong>Yes</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Home water monitors are good products, and some see smaller draws than we do. They stay in one house and were made to find leaks. A utility that already has detailed smart meter data may not need us. We're building for the ones that don't.</p>
+</div></section><section id="business-after-the-lead-pipes-are-gone"><h2>After the Lead Pipes Are Gone</h2><div class="section-content">
+<p>Federal rules aim to replace lead service lines within about ten years. <sup><a href="#sources-ref-21" aria-label="Reference 21">[21]</a></sup> Solder and older fixtures can still put lead in water after that, and schools have to test too. EPA recommends letting school water sit 8 to 18 hours before sampling. <sup><a href="#sources-ref-22" aria-label="Reference 22">[22]</a></sup> One $45 use shared across 30 school taps would cost $1.50 a tap, and we want to test whether Verax can work in buildings that size.</p>
+</div></section><section id="business-what-were-raising"><h2>What We're Raising</h2><div class="section-content">
+<p>We're looking for $85,000 in three stages. Each one has to work before we ask for the next.</p>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">Stage</th>
+<th scope="col">Amount</th>
+<th scope="col">What it proves</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th scope="row">Six loggers and home tests</th>
+<td>$3,300</td>
+<td>Verax detects water use in real homes</td>
+</tr>
+<tr class="even">
+<th scope="row">30 loggers and 120 pilot tests</th>
+<td>$14,300</td>
+<td>Residents can use it and utilities want it</td>
+</tr>
+<tr class="odd">
+<th scope="row">Larger production run</th>
+<td>$67,000</td>
+<td>We can build and certify it at scale</td>
+</tr>
+</tbody>
+</table></div>
+</div></section><section id="business-our-plan"><h2>Our Plan</h2><div class="section-content">
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th scope="col">When</th>
+<th scope="col">What</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th scope="row">Months 0 to 3</th>
+<td>Pressure tests and interviews</td>
+</tr>
+<tr class="even">
+<th scope="row">Months 3 to 6</th>
+<td>Working logger</td>
+</tr>
+<tr class="odd">
+<th scope="row">Months 6 to 12</th>
+<td>More homes, durability tests</td>
+</tr>
+<tr class="even">
+<th scope="row">Months 12 to 18</th>
+<td>First utility pilots</td>
+</tr>
+<tr class="odd">
+<th scope="row">Months 18 to 24</th>
+<td>Repeat customers and lab partners</td>
+</tr>
+<tr class="even">
+<th scope="row">Months 24 to 36</th>
+<td>V2 automated sampler</td>
+</tr>
+</tbody>
+</table></div>
+</div></section><section id="business-the-full-analysis"><h2>The Full Analysis</h2><div class="section-content">
+<div id="business-analysis-details"><details id="business-business-model-canvas" class="section-more"><summary>Business Model Canvas</summary>
 <div class="scroll"><table><thead><tr><th scope="col">Element</th><th scope="col">Verax</th></tr></thead><tbody>
 <tr><th scope="row">Key partners</th><td>Water utilities, laboratories, suppliers and manufacturers</td></tr>
 <tr><th scope="row">Key activities</th><td>Hardware development, algorithm testing, equipment maintenance and distribution</td></tr>
@@ -1794,155 +2064,7 @@ chance of profit in year three
    <img src="assets/plan-business-model.webp" width="1728" height="1152" loading="lazy" decoding="async" alt="Business model canvas">
   </a>
   <figcaption>The proposed $45-per-event service combines a reusable logger, a sample-linked record, and utility or lab distribution.</figcaption>
- </figure></div></section><section id="business-revenue-model"><h2>Revenue Model</h2><div class="section-content">
-<p>Utilities pay $45 for each sampling event that uses Verax.</p>
-<p>Once the resident collects their sample, the logger is returned and inspected before being distributed to another household.</p>
-<p>This allows the same device to generate revenue across multiple sampling events.</p>
-<p>We also plan to offer recurring service agreements to utilities that conduct regular monitoring rounds.</p>
-</div></section><section id="business-manufacturing-costs"><h2>Manufacturing Costs</h2><div class="section-content">
-<p>Our initial component estimate is based on the hardware selected for V1.</p>
-<div class="scroll"><table><thead><tr><th scope="col">Component group</th><th scope="col">Estimated cost</th></tr></thead><tbody>
-<tr><th scope="row">Pressure sensor and adapter</th><td>$80.95</td></tr>
-<tr><th scope="row">Controller and converter</th><td>$34.90</td></tr>
-<tr><th scope="row">Clock, power supply and battery</th><td>$24.80</td></tr>
-<tr><th scope="row">Enclosure, seals and hardware</th><td>$15.45</td></tr>
-<tr><th scope="row">Total</th><td>$156.10</td></tr>
-</tbody></table></div>
-<p>The pressure sensor accounts for approximately half of our initial component expenses.</p>
-<p>As we develop the electronic prototype, we will investigate whether lower-cost sensors can provide the measurement performance we need. Larger production runs may also allow us to reduce costs through custom circuit boards and manufactured enclosures.</p>
-</div></section><section id="business-distribution-costs"><h2>Distribution Costs</h2><div class="section-content">
-<p>One of the most important findings from our cost model was how much shipping affected our business.</p>
-<p>Sending Verax separately from the sampling bottles would add an estimated $17 to each deployment.</p>
-<p>If we distribute the logger alongside the utility's existing sampling kit, we could avoid much of that additional expense.</p>
-<div class="scroll"><table><thead><tr><th scope="col">Expense</th><th scope="col">Standalone</th><th scope="col">Bundled</th></tr></thead><tbody>
-<tr><th scope="row">Additional round-trip shipping</th><td>$17.00</td><td>$0.00</td></tr>
-<tr><th scope="row">Handling</th><td>$3.33</td><td>$3.33</td></tr>
-<tr><th scope="row">Equipment loss allowance</th><td>$7.81</td><td>$7.81</td></tr>
-<tr><th scope="row">Equipment wear</th><td>$3.90</td><td>$3.90</td></tr>
-<tr><th scope="row">Consumables and support</th><td>$3.00</td><td>$3.00</td></tr>
-<tr><th scope="row">Total</th><td>$35.04</td><td>$18.04</td></tr>
-</tbody></table></div>
-<p>Our model assumes a 5% equipment loss allowance, approximately 40 uses per logger and ten minutes of handling per deployment.</p>
-<p>We use rounded costs of $35 and $18 in our financial projections.</p>
-<figure class="field-figure cad-render ">
- <div class="field-window"><img src="assets/cad-kit.webp" width="2000" height="1600" loading="lazy" alt="Open kit box containing a sample bottle, the Verax logger, and a setup card"></div>
- <figcaption>Proposed kit packaging with a logger and one example of a labeled first-draw bottle.</figcaption></figure></div></section><section id="business-revenue-and-cost-per-use"><h2>Revenue and Cost Per Use</h2><div class="section-content">
-<div class="scroll"><table><thead><tr><th scope="col">Metric</th><th scope="col">Standalone</th><th scope="col">Bundled</th></tr></thead><tbody>
-<tr><th scope="row">Revenue per event</th><td>$45</td><td>$45</td></tr>
-<tr><th scope="row">Cost per event</th><td>$35</td><td>$18</td></tr>
-<tr><th scope="row">Contribution per event</th><td>$10</td><td>$27</td></tr>
-<tr><th scope="row">Contribution margin</th><td>22.2%</td><td>60%</td></tr>
-</tbody></table></div>
-<p>Bundled distribution reduces our estimated cost per use by approximately 49%.</p>
-<p>This is why we consider laboratory partnerships an important part of our business. They could improve both our distribution network and our financial performance.</p>
-<div class="calc"><div class="choices" id="shipping"><button>With bottles</button><button>Separate shipment</button></div>
-<label for="volume">Annual sampling events</label><input type="range" min="0" max="4000" step="50" id="volume" value="1800">
-<label for="price">Lease per event</label><input type="range" min="39" max="55" value="45" id="price">
-<output id="totals" aria-live="polite"></output></div><figure class="plan-figure">
-  <a href="assets/plan-unit-economics.webp" target="_blank" rel="noopener" aria-label="Open full-size unit economics">
-   <img src="assets/plan-unit-economics.webp" width="1728" height="1152" loading="lazy" decoding="async" alt="Unit economics">
-  </a>
-  <figcaption>At $45 per event, standalone shipping leaves $10 in contribution and bundled shipping leaves $27 before fixed expenses.</figcaption>
- </figure></div></section><section id="business-financial-projections"><h2>Financial Projections</h2><div class="section-content">
-<p>We developed three sales scenarios to examine how different adoption rates would affect revenue.</p>
-<h3>Annual Sampling Events</h3>
-<div class="scroll"><table><thead><tr><th scope="col">Scenario</th><th scope="col">Year 1</th><th scope="col">Year 2</th><th scope="col">Year 3</th></tr></thead><tbody>
-<tr><th scope="row">Low adoption</th><td>100</td><td>350</td><td>900</td></tr>
-<tr><th scope="row">Base case</th><td>250</td><td>800</td><td>1,800</td></tr>
-<tr><th scope="row">High adoption</th><td>500</td><td>1,500</td><td>3,500</td></tr>
-</tbody></table></div>
-<h3>Annual Revenue</h3>
-<div class="scroll"><table><thead><tr><th scope="col">Scenario</th><th scope="col">Year 1</th><th scope="col">Year 2</th><th scope="col">Year 3</th></tr></thead><tbody>
-<tr><th scope="row">Low adoption</th><td>$4,500</td><td>$15,750</td><td>$40,500</td></tr>
-<tr><th scope="row">Base case</th><td>$11,250</td><td>$36,000</td><td>$81,000</td></tr>
-<tr><th scope="row">High adoption</th><td>$22,500</td><td>$67,500</td><td>$157,500</td></tr>
-</tbody></table></div>
-<h3>Base Case Financial Model</h3>
-<div class="scroll"><table><thead><tr><th scope="col">Metric</th><th scope="col">Year 1</th><th scope="col">Year 2</th><th scope="col">Year 3</th></tr></thead><tbody>
-<tr><th scope="row">Revenue</th><td>$11,250</td><td>$36,000</td><td>$81,000</td></tr>
-<tr><th scope="row">Variable expenses</th><td>$4,500</td><td>$14,400</td><td>$32,400</td></tr>
-<tr><th scope="row">Contribution</th><td>$6,750</td><td>$21,600</td><td>$48,600</td></tr>
-</tbody></table></div>
-<p>Our base case assumes bundled distribution at $18 per event. Contribution is the amount remaining after variable expenses and before fixed operating expenses.</p>
-<figure class="business-chart" aria-label="Year 3 annual revenue by adoption scenario">
- <figcaption>Year 3 annual revenue by adoption scenario</figcaption>
- <ul role="list"><li><span>Low adoption</span><span class="business-bar" aria-hidden="true"><i style="--bar:25.71428571428571%"></i></span><strong>$40,500</strong></li><li><span>Base case</span><span class="business-bar" aria-hidden="true"><i style="--bar:51.42857142857142%"></i></span><strong>$81,000</strong></li><li><span>High adoption</span><span class="business-bar" aria-hidden="true"><i style="--bar:100%"></i></span><strong>$157,500</strong></li></ul>
- </figure><figure class="plan-figure">
-  <a href="assets/plan-revenue.webp" target="_blank" rel="noopener" aria-label="Open full-size three-year revenue scenarios">
-   <img src="assets/plan-revenue.webp" width="1728" height="1152" loading="lazy" decoding="async" alt="Three-year revenue scenarios">
-  </a>
-  <figcaption>Illustrative year-three revenue reaches $40,500 in the low case, $81,000 in the base case, and $157,500 in the high case.</figcaption>
- </figure><details class="section-more"><summary>Supporting figures</summary><figure class="plan-figure">
-  <a href="assets/plan-revenue-expenses.webp" target="_blank" rel="noopener" aria-label="Open full-size base-case revenue and expenses">
-   <img src="assets/plan-revenue-expenses.webp" width="1728" height="1152" loading="lazy" decoding="async" alt="Base-case revenue and expenses">
-  </a>
-  <figcaption>Base-case revenue, variable expenses, and contribution before fixed expenses across the first three years.</figcaption>
- </figure></details></div></section><section id="business-break-even-analysis"><h2>Break-Even Analysis</h2><div class="section-content">
-<p>Using an illustrative annual fixed operating expense of $29,500, we calculated the number of sampling events required to cover our modeled operating costs.</p>
-<div class="scroll"><table><thead><tr><th scope="col">Distribution model</th><th scope="col">Break-even volume</th></tr></thead><tbody>
-<tr><th scope="row">Standalone</th><td>2,950 events</td></tr>
-<tr><th scope="row">Bundled</th><td>1,093 events</td></tr>
-</tbody></table></div>
-<p>Under our third-year base case, bundled distribution would generate $48,600 in contribution. After the modeled fixed operating expenses, approximately $19,100 would remain.</p>
-<h3>Financial Calculator</h3>
-<p>Adjust the price, cost per use and annual sampling volume to explore how these variables affect our financial model.</p>
-<form class="calc business-model" data-model="break-even">
-<div class="model-inputs"><label for="break-price">Price per event ($)<input type="number" id="break-price" name="break-price" value="45" min="0" max="10000" step="0.01" required></label><label for="break-cost">Variable cost per event ($)<input type="number" id="break-cost" name="break-cost" value="18" min="0" max="10000" step="0.01" required></label><label for="break-fixed">Annual fixed expenses ($)<input type="number" id="break-fixed" name="break-fixed" value="29500" min="0" max="10000000" step="1" required></label><label for="break-volume">Annual events<input type="number" id="break-volume" name="break-volume" value="1800" min="0" max="1000000" step="1" required></label></div>
-<output aria-live="polite"></output>
-<button type="reset" class="outline">Reset assumptions</button>
-<p>The $29,500 default is an illustrative assumption inferred from an earlier break-even estimate. It is not an approved budget.</p>
-</form><figure class="plan-figure">
-  <a href="assets/plan-break-even.webp" target="_blank" rel="noopener" aria-label="Open full-size break-even model">
-   <img src="assets/plan-break-even.webp" width="1728" height="1152" loading="lazy" decoding="async" alt="Break-even model">
-  </a>
-  <figcaption>Illustrative revenue crosses modeled total expenses at about 1,093 annual events.</figcaption>
- </figure></div></section><section id="business-customer-return-on-investment"><h2>Customer Return on Investment</h2><div class="section-content">
-<p>We also wanted to examine the financial model from the perspective of a utility.</p>
-<p>Consider a hypothetical utility conducting 1,000 residential sampling events each year.</p>
-<p>If 15% of those events would otherwise require avoidable repeat collection, each repeat costs $150 and Verax prevents 70% of those repeats, the utility would save $15,750.</p>
-<p>However, deploying Verax across all 1,000 events at $45 each would cost $45,000.</p>
-<p>This calculation showed us that preventing repeat collection alone may not justify deployment across every household.</p>
-<p>We therefore intend to investigate targeted deployment, particularly in situations where utilities place greater value on additional sampling documentation.</p>
-<p>Our pilots will measure collection outcomes, staff time and willingness to pay. These findings will help us determine where Verax offers the greatest value.</p>
-<form class="calc business-model" data-model="roi">
-<div class="model-inputs"><label for="roi-volume">Annual events<input type="number" id="roi-volume" name="roi-volume" value="1000" min="0" max="1000000" step="1" required></label><label for="roi-rate">Avoidable repeat rate (%)<input type="number" id="roi-rate" name="roi-rate" value="15" min="0" max="100" step="0.1" required></label><label for="roi-repeat">Cost of one repeat ($)<input type="number" id="roi-repeat" name="roi-repeat" value="150" min="0" max="10000" step="0.01" required></label><label for="roi-prevent">Avoidable repeats prevented (%)<input type="number" id="roi-prevent" name="roi-prevent" value="70" min="0" max="100" step="0.1" required></label><label for="roi-other">Other annual benefits ($)<input type="number" id="roi-other" name="roi-other" value="0" min="0" max="10000000" step="1" required></label><label for="roi-lease">Verax lease per event ($)<input type="number" id="roi-lease" name="roi-lease" value="45" min="0" max="10000" step="0.01" required></label></div>
-<output aria-live="polite"></output>
-<button type="reset" class="outline">Reset assumptions</button>
-<p>All savings inputs are hypothetical. Count other benefits only if a pilot measures them without double-counting repeat savings.</p>
-</form><figure class="plan-figure">
-  <a href="assets/plan-utility-value.webp" target="_blank" rel="noopener" aria-label="Open full-size utility economic value">
-   <img src="assets/plan-utility-value.webp" width="1728" height="1152" loading="lazy" decoding="async" alt="Utility economic value">
-  </a>
-  <figcaption>In the illustrative scenario, estimated savings from preventing repeat sampling fall below the proposed lease expense.</figcaption>
- </figure></div></section><section id="business-equipment-reuse"><h2>Equipment Reuse</h2><div class="section-content">
-<p>A utility sampling 1,800 households does not necessarily need 1,800 loggers.</p>
-<p>Using a ten-day deployment and return period and 75% fleet utilization, we estimate that approximately 66 devices could support 1,800 annual sampling events if demand were distributed evenly throughout the year.</p>
-<p>At our rounded component cost of $156, this represents approximately $10,296 in hardware component expenses.</p>
-<p>Actual fleet requirements will depend on the concentration of sampling rounds, equipment maintenance and return rates.</p>
-<h3>Equipment Lifecycle</h3>
-<ol>
-<li>Prepare and inspect the logger.</li>
-<li>Distribute it with a sampling kit.</li>
-<li>Monitor the household during stagnation.</li>
-<li>Recover the device after collection.</li>
-<li>Inspect and prepare it for another household.</li>
-</ol>
-<form class="calc business-model" data-model="fleet">
-<div class="model-inputs"><label for="fleet-volume">Annual events<input type="number" id="fleet-volume" name="fleet-volume" value="1800" min="0" max="1000000" step="1" required></label><label for="fleet-cycle">Days per deployment and return<input type="number" id="fleet-cycle" name="fleet-cycle" value="10" min="1" max="365" step="1" required></label><label for="fleet-use">Fleet utilization (%)<input type="number" id="fleet-use" name="fleet-use" value="75" min="1" max="100" step="0.1" required></label><label for="fleet-unit">Component cost per logger ($)<input type="number" id="fleet-unit" name="fleet-unit" value="156" min="0" max="10000" step="0.01" required></label></div>
-<output aria-live="polite"></output>
-<button type="reset" class="outline">Reset assumptions</button>
-<p>The calculator uses the notes’ rounded $156 parts estimate and assumes evenly distributed demand. Seasonal peaks, failed devices, and spares could require a larger fleet.</p>
-</form><figure class="plan-figure">
-  <a href="assets/plan-reuse.webp" target="_blank" rel="noopener" aria-label="Open full-size circular operating model">
-   <img src="assets/plan-reuse.webp" width="1728" height="1152" loading="lazy" decoding="async" alt="Circular operating model">
-  </a>
-  <figcaption>The proposed workflow cycles from preparing and shipping the logger through installation, recording, return, and inspection for reuse.</figcaption>
- </figure><details class="section-more"><summary>Supporting figures</summary><figure class="plan-figure">
-  <a href="assets/plan-fleet.webp" target="_blank" rel="noopener" aria-label="Open full-size equipment fleet sizing">
-   <img src="assets/plan-fleet.webp" width="1728" height="1152" loading="lazy" decoding="async" alt="Equipment fleet sizing">
-  </a>
-  <figcaption>Illustrative fleet requirements rise as annual sampling volume grows. Estimates assume evenly distributed demand and a $156 component cost per logger.</figcaption>
- </figure></details></div></section><section id="business-swot-analysis"><h2>SWOT Analysis</h2><div class="section-content">
+ </figure></details><details id="business-swot-analysis" class="section-more"><summary>SWOT Analysis</summary>
 <div class="scroll"><table><thead><tr><th scope="col">Strengths</th><th scope="col">Weaknesses</th></tr></thead><tbody>
 <tr><th scope="row">Temporary faucet installation</th><td>Variation between household plumbing systems</td></tr>
 <tr><th scope="row">Reusable hardware</th><td>Equipment recovery requirements</td></tr>
@@ -1961,7 +2083,7 @@ chance of profit in year three
    <img src="assets/plan-swot.webp" width="1728" height="1152" loading="lazy" decoding="async" alt="SWOT analysis">
   </a>
   <figcaption>Reusable hardware and a focused application are strengths. Validation, equipment recovery, and faucet compatibility are open questions. Partnerships offer an opportunity, while procurement and adoption present risks.</figcaption>
- </figure></div></section><section id="business-pestle-analysis"><h2>PESTLE Analysis</h2><div class="section-content">
+ </figure></details><details id="business-pestle-analysis" class="section-more"><summary>PESTLE Analysis</summary>
 <div class="scroll"><table><thead><tr><th scope="col">Factor</th><th scope="col">Relevance to Verax</th></tr></thead><tbody>
 <tr><th scope="row">Political</th><td>Government investment in lead service line replacement and drinking water infrastructure</td></tr>
 <tr><th scope="row">Economic</th><td>Utility budgets, shipping expenses and the cost of repeat sampling</td></tr>
@@ -1975,7 +2097,7 @@ chance of profit in year three
    <img src="assets/plan-pestle.webp" width="1728" height="1152" loading="lazy" decoding="async" alt="PESTLE analysis">
   </a>
   <figcaption>The planning framework considers infrastructure funding, utility budgets, trust, sensor technology, sampling rules, and equipment reuse.</figcaption>
- </figure></div></section><section id="business-porters-five-forces"><h2>Porter's Five Forces</h2><div class="section-content">
+ </figure></details><details id="business-porters-five-forces" class="section-more"><summary>Porter's Five Forces</summary>
 <div class="scroll"><table><thead><tr><th scope="col">Competitive force</th><th scope="col">Assessment</th><th scope="col">Reasoning</th></tr></thead><tbody>
 <tr><th scope="row">Buyer power</th><td>High</td><td>Utilities can choose whether additional monitoring is worth the expense.</td></tr>
 <tr><th scope="row">Supplier power</th><td>Low to moderate</td><td>Most electronic components have alternatives, although sensor quality is important.</td></tr>
@@ -1989,62 +2111,7 @@ chance of profit in year three
    <img src="assets/plan-five-forces.webp" width="1728" height="1152" loading="lazy" decoding="async" alt="Porter’s Five Forces">
   </a>
   <figcaption>A qualitative assessment of buyer power, supplier power, new entrants, substitutes, and rivalry.</figcaption>
- </figure></div></section><section id="business-go-to-market-strategy"><h2>Go-to-Market Strategy</h2><div class="section-content">
-<h3>Prototype Development</h3>
-<p>Our first stage focuses on household experiments, the electronic logger and the verification software.</p>
-<h3>Utility Pilots</h3>
-<p>We intend to work with utilities to test Verax alongside their existing sampling kits.</p>
-<p>These pilots will help us evaluate installation, detection performance, equipment recovery and the usefulness of our records.</p>
-<h3>Commercial Deployment</h3>
-<p>We plan to approach utilities with substantial residential lead monitoring requirements. Pilot findings will help establish our pricing and service agreements.</p>
-<h3>Laboratory Partnerships</h3>
-<p>Working with laboratories that already distribute sampling kits could reduce our shipping expenses and help us reach multiple utilities.</p>
-<h3>Product Expansion</h3>
-<p>Once we establish the performance of V1, we intend to develop V2 as an additional service for existing customers.</p>
-<figure class="plan-figure">
-  <a href="assets/plan-market-entry.webp" target="_blank" rel="noopener" aria-label="Open full-size go-to-market funnel">
-   <img src="assets/plan-market-entry.webp" width="1728" height="1152" loading="lazy" decoding="async" alt="Go-to-market funnel">
-  </a>
-  <figcaption>Proposed stages run from utility discovery and qualification through pilots and recurring agreements. Funnel widths illustrate the stages.</figcaption>
- </figure></div></section><section id="business-fundraising"><h2>Fundraising</h2><div class="section-content">
-<p>We divided our initial funding requirements into three stages.</p>
-<div class="scroll"><table><thead><tr><th scope="col">Stage</th><th scope="col">Funding</th><th scope="col">Purpose</th></tr></thead><tbody>
-<tr><th scope="row">Prototype development</th><td>$3,300</td><td>Six loggers, household testing and intellectual property guidance</td></tr>
-<tr><th scope="row">Pilot development</th><td>$14,300</td><td>Thirty loggers and approximately 120 pilot events</td></tr>
-<tr><th scope="row">Commercial preparation</th><td>$67,000</td><td>Larger production run, tooling and certification</td></tr>
-<tr><th scope="row">Total</th><td>$84,600</td><td>Approximately $85,000</td></tr>
-</tbody></table></div>
-<p>We plan to pursue innovation competition funding, environmental technology grants and paid utility pilots.</p>
-<p>Our first funding priority is the development and validation of the electronic logger. Larger investments will support pilot deployment and manufacturing.</p>
-<p>The figure uses a separate allocation of the rounded target by purpose. <sup><a href="#sources-ref-14" aria-label="Reference 14">[14]</a></sup></p><figure class="business-chart" aria-label="Proposed funding by purpose">
- <figcaption>Proposed funding by purpose</figcaption>
- <ul role="list"><li><span>Hardware engineering</span><span class="business-bar" aria-hidden="true"><i style="--bar:100%"></i></span><strong>$25,000</strong></li><li><span>Software development</span><span class="business-bar" aria-hidden="true"><i style="--bar:60%"></i></span><strong>$15,000</strong></li><li><span>Testing and validation</span><span class="business-bar" aria-hidden="true"><i style="--bar:60%"></i></span><strong>$15,000</strong></li><li><span>Pilot deployments</span><span class="business-bar" aria-hidden="true"><i style="--bar:48%"></i></span><strong>$12,000</strong></li><li><span>Operations and compliance</span><span class="business-bar" aria-hidden="true"><i style="--bar:40%"></i></span><strong>$10,000</strong></li><li><span>Contingency</span><span class="business-bar" aria-hidden="true"><i style="--bar:32%"></i></span><strong>$8,000</strong></li></ul>
- </figure><figure class="plan-figure">
-  <a href="assets/plan-funding.webp" target="_blank" rel="noopener" aria-label="Open full-size funding allocation">
-   <img src="assets/plan-funding.webp" width="1728" height="1152" loading="lazy" decoding="async" alt="Funding allocation">
-  </a>
-  <figcaption>A proposed $85,000 allocation across hardware, software, testing, pilots, operations, and contingency.</figcaption>
- </figure></div></section><section id="business-commercial-roadmap"><h2>Commercial Roadmap</h2><div class="section-content">
-<div class="scroll"><table><thead><tr><th scope="col">Period</th><th scope="col">Milestone</th></tr></thead><tbody>
-<tr><th scope="row">Months 0–3</th><td>Household pressure studies and customer discovery</td></tr>
-<tr><th scope="row">Months 3–6</th><td>Electronic logger and verification software</td></tr>
-<tr><th scope="row">Months 6–12</th><td>Household validation and durability testing</td></tr>
-<tr><th scope="row">Months 12–18</th><td>Utility pilots</td></tr>
-<tr><th scope="row">Months 18–24</th><td>Recurring service agreements and laboratory partnerships</td></tr>
-<tr><th scope="row">Months 24–36</th><td>V2 development</td></tr>
-</tbody></table></div>
-<details class="section-more"><summary>See the prototype and pilot illustrations</summary><figure class="field-figure reading-art">
- <div class="field-window"><div class="field-ink" data-sheet="research" role="img" aria-label="A prototype workbench and tools" style="--field-art:var(--field-research);background-position:100% 100%"></div></div>
- <figcaption>Prototype testing comes before field deployment.</figcaption>
- </figure><figure class="field-figure reading-art">
- <div class="field-window"><div class="field-ink" data-sheet="wiki" role="img" aria-label="A pilot test setup with homes in the distance" style="--field-art:var(--field-wiki);background-position:0% 0%"></div></div>
- <figcaption>A utility pilot would compare Verax with the current sampling workflow.</figcaption>
- </figure></details><figure class="plan-figure">
-  <a href="assets/plan-roadmap.webp" target="_blank" rel="noopener" aria-label="Open full-size commercial development roadmap">
-   <img src="assets/plan-roadmap.webp" width="1728" height="1152" loading="lazy" decoding="async" alt="Commercial development roadmap">
-  </a>
-  <figcaption>A proposed 36-month sequence from early discovery and a functional logger through testing, utility pilots, distribution, and V2 development.</figcaption>
- </figure></div></section><section id="business-risk-management"><h2>Risk Management</h2><div class="section-content">
+ </figure></details><details id="business-risk-management" class="section-more"><summary>Risk Management</summary>
 <div class="scroll"><table><thead><tr><th scope="col">Risk</th><th scope="col">Response</th></tr></thead><tbody>
 <tr><th scope="row">Small water draws are difficult to detect</th><td>Test sensor sensitivity and household-specific calibration</td></tr>
 <tr><th scope="row">Utilities are unwilling to pay $45</th><td>Evaluate targeted deployment and pricing during pilots</td></tr>
@@ -2058,66 +2125,99 @@ chance of profit in year three
    <img src="assets/plan-risks.webp" width="1728" height="1152" loading="lazy" decoding="async" alt="Risk assessment matrix">
   </a>
   <figcaption>The team’s qualitative assessment maps risks by likelihood and consequence.</figcaption>
- </figure></div></section>
+ </figure></details></div>
+</div></section>
 <div class="chapter-next"><a class="action" href="#impact">Next · Impact <span>→</span></a></div></div></div></div></article><article id="impact" class="wiki-chapter" hidden>
  <div class="chapter-rail"><nav class="contents" aria-label="On this page"><h2>On this page</h2><ol>
-<li><a class="" href="#impact-public-health">Public Health</a></li><li><a class="" href="#impact-accessibility">Accessibility</a></li><li><a class="" href="#impact-sustainability">Sustainability</a></li><li><a class="" href="#impact-sustainable-development-goals">Sustainable Development Goals</a></li></ol></nav></div>
+<li><a class="" href="#impact-citywide-impact">Citywide Impact</a></li><li><a class="" href="#impact-household-size-and-risk">Household Size and Risk</a></li><li><a class="" href="#impact-accessibility-and-privacy">Accessibility and Privacy</a></li><li><a class="" href="#impact-environmental-impact">Environmental Impact</a></li><li><a class="" href="#impact-where-this-fits-in-the-world">Where This Fits in the World</a></li><li><a class="" href="#impact-how-well-know-its-working">How We'll Know It's Working</a></li></ol></nav></div>
  <div class="chapter-main"><div class="chapter-banner intro"><div class="wrap banner-inner"><div class="banner-copy">
- <h1>Impact and Sustainability</h1><div class="banner-line" aria-hidden="true"><span></span><img src="assets/mark.svg" width="44" height="38" alt=""></div><p>We are designing Verax around the people who collect and review residential lead samples.</p></div><figure class="field-figure cover-art">
+ <h1>Impact</h1><div class="banner-line" aria-hidden="true"><span></span><img src="assets/mark.svg" width="44" height="38" alt=""></div><p><strong>One flush can hide a lead problem from a whole city.</strong></p><p>There is no known safe level of lead. Children are hurt the most, because it can affect how their brains develop. <sup><a href="#sources-ref-1" aria-label="Reference 1">[1]</a></sup> A lead test is supposed to be the warning. Verax is there to make sure the warning works.</p></div><figure class="field-figure cover-art">
  <div class="field-window"><div class="field-ink" data-sheet="research" role="img" aria-label="A row of houses and an apartment building" style="--field-art:var(--field-research);background-position:0% 100%"></div></div>
- <figcaption>Shared plumbing and faucet access can change who is able to use the logger.</figcaption>
  </figure></div></div>
  <div class="wrap body"><div class="reading">
-<section id="impact-public-health"><h2>Public Health</h2><div class="section-content">
-<p>Lead exposure is particularly harmful to children and can affect neurological development.</p>
-<p>Water utilities use residential lead samples to investigate exposure and make decisions about drinking water. We want to improve the information available to utilities when they review those samples, particularly when residents may be unaware of interruptions during stagnation.</p>
-<p>A pressure record cannot establish whether water is safe to drink.</p>
-</div></section><section id="impact-accessibility"><h2>Accessibility</h2><div class="section-content">
-<p>We chose an outdoor faucet connection because we didn't want residents to have to modify their plumbing or install a permanent monitoring system.</p>
-<p>Verax is designed to operate using a button and status light. Local data storage also allows us to explore deployment without requiring every participating resident to own a smartphone or have internet access.</p>
-<p>Homes without a compatible faucet can continue to use conventional sampling. We plan to use kit IDs and leave the address key with the utility.</p>
-</div></section><section id="impact-sustainability"><h2>Sustainability</h2><div class="section-content">
-<p>Our business depends on recovering and reusing the same equipment across multiple households.</p>
-<p>Under our initial fleet model, approximately 66 loggers could support 1,800 annual sampling events.</p>
-<p>We also intend to distribute Verax alongside existing sampling kits, reducing the need for separate shipments and packaging.</p>
-<figure class="field-figure reading-art">
- <div class="field-window"><div class="field-ink" data-sheet="research" role="img" aria-label="A reusable case with bottle compartments" style="--field-art:var(--field-research);background-position:50% 100%"></div></div>
- <figcaption>Reuse may reduce packaging and shipping, depending on how many trips a logger survives.</figcaption>
- </figure></div></section><section id="impact-sustainable-development-goals"><h2>Sustainable Development Goals</h2><div class="section-content">
-<h3>SDG 3: Good Health and Well-Being</h3>
-<p>Improving documentation within residential lead monitoring programs.</p>
-<h3>SDG 6: Clean Water and Sanitation</h3>
-<p>Supporting the collection of reliable drinking water monitoring information.</p>
-<h3>SDG 9: Industry, Innovation and Infrastructure</h3>
-<p>Applying pressure sensing technology to existing water monitoring procedures.</p>
-<h3>SDG 12: Responsible Consumption and Production</h3>
-<p>Designing equipment for recovery and repeated use.</p>
+
+<section id="impact-citywide-impact"><h2>Citywide Impact</h2><div class="section-content">
+<p>Picture 100 cities where the lead is too high. In half of the homes they test, somebody used water during the night. In our model, 30 of those cities would test at or below the federal limit and never know.</p>
+<p>With Verax, that number drops to 12.</p>
+
+<div class="tracebox" id="impact-city-comparison">
+ <div class="choices" role="group" aria-label="City testing scenario">
+  <button type="button" data-city-count="30" aria-pressed="true">Without Verax</button>
+  <button type="button" data-city-count="12" aria-pressed="false">With Verax</button>
+ </div>
+ <div class="impact-city-grid" aria-hidden="true"><span class="city-missed">·</span><span class="city-missed">·</span><span class="city-missed">·</span><span class="city-missed">·</span><span class="city-missed">·</span><span class="city-missed">·</span><span class="city-missed">·</span><span class="city-missed">·</span><span class="city-missed">·</span><span class="city-missed">·</span><span class="city-missed">·</span><span class="city-missed">·</span><span class="city-missed">·</span><span class="city-missed">·</span><span class="city-missed">·</span><span class="city-missed">·</span><span class="city-missed">·</span><span class="city-missed">·</span><span class="city-missed">·</span><span class="city-missed">·</span><span class="city-missed">·</span><span class="city-missed">·</span><span class="city-missed">·</span><span class="city-missed">·</span><span class="city-missed">·</span><span class="city-missed">·</span><span class="city-missed">·</span><span class="city-missed">·</span><span class="city-missed">·</span><span class="city-missed">·</span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+ <p id="city-count" aria-live="polite"><strong>30 of 100 cities</strong> miss the lead problem.</p>
+</div>
+<p><em>Simulated cities at 12 ppb, sampling 100 homes each, with water use in half of them. Compatible homes.</em></p>
+<p>That's 18 more cities finding out. Water systems that have to test 100 homes serve more than 100,000 people each, so 18 of them would add up to over 1.8 million people.</p>
+</div></section><section id="impact-household-size-and-risk"><h2>Household Size and Risk</h2><div class="section-content">
+<p>More people in a home means more chances for someone to forget. In our model, a high-lead home with five people is more than four times as likely to get a falsely safe result as a home with one.</p>
+
+<div class="tracebox" id="impact-family-risk">
+ <h3>How many people live in your home?</h3>
+ <div class="choices" role="group" aria-label="People in your home">
+  <button type="button" data-household="0" aria-pressed="true">1</button><button type="button" data-household="1" aria-pressed="false">2</button><button type="button" data-household="2" aria-pressed="false">3</button><button type="button" data-household="3" aria-pressed="false">4</button><button type="button" data-household="4" aria-pressed="false">5+</button>
+ </div>
+ <dl class="business-overview impact-stats" aria-live="polite">
+  <div><dt>Without Verax</dt><dd id="family-without">3.5%</dd></div>
+  <div><dt>With Verax</dt><dd id="family-with">0.2%</dd></div>
+ </dl>
+ <p>Chance that a high-lead home tests at or below 10 ppb because someone used water overnight. Simulated, compatible homes.</p>
+</div>
 <figure class="plan-figure">
-  <a href="assets/plan-sustainability.webp" target="_blank" rel="noopener" aria-label="Open full-size sustainable development">
-   <img src="assets/plan-sustainability.webp" width="1728" height="1152" loading="lazy" decoding="async" alt="Sustainable development">
-  </a>
-  <figcaption>The project’s intended contributions relate to health, clean water, innovation, and responsible consumption.</figcaption>
- </figure></div></section>
+<a href="assets/new6_families.webp" target="_blank" rel="noopener"><img src="assets/new6_families.webp" alt="Line chart. The share of high-lead homes that look fine rises from 4% with one person to 16% with five. With Verax it stays below 1%." loading="lazy"></a>
+<figcaption><strong>Household Size and Risk</strong><br>
+Simulated data.
+</figcaption>
+</figure>
+<p>Nobody is doing anything wrong in these homes. The test just wasn't designed for a full house, and those are often homes with kids.</p>
+</div></section><section id="impact-accessibility-and-privacy"><h2>Accessibility and Privacy</h2><div class="section-content">
+<p><strong>No smartphone needed.</strong> Verax stores its own data. We're designing the signal so a resident can follow it without an app or home internet.</p>
+<p><strong>No tools and no plumber.</strong> One blue ring, one test flush.</p>
+<p><strong>Renters and apartments.</strong> Not everyone has an outdoor faucet, and shared pipes can pick up a neighbor's water use. Those homes can still use the regular test while we work on an indoor connection.</p>
+<p><strong>Privacy.</strong> Verax knows when water was used. It doesn't know who used it or what for. Records carry a kit number, and only the utility can match it to an address.</p>
+<p><strong>No blame.</strong> Verax doesn't report that a resident messed up. It tells them to try again tomorrow.</p>
+</div></section><section id="impact-environmental-impact"><h2>Environmental Impact</h2><div class="section-content">
+<p>Most of Verax comes back. Even if 5% of loggers get lost on each trip, 10,000 lead tests would take about 574 devices. Single-use devices would take 10,000.</p>
+<figure class="plan-figure">
+<a href="assets/new9_reuse.webp" target="_blank" rel="noopener"><img src="assets/new9_reuse.webp" alt="Bar chart. 10,000 lead tests would need 10,000 single-use devices or 574 reused Verax loggers." loading="lazy"></a>
+<figcaption><strong>Environmental Impact</strong><br>
+Assumes up to 40 uses per logger.
+</figcaption>
+</figure>
+<p>It also rides in a box that's already being shipped, so there's no extra delivery for each test.</p>
+</div></section><section id="impact-where-this-fits-in-the-world"><h2>Where This Fits in the World</h2><div class="section-content">
+<p><strong>Goal 3, Good Health and Well-Being.</strong> Lead tests that families can rely on.</p>
+<p><strong>Goal 6, Clean Water and Sanitation.</strong> Better information for the people who run our water systems.</p>
+</div></section><section id="impact-how-well-know-its-working"><h2>How We'll Know It's Working</h2><div class="section-content">
+<p>We'll judge our first pilot by these:</p>
+<ul>
+<li>Bad nights caught before a sample was taken</li>
+<li>Residents who finished without needing help</li>
+<li>False alarms per home</li>
+<li>Loggers returned</li>
+<li>Homes that couldn't use it, and why</li>
+</ul>
+<p>We'll break the results down by housing type, so a good average can't hide a group we're leaving out.</p>
+</div></section>
 <div class="chapter-next"><a class="action" href="#team">Next · Team <span>→</span></a></div></div></div></div></article><article id="team" class="wiki-chapter" hidden>
  <div class="chapter-rail"><nav class="contents" aria-label="On this page"><h2>On this page</h2><ol>
 <li><a class="" href="#team-our-story">Our Story</a></li><li><a class="" href="#team-meet-our-team">Meet Our Team</a></li><li><a class="" href="#team-the-conrad-challenge">The Conrad Challenge</a></li></ol></nav></div>
  <div class="chapter-main"><div class="chapter-banner intro"><div class="wrap banner-inner"><div class="banner-copy">
  <h1>Team Verax</h1><div class="banner-line" aria-hidden="true"><span></span><img src="assets/mark.svg" width="44" height="38" alt=""></div><p>Four high school students from Fullerton, California.</p></div><figure class="field-figure cover-art">
  <div class="field-window"><div class="field-ink" data-sheet="wiki" role="img" aria-label="Illustration of students working at a drafting table" style="--field-art:var(--field-wiki);background-position:50% 0%"></div></div>
- <figcaption>The team works across research, engineering, and business development.</figcaption>
  </figure></div></div>
  <div class="wrap body"><div class="reading">
+
 <section id="team-our-story"><h2>Our Story</h2><div class="section-content">
-<p>Growing up in California, we've heard a lot about water conservation. For the Conrad Challenge, we decided to investigate a different aspect of water: how its quality is monitored.</p>
-<p>While researching residential lead testing, we were surprised to learn how much responsibility is placed on the residents collecting the samples. They're instructed to leave water stagnant for at least six hours, but utilities often have little means of independently checking whether this actually happened.</p>
-<p>We found this strange. How could a laboratory measure lead concentrations down to parts per billion when something as simple as a family member flushing a toilet could affect the sample without anyone knowing?</p>
-<p>Our initial idea was to develop a machine that could automatically collect five consecutive liters of water. However, even if our machine worked perfectly, we still wouldn't know what happened during the preceding six hours.</p>
-<p>We began researching methods of detecting household water use and came across pressure-based monitoring technologies. This changed the direction of our project.</p>
-<p>We decided to develop the pressure logger first and keep the automated sampler as our second-generation product.</p>
-<p>Our goal with Verax is to give utilities information about the conditions under which a sample was collected, something we initially assumed was already a standard part of lead testing.</p>
+<p>The four of us met doing iGEM, which is a huge international synthetic biology competition. Our team, Genesis, was nominated for Best Model, one of the special prizes, and modeling is the part we got really into. We were trying to predict how a fungus would grow under stress, so we spent a lot of that season running simulations and arguing about which variables mattered. We also wrote our own software to measure the growth because doing it by eye was hard.</p>
+<p>After iGEM we wanted to do another project together, and lead was an easy choice. Our families are from India, Pakistan and Russia, and all of us know a friend or relative who has had lead poisoning.</p>
+<p>We started by reading datasets of lead levels in home drinking water. At some point Zaid asked how anyone actually gets these numbers, and we didn't know. It turns out that a lot of the time, the person living there collects the sample. The utility gives them bottles and instructions, and they have to make sure nobody uses any water for at least six hours first.</p>
+<p>That seemed like a lot to trust to one person. If your brother flushes the toilet at 3 a.m., the lead reading could change and you'd have no idea. The lab wouldn't know either.</p>
+<p>We kept reading about it and then did what we'd done in iGEM, which was build a model. We <a href="#validation-simulation-study">simulated 500,000 water draws</a> to see how much one flush could matter. In some cases it made a home with too much lead look fine.</p>
+<p>Verax is the device we're designing to catch that.</p>
 <figure class="field-figure reading-art">
  <div class="field-window"><div class="field-ink" data-sheet="drafting" role="img" aria-label="Plumbing sketches and tools on a desk" style="--field-art:var(--field-drafting);background-position:0% 0%"></div></div>
- <figcaption>Design reviews helped the team separate monitoring from automated collection.</figcaption>
  </figure></div></section><section id="team-meet-our-team"><h2>Meet Our Team</h2><div class="section-content">
 
 <ul class="team-grid" role="list"><li class="team-profile">
@@ -2141,9 +2241,9 @@ chance of profit in year three
  <div class="chapter-main"><div class="chapter-banner intro"><div class="wrap banner-inner"><div class="banner-copy">
  <h1>References</h1><div class="banner-line" aria-hidden="true"><span></span><img src="assets/mark.svg" width="44" height="38" alt=""></div><p>Sources for the sampling requirements, engineering research and commercial estimates discussed on this site.</p></div><figure class="field-figure cover-art">
  <div class="field-window"><div class="field-ink" data-sheet="wiki" role="img" aria-label="Research papers and a magnifying glass" style="--field-art:var(--field-wiki);background-position:100% 50%"></div></div>
- <figcaption>References cover the regulation, engineering literature, and market assumptions.</figcaption>
  </figure></div></div>
  <div class="wrap body"><div class="reading">
+
 <section id="sources-reference-index"><h2>Reference index</h2><div class="section-content"><div class="ref" id="sources-ref-1"><small>[1]</small><div>
 <a href="https://www.epa.gov/lead/lead-drinking-water" target="_blank" rel="noopener">EPA · Lead in drinking water</a><p>Exposure, plumbing and children’s health</p></div></div><div class="ref" id="sources-ref-2"><small>[2]</small><div>
 <a href="https://www.law.cornell.edu/cfr/text/40/141.86" target="_blank" rel="noopener">40 CFR § 141.86 · Tap monitoring</a><p>Subsections (b), (c), (d) and (f) cover collection, schedules and invalidation</p></div></div><div class="ref" id="sources-ref-3"><small>[3]</small><div>
@@ -2161,21 +2261,25 @@ chance of profit in year three
 <strong>Team Verax · Commercial model</strong><p>December 2026 planning estimates. See the market scenarios and cost assumptions in our business model.</p></div></div><div class="ref" id="sources-ref-15"><small>[15]</small><div>
 <a href="https://conrad.spacecenter.org/wp-content/uploads/2026/08/2026-2027-Conrad-Challenge-Student-Guide-Official.pdf" target="_blank" rel="noopener">Conrad Challenge · 2026–2027 Student Guide</a><p>Website requirements and scoring, pp. 12–13</p></div></div><div class="ref" id="sources-ref-16"><small>[16]</small><div>
 <a href="https://phyn.com/" target="_blank" rel="noopener">Phyn · Water monitoring</a><p>Manufacturer information on water monitoring and leak detection</p></div></div><div class="ref" id="sources-ref-17"><small>[17]</small><div>
-<strong>City of Fullerton · Water quality reports</strong><p>Local drinking water quality information</p></div></div><details class="section-more"><summary>See the references illustration</summary><figure class="field-figure reading-art">
+<strong>City of Fullerton · Water quality reports</strong><p>Local drinking water quality information</p></div></div><div class="ref" id="sources-ref-18"><small>[18]</small><div>
+<a href="https://www.wbez.org/environment/2026/06/30/chicago-has-most-lead-pipes-why-is-it-so-expensive-to-replace-them" target="_blank" rel="noopener">WBEZ, Grist and Inside Climate News. Why is it so expensive to replace lead pipes in Chicago? June 30, 2026.</a></div></div><div class="ref" id="sources-ref-19"><small>[19]</small><div>
+<a href="https://www.nrdc.org/resources/lead-pipes-are-widespread-and-used-every-state" target="_blank" rel="noopener">NRDC. Lead Pipes Are Widespread and Used in Every State.</a></div></div><div class="ref" id="sources-ref-20"><small>[20]</small><div>
+<strong>Lead sampling forms and instructions reviewed</strong><ul><li><a href="https://www.epa.gov/system/files/documents/2024-12/lcr_sample-collection-instruction-form-for-homeowners.docx" target="_blank" rel="noopener">EPA, 2024</a></li><li><a href="https://dec.vermont.gov/sites/dec/files/dwgwp/DW/samplecollectioninstructions-homeowner.pdf" target="_blank" rel="noopener">Vermont, 2017</a></li><li><a href="https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/28/documents/reporting/ResidentialCollectionofLeadandCopperSample.pdf" target="_blank" rel="noopener">Ohio, 2020</a></li><li><a href="https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/DRINKINGWATER/MONITORING/Documents/homeowner-tap-sample.pdf" target="_blank" rel="noopener">Oregon</a></li><li><a href="https://ndep.nv.gov/uploads/water-drinking-consumers-lead-docs/Directions_for_Homeowner_Collection.pdf" target="_blank" rel="noopener">Nevada, 2017</a></li><li><a href="https://waterboards.ca.gov/drinking_water/programs/districts/docs/sonoma/54a_ddw_res_sampling_amend_engsp2016.pdf" target="_blank" rel="noopener">California, 2016</a></li><li><a href="https://dwee.nebraska.gov/sites/default/files/publications/Form%207%20-%20Homeowner%20as%20Sampler.pdf" target="_blank" rel="noopener">Nebraska</a></li><li><a href="https://www.orangecountyny.gov/DocumentCenter/View/34247/Instructions-for-Homeowners-Lead-and-Copper-Tap-Sample-Collection" target="_blank" rel="noopener">Orange County, New York, 2019</a></li><li><a href="https://watertown-ny.gov/media/Water/PbCu/PbCu%20sample%20instruct%202-2022%20BLANK%20Web%20Version.pdf" target="_blank" rel="noopener">Watertown, New York, 2022</a></li><li><a href="https://eawsfd.com/documents/707/Lead_and_Copper_2016.pdf" target="_blank" rel="noopener">East Alabama Water, 2016</a></li></ul></div></div><div class="ref" id="sources-ref-21"><small>[21]</small><div>
+<a href="https://www.federalregister.gov/documents/2024/10/30/2024-23549/national-primary-drinking-water-regulations-for-lead-and-copper-improvements-lcri" target="_blank" rel="noopener">EPA. Lead and Copper Rule Improvements, final rule. October 30, 2024.</a></div></div><div class="ref" id="sources-ref-22"><small>[22]</small><div>
+<a href="https://www.epa.gov/sites/production/files/2018-09/documents/module_5_3ts_2-step_sampling_protocol_508.pdf" target="_blank" rel="noopener">EPA. 3Ts, Module 5: 2-Step Sampling Protocol. 2018.</a></div></div><details class="section-more"><summary>See the references illustration</summary><figure class="field-figure reading-art">
  <div class="field-window"><div class="field-ink" data-sheet="wiki" role="img" aria-label="A stack of books and reference materials" style="--field-art:var(--field-wiki);background-position:0% 100%"></div></div>
- <figcaption>The source list separates published evidence from team plans.</figcaption>
- </figure></details></div></section><section id="sources-ai-use-disclosure"><h2>AI Use Disclosure</h2><div class="section-content"><p>ChatGPT assisted with research, writing, illustration, code and testing. Team Verax is responsible for checking the engineering, commercial assumptions and final submission.</p></div></section>
+ </figure></details></div></section><section id="sources-ai-use-disclosure"><h2>AI Use Disclosure</h2><div class="section-content"><p>ChatGPT and Claude assisted with research, writing, illustration, code, computer models and testing. Team Verax is responsible for checking the engineering, commercial assumptions and final submission.</p></div></section>
 <div class="chapter-next"><a class="action" href="#home">Next · Home <span>→</span></a></div></div></div></div></article><article id="demo" class="wiki-chapter" hidden>
  <div class="chapter-rail"><nav class="contents" aria-label="On this page"><h2>On this page</h2><ol>
 <li><a class="" href="#demo-six-hours-at-the-spigot">Six hours at the spigot</a></li><li><a class="" href="#demo-sample-record">Sample record</a></li></ol></nav></div>
  <div class="chapter-main"><div class="chapter-banner intro"><div class="wrap banner-inner"><div class="banner-copy">
- <h1>Sample simulator</h1><div class="banner-line" aria-hidden="true"><span></span><img src="assets/mark.svg" width="44" height="38" alt=""></div><p>Explore three possible nights before a 6 a.m. collection. The pressure readings and sample IDs are simulated to demonstrate how Verax presents a record.</p></div><figure class="field-figure cad-render cover-art">
+ <h1>Sample simulator</h1><div class="banner-line" aria-hidden="true"><span></span><img src="assets/mark.svg" width="44" height="38" alt=""></div><p>Choose a quiet night, a pressure drop or a gap in the data. Move the slider to inspect a reading, then check the sample record to see what the lab would receive. The readings and kit ID are simulated.</p></div><figure class="field-figure cad-render cover-art">
  <div class="field-window"><img src="assets/cad-night.webp" width="1600" height="1600" loading="lazy" alt="Verax fitted to an outdoor spigot at night, with the green check illuminated"></div>
  <figcaption>The green check indicates recording during the overnight window.</figcaption></figure></div></div>
  <div class="wrap body"><div class="reading">
+
 <section id="demo-six-hours-at-the-spigot"><h2>Six hours at the spigot</h2><div class="section-content"><div id="scenarios" class="choices"><button>Quiet night</button><button>Pressure drop</button><button>Data gap</button></div><div class="tracebox"><div id="plot"></div><label for="cursor">Inspect a reading</label><input type="range" id="cursor" min="0" max="360" value="180"><output id="reading" for="cursor"></output></div></div></section><section id="demo-sample-record"><h2>Sample record</h2><div class="section-content"><div class="record"><div class="label">Simulation &nbsp; / &nbsp; VX-0042</div><div id="result" aria-live="polite"></div></div><p>This demonstration uses scripted events at one-minute display intervals. It illustrates the record interface, not measured algorithm performance or an authenticated sampling decision. <sup><a href="#sources-ref-2" aria-label="Reference 2">[2]</a></sup> <sup><a href="#sources-ref-13" aria-label="Reference 13">[13]</a></sup></p><figure class="field-figure reading-art">
  <div class="field-window"><div class="field-ink" data-sheet="research" role="img" aria-label="A tally sheet next to a sample bottle" style="--field-art:var(--field-research);background-position:50% 0%"></div></div>
- <figcaption>The simulated record shows how a reviewer might see pressure events and gaps.</figcaption>
  </figure></div></section>
 <div class="chapter-next"><a class="action" href="#validation">Next · Research <span>→</span></a></div></div></div></div></article></main>
 <button id="back-top" type="button" aria-label="Back to top" hidden>↑</button>
@@ -2265,6 +2369,59 @@ document.addEventListener('focusin',e=>{
  if(!e.target.closest('header'))closeMenus()
 })
 const legacySections={
+ 'validation-we-read-the-forms':'validation-sampling-form-review',
+ 'validation-we-asked-the-people-who-do-this':'validation-expert-interviews',
+ 'validation-can-an-outdoor-faucet-hear-a-toilet':'validation-pressure-detection-model',
+ 'validation-the-test-flush':'validation-test-flush-calibration',
+ 'validation-can-we-use-a-cheaper-sensor':'validation-sensor-requirements',
+ 'validation-from-one-house-to-a-whole-city':'validation-citywide-sampling-model',
+ 'validation-how-well-prove-it':'validation-validation-plan',
+ 'business-why-a-utility-would-pay':'business-value-to-utilities',
+ 'business-where-wed-launch':'business-launch-markets',
+ 'business-what-each-use-costs-us':'business-unit-economics',
+ 'business-can-this-make-money':'business-financial-projections',
+ 'business-who-else-is-out-there':'business-competitive-analysis',
+ 'impact-100-cities':'impact-citywide-impact',
+ 'impact-it-hits-big-families-hardest':'impact-household-size-and-risk',
+ 'impact-making-sure-everyone-can-use-it':'impact-accessibility-and-privacy',
+ 'impact-less-waste':'impact-environmental-impact',
+ 'innovation-what-experts-told-us':'innovation-expert-feedback',
+ 'innovation-flush-the-toilet':'innovation-interactive-model',
+ 'innovation-inside-verax':'innovation-device-design',
+
+ 'validation-research-objectives':'validation',
+ 'validation-pressure-gauge-experiments':'validation-validation-plan',
+ 'validation-overnight-monitoring':'validation-simulation-study',
+ 'validation-sampling-form-audit':'validation-sampling-form-review',
+ 'validation-customer-discovery':'validation-expert-interviews',
+ 'validation-v2-testing':'validation-validation-plan',
+ 'validation-development-progress':'validation-what-changed-because-of-our-research',
+ 'business-business-overview':'business',
+ 'business-target-customers':'business-starting-with-the-busiest-homes',
+ 'business-market-analysis':'business-our-market',
+ 'business-revenue-and-cost-per-use':'business-unit-economics',
+ 'business-manufacturing-costs':'business-unit-economics',
+ 'business-fundraising':'business-what-were-raising',
+ 'business-break-even-analysis':'business-financial-projections',
+ 'business-customer-return-on-investment':'business-value-to-utilities',
+ 'business-equipment-reuse':'business-a-smaller-fleet',
+ 'business-go-to-market-strategy':'business-launch-markets',
+ 'business-commercial-roadmap':'business-our-plan',
+ 'impact-public-health':'impact',
+ 'impact-accessibility':'impact-accessibility-and-privacy',
+ 'impact-sustainability':'impact-environmental-impact',
+ 'impact-sustainable-development-goals':'impact-where-this-fits-in-the-world',
+
+ 'innovation-scientific-background':'innovation-how-it-works',
+ 'innovation-verax-v1':'innovation-device-design',
+ 'innovation-verax-v2':'innovation-what-comes-next',
+ 'innovation-detection-algorithm':'innovation-how-it-works',
+ 'innovation-digital-verification-record':'innovation-interactive-model',
+ 'innovation-novelty':'innovation-what-makes-verax-different',
+ 'innovation-intellectual-property':'innovation-protecting-our-work',
+ 'innovation-product-development':'innovation-what-we-changed-and-why',
+ 'innovation-interactive-simulator':'innovation-interactive-model',
+
  problem:'innovation-scientific-background',
  solution:'innovation-verax-v1',
  engineering:'innovation-verax-v1',
@@ -2296,8 +2453,13 @@ for(const [page,sections] of Object.entries(movedSections)){
 }
 
 function route(){
- const hash=location.hash.slice(1)
+ let hash=location.hash.slice(1)
+ if(Object.hasOwn(legacySections,hash))hash=legacySections[hash]
  const target=get(hash) || (Object.hasOwn(legacySections,hash) ? get(legacySections[hash]) : null) || get('home')
+ if(target.id==='validation-computer-models'){
+  target.querySelector('details').open=true
+ }
+ if(target.matches('#business-analysis-details details'))target.open=true
  if(target===get('main')){target.focus();window.scrollTo(0,0);return}
  const page=target.closest('article')||get('home')
  document.querySelectorAll('article').forEach(a=>a.hidden=a!==page)
@@ -2326,15 +2488,6 @@ function options(id,select,initial=0){
  })
  buttons[initial].click()
 }
-const descriptions=[
- 'Water pressure reaches a sensing element through a closed chamber. As pressure changes, the sensor produces a corresponding change in electrical output.',
- 'The controller converts the readings into a timed record and stores it on the device. Monitoring does not depend on a phone staying nearby.',
- 'The record brings together the kit ID, monitoring times, pressure events and any missing readings. Staff can compare it with the labels on the returned bottles.'
-]
-options('parts',i=>{
- get('explain').textContent=descriptions[i]
- descriptions.forEach((_,j)=>get('part'+j).classList.toggle('selected',i===j))
-})
 const time=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')
 function pressure(t,mode){
  const d=Math.abs(t-180)
@@ -2375,17 +2528,6 @@ options('scenarios',i=>{
  'The record is missing 41 one-minute readings between 02:40 and 03:20, inclusive. The utility can identify the gap and check the logger’s power and attachment.'
  ][i]+'</p>Lab result pending · Custody unconfirmed · Unsigned demo'
 },1)
-const volume=get('volume'),price=get('price')
-const dollars=n=>'$'+n.toLocaleString('en-US')
-options('shipping',i=>{
- volume.oninput=price.oninput=()=>{
-  const n=Number(volume.value),p=Number(price.value),c=i?35:18
-  volume.previousElementSibling.textContent='Annual sampling events · '+n.toLocaleString('en-US')
-  price.previousElementSibling.textContent='Lease per event · '+dollars(p)
-  get('totals').innerHTML='<div class="bar" style="--cost:'+c/p*100+'%"></div>'+dollars(c)+' cost + '+dollars(p-c)+' contribution per event ('+((p-c)/p).toLocaleString("en-US",{style:"percent",maximumFractionDigits:1})+')<h3>'+dollars(n*p)+' revenue</h3>'+dollars(n*c)+' modeled cost · '+dollars(n*(p-c))+' before fixed expenses'
- }
- volume.oninput()
-})
 const modelCurrency=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2})
 const modelCount=new Intl.NumberFormat('en-US')
 const businessCalculations={
@@ -2399,21 +2541,6 @@ const businessCalculations={
    ['Annual expenses',modelCurrency.format(events*cost+fixed)]
   ]
  },
- roi:([events,repeatRate,repeatCost,prevented,other,price])=>{
-  const savings=events*(repeatRate/100)*(prevented/100)*repeatCost+other
-  const expense=events*price
-  const benefit=savings-expense
-  return [
-   ['Potential annual savings',modelCurrency.format(savings)],
-   ['Annual Verax expense',modelCurrency.format(expense)],
-   ['Net financial benefit',modelCurrency.format(benefit)],
-   ['Estimated ROI',expense>0 ? (100*benefit/expense).toFixed(1)+'%' : 'Not defined at zero cost']
-  ]
- },
- fleet:([events,cycle,utilization,cost])=>{
-  const units=Math.ceil(events*cycle*100/(365*utilization))
-  return [['Required devices',modelCount.format(units)],['Fleet component cost',modelCurrency.format(units*cost)]]
- }
 }
 document.querySelectorAll('.business-model').forEach(form=>{
  const inputs=[...form.querySelectorAll('input')]
@@ -2432,4 +2559,235 @@ document.querySelectorAll('.business-model').forEach(form=>{
  render()
 })
 route()
+</script><script>(()=>{
+ const fixtures=[
+  {name:'Toilet',predicted:{low:1.49,mid:2.71,high:4.36},measured:[]},
+  {name:'Shower',predicted:{low:1.10,mid:1.94,high:3.01},measured:[]},
+  {name:'Kitchen faucet',predicted:{low:.99,mid:1.74,high:2.63},measured:[]},
+  {name:'Bathroom, low flow',predicted:{low:.21,mid:.44,high:.82},measured:[]},
+  {name:'Fridge dispenser',predicted:{low:.19,mid:.37,high:.62},measured:[]},
+ ]
+ const noRegulator={
+  'Toilet':[.44,1.51,4.86],'Shower':[.26,.89,2.73],'Kitchen faucet':[.22,.73,2.23],
+  'Bathroom, low flow':[.02,.07,.28],'Fridge dispenser':[.01,.05,.18],
+ }
+ const draws={toilet:[2.7,1500],shower:[1.9,2500],kitchen:[1.7,1200],fridge:[.4,600]}
+ const $=id=>document.getElementById(id)
+ const motion=matchMedia('(prefers-reduced-motion: reduce)')
+ const rangeChart=$('innovation-ranges')
+ const tests=fixtures.flatMap(({name,predicted,measured})=>measured.map(({psi,regulator})=>{
+  const [low,,high]=regulator===false ? noRegulator[name] : [predicted.low,predicted.mid,predicted.high]
+  return psi>=low && psi<=high
+ }))
+ if(tests.length) rangeChart.closest('section').querySelector('h2').textContent='Predicted vs. Measured'
+ const scale=Math.max(5,...fixtures.flatMap(({measured})=>measured.map(({psi})=>psi)))
+ const percent=psi=>100*psi/scale+'%'
+ rangeChart.innerHTML=`<p><strong>Simulated data.</strong> Blue bars show predicted ranges and ticks mark medians.${tests.length?' Dots show measurements.':''}</p>
+ <ul class="innovation-ranges" role="list">${fixtures.map(({name,predicted:{low,mid,high},measured})=>`<li><strong>${name}</strong><span>${low.toFixed(2)}–${high.toFixed(2)} psi · median ${mid.toFixed(2)}${measured.length?' · measured: '+measured.map(({psi})=>psi).join(', ')+' psi':''}</span>
+ <div class="innovation-range-track" aria-hidden="true"><i style="left:${percent(low)};width:${percent(high-low)}"></i><b style="left:${percent(mid)}"></b>${measured.map(({psi})=>`<em style="left:${percent(psi)}"></em>`).join('')}</div>
+ </li>`).join('')}</ul>${tests.length?`<p>${tests.filter(Boolean).length} of ${tests.length} measurements fell inside our predicted range.</p>`:''}`
+
+ const partButtons=[...document.querySelectorAll('.cutaway-parts button')]
+ const partPanel=$('innovation-part-description')
+ partButtons.forEach(button=>button.addEventListener('click',()=>{
+  partButtons.forEach(part=>part.setAttribute('aria-pressed',String(part===button)))
+  partPanel.querySelector('h3').textContent=button.dataset.name
+  partPanel.querySelector('p').textContent=button.dataset.description
+ }))
+
+ const clip=$('innovation-concept')
+ const video=$('innovation-prototype')
+ const playback=$('innovation-playback')
+ let playing=!motion.matches, clipTime=0, clipVisible=false
+ const stages=[['House at night','Counting'],['A light turns on','Counting'],['Toilet flushes','Counting'],['Pressure drops','Restart']]
+ function showStage(index){
+  if(!clip)return
+  clip.dataset.stage=index
+  $('concept-event').textContent=stages[index][0]
+  $('concept-status').textContent=stages[index][1]
+ }
+ function updatePlayback(){
+  if(video){
+   if(playing && clipVisible) video.play().catch(()=>{playing=false;updatePlayback()})
+   else video.pause()
+  }
+  playback.textContent=playing ? (video?'Pause video':'Pause animation') : (video?'Play video':'Play animation')
+ }
+ playback.addEventListener('click',()=>{
+  playing=!playing
+  if(playing && clip && motion.matches){clipTime=0;showStage(0)}
+  updatePlayback()
+  $('innovation-playback-status').textContent=playing?'Playback started.':'Playback paused.'
+ })
+ motion.addEventListener('change',()=>{
+  playing=!motion.matches
+  if(motion.matches)showStage(3)
+  updatePlayback()
+ })
+ if(motion.matches)showStage(3)
+ updatePlayback()
+
+ const demo=$('innovation-demo')
+ const trace=$('innovation-pressure'), marker=$('innovation-marker')
+ const clock=$('innovation-clock'), ring=$('innovation-ring')
+ const status=$('innovation-status'), record=$('innovation-record')
+ const fill=$('innovation-fill')
+ const drawButtons=[...demo.querySelectorAll('[data-draw]')]
+ let demoVisible=false, elapsed=0, watched=0, restarts=0, ready=false, complete=false
+ let dip=null, graphTime=0, sampleTime=0, peak=null
+ const steady=()=>Array.from({length:97},()=>56)
+ let samples=steady()
+ const format=minutes=>Math.floor(minutes/60)+':'+String(minutes%60).padStart(2,'0')
+ const minutes=()=>Math.min(360,Math.floor(elapsed*360/12000))
+ function say(message){if(status.textContent!==message)status.textContent=message}
+ function render(){
+  clock.textContent=format(minutes())
+  ring.style.setProperty('--progress',Math.min(100,elapsed/120)+'%')
+  demo.dataset.state=complete?'complete':ready?'ready':dip?.detected?'restart':'counting'
+  drawButtons.forEach(button=>button.setAttribute('aria-disabled',String(!!dip || complete)))
+  fill.hidden=!ready || complete
+  const y=pressure=>30+(56-pressure)*31
+  const x=index=>64+index*4
+  trace.setAttribute('d',samples.map((sample,i)=>(i?'L':'M')+x(i)+' '+y(sample).toFixed(2)).join(''))
+  const peakIndex=peak ? 96-(sampleTime-peak.sample) : -1
+  marker.style.display=peakIndex<0?'none':''
+  if(peakIndex>=0){
+   marker.setAttribute('transform',`translate(${x(peakIndex)} ${y(peak.pressure)})`)
+   marker.querySelector('text').setAttribute('text-anchor',peakIndex>83?'end':'middle')
+   marker.querySelector('text').textContent=peak.time
+  }
+ }
+ function reset(){
+  elapsed=watched=restarts=graphTime=sampleTime=0
+  ready=complete=false
+  dip=peak=null
+  samples=steady()
+  record.hidden=true
+  record.textContent=''
+  say('Counting. No water use detected.')
+  render()
+ }
+ function addSample(pressure){
+  samples.shift()
+  samples.push(pressure)
+  sampleTime++
+ }
+ drawButtons.forEach(button=>button.addEventListener('click',()=>{
+  if(dip || complete)return
+  const [drop,hold]=draws[button.dataset.draw]
+  const detected=drop>=1, time=format(minutes())
+  dip={drop,hold,detected,time,age:0}
+  if(detected){
+   ready=false
+   restarts++
+   say('Restart. Water was used at '+time+'.')
+  }else{
+   say('Too small to trigger an alert. Small draws like this hide much less lead.')
+  }
+  if(motion.matches){
+   samples.splice(65,20,...Array(20).fill(56-drop))
+   if(detected)peak={sample:sampleTime-22,pressure:56-drop,time}
+  }
+  render()
+ }))
+ $('innovation-reset').addEventListener('click',reset)
+ fill.addEventListener('click',()=>{
+  if(!ready || complete)return
+  complete=true
+  record.hidden=false
+  record.textContent=`Kit ID VX-0042 · Hours watched: ${format(Math.floor(watched*360/12000))} · Restarts: ${restarts} · Status: Complete`
+  say('Complete.')
+  render()
+  record.tabIndex=-1
+  record.focus()
+ })
+
+ function tickDemo(delta){
+  if(complete)return
+  watched+=delta
+  if(!dip?.detected && !ready)elapsed=Math.min(12000,elapsed+delta)
+  let pressure=56
+  if(dip){
+   dip.age+=delta
+   const pulse=Math.max(0,Math.min(dip.age/150,1,1-(dip.age-150-dip.hold)/450))
+   pressure-=dip.drop*pulse*pulse*(3-2*pulse)
+   if(dip.age>=dip.hold+600){
+    if(dip.detected){elapsed=0;say('Counting. No water use detected.')}
+    else if(ready)say('Ready. Take your sample.')
+    dip=null
+   }
+  }
+  graphTime+=delta
+  if(graphTime>=60 && !motion.matches){
+   graphTime%=60
+   addSample(pressure+(Math.random()-.5)*.3)
+   if(dip?.detected && pressure<=56-dip.drop+.01 && peak?.event!==dip){
+    peak={event:dip,sample:sampleTime,pressure,time:dip.time}
+   }
+  }
+  if(!ready && !dip?.detected && elapsed>=12000){
+   ready=true
+   say('Ready. Take your sample.')
+  }
+  render()
+ }
+ const observer=new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+   if(target===demo)demoVisible=isIntersecting
+   else {clipVisible=isIntersecting;updatePlayback()}
+  }
+ })
+ observer.observe(demo)
+ observer.observe(clip || video)
+ let previous=performance.now()
+ function tick(now){
+  const delta=Math.min(100,now-previous)
+  previous=now
+  if(demoVisible)tickDemo(delta)
+  if(clip && clipVisible && playing){
+   clipTime=(clipTime+delta)%10000
+   const stage=clipTime<2200?0:clipTime<4400?1:clipTime<5900?2:3
+   if(clip.dataset.stage!==String(stage))showStage(stage)
+  }
+  requestAnimationFrame(tick)
+ }
+ reset()
+ requestAnimationFrame(tick)
+})()
+</script><script>(()=>{
+ const detector=document.getElementById('research-detector')
+ const detectorStatus=document.getElementById('detector-status')
+ function toggle(group,selector,select){
+  const buttons=[...group.querySelectorAll(selector)]
+  buttons.forEach(button=>button.addEventListener('click',()=>{
+   buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)))
+   select(button.dataset)
+  }))
+ }
+ toggle(detector,'[data-detector]',({detector:mode})=>{
+  detector.dataset.mode=mode
+  detectorStatus.textContent=mode==='test'
+   ? 'The setup flush sets the alert level. The detector catches the sharp toilet flush and ignores the slow dip.'
+   : 'The fixed alert is below the toilet flush. It misses the draw.'
+ })
+
+ const risks=[['3.5%','0.2%'],['6.8%','0.4%'],['10.0%','0.6%'],['13.2%','0.8%'],['16.1%','0.9%']]
+ const without=document.getElementById('family-without'),withVerax=document.getElementById('family-with')
+ toggle(document.getElementById('impact-family-risk'),'[data-household]',({household})=>{
+  const [before,after]=risks[Number(household)]
+  without.textContent=before
+  withVerax.textContent=after
+ })
+
+ const cities=document.getElementById('impact-city-comparison')
+ const cells=[...cities.querySelectorAll('.impact-city-grid span')]
+ toggle(cities,'[data-city-count]',({cityCount})=>{
+  cells.forEach((cell,index)=>{
+   const missed=index<Number(cityCount)
+   cell.classList.toggle('city-missed',missed)
+   cell.textContent=missed?'·':''
+  })
+  document.getElementById('city-count').querySelector('strong').textContent=cityCount+' of 100 cities'
+ })
+})()
 </script></body></html>
