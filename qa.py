@@ -53,7 +53,8 @@ with sync_playwright() as p:
   t.wait_for_selector('#sources-ref-4',state='visible')
  print(errors,flush=True)
  assert not errors
- assert t.locator('.plan-figure').count()==21
+ assert t.locator('.plan-figure').count()==27
+ assert t.locator('#validation-simulation-study figure').count()==6
  assert t.locator('iframe').count()==3
  assert t.locator('.business-model').count()==3
  t.evaluate("location.hash='solution-6'")

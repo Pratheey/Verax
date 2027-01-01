@@ -1,3 +1,4 @@
+import { simulationStudy } from "./simulation-study.mjs"
 import { siteCopy } from "./site-copy.mjs"
 import { planFigures } from "./plan-figures.mjs"
 import { calculators, businessCharts } from "./business.mjs"
@@ -95,6 +96,7 @@ const research=sections('validation',{
  'Sampling Form Audit':illustration('engagement',1,'reading-art')+cite(13),
  'Customer Discovery':gallery('See the stakeholder illustration',illustration('engagement',0,'reading-art'))+evidence('feedback','Interview findings will be shared after review.')
 })
+research.splice(research.findIndex(([heading])=>heading==='Pressure Gauge Experiments')+1,0,['Simulation Study',simulationStudy])
 const business=sections('business',{
  'Market Analysis':cite(12,14),
  'Competitive Analysis':cite(5,6,7,16),
