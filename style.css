@@ -1110,3 +1110,10 @@ footer nav { display:flex;flex-wrap:wrap;gap:12px 24px; }
 @media (max-width:680px) {
  .home-v1 { grid-template-columns:minmax(0,1fr); }
 }
+
+.computer-model {
+ margin:24px 0;
+ padding:clamp(14px,2vw,24px);
+ border:1px solid var(--chapter-rule);
+}
+.computer-model > h3 { margin-top:0; }
