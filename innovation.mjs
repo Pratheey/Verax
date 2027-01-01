@@ -17,7 +17,7 @@ const parts = [
 const image=(name,alt)=>`<img src="assets/${name}.webp" alt="${alt}" loading="lazy">`
 const hasPrototype=existsSync(new URL('./assets/verax-demo.mp4',import.meta.url))
 const demoClip=`<figure class="field-figure innovation-clip">
- ${hasPrototype ? '<video id="innovation-prototype" muted loop playsinline preload="none" aria-label="Prototype demo"><source src="assets/verax-demo.mp4" type="video/mp4"></video>' : `
+${hasPrototype ? '<video id="innovation-prototype" muted loop playsinline preload="none" aria-label="Prototype demo"><source src="assets/verax-demo.mp4" type="video/mp4"></video>' : `
  <div class="concept-scene" id="innovation-concept" data-stage="0">
   <div class="concept-house" aria-hidden="true"><i></i></div>
   ${image('cad-night','White Verax logger on an outdoor faucet at night')}
