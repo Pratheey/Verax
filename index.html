@@ -1092,6 +1092,32 @@ footer nav { display:flex;flex-wrap:wrap;gap:12px 24px; }
  to { opacity:1;transform:none; }
 }
 #home .hero .banner-copy .hero-subtitle { font-weight:800;color:#244db5; }
+
+.sampling-step {
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+.sampling-step-number {
+ display:grid;
+ place-items:center;
+ flex:0 0 1.9em;
+ aspect-ratio:1;
+ border:2px solid var(--cobalt);
+ border-radius:50%;
+ color:var(--cobalt);
+ font-size:.65em;
+}
+.home-v1 {
+ display:grid;
+ grid-template-columns:minmax(0,1fr) minmax(0,300px);
+ align-items:center;
+ gap:clamp(16px,3vw,36px);
+}
+.home-v1 .cad-render { width:min(100%,300px); }
+@media (max-width:680px) {
+ .home-v1 { grid-template-columns:minmax(0,1fr); }
+}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap">
@@ -1106,18 +1132,19 @@ footer nav { display:flex;flex-wrap:wrap;gap:12px 24px; }
 <span class="hero-indicator" aria-hidden="true"></span>
 </figure></div></div><div class="wrap body"><div class="reading">
 <section id="home-introduction"><h2>Introduction</h2><div class="section-content">
-<p>Water utilities across the United States regularly collect residential drinking water samples to monitor lead concentrations. These samples help utilities identify potential sources of lead exposure and make decisions about drinking water infrastructure.</p>
-<p>However, the reliability of a lead test depends on more than the accuracy of the laboratory. It also depends on how the water sample was collected.</p>
-<p>With Verax, we're addressing an overlooked part of residential lead testing: the sampling process itself.</p>
+<p>Water utilities across the United States regularly collect residential drinking water samples to monitor lead concentrations. However, in many cases, the utilities aren't the ones collecting these samples. Residents are given a set of instructions, collection bottles and a form to complete. It's then largely up to them to ensure that the entire sampling procedure is carried out correctly.</p>
+<p>The problems with this approach become apparent when we consider what's expected of the resident. They're responsible for ensuring that water remains stagnant for at least six hours, collecting the correct volumes of water in the right sequence and accurately documenting the entire process. Even if residents follow the instructions to the best of their ability, there are factors outside their control that could affect the sample.</p>
+<p>We found it strange that so much effort goes into accurately measuring lead concentrations in a laboratory, yet relatively little goes into independently verifying how the sample was collected.</p>
+<p>That's why we developed Verax.</p>
 </div></section><section id="home-residential-lead-testing"><h2>Residential Lead Testing</h2><div class="section-content">
 <p>In many residential lead monitoring programs, utilities provide homeowners with collection bottles, instructions and a sampling form. From that point on, the responsibility of collecting the sample correctly falls largely on the resident.</p>
-<h3>01 | Stagnation</h3>
+<h3 class="sampling-step"><span class="sampling-step-number">1</span> Stagnation</h3>
 <p>The resident must ensure that water remains stagnant in their plumbing for at least six hours under applicable sampling requirements.</p>
-<h3>02 | Collection</h3>
+<h3 class="sampling-step"><span class="sampling-step-number">2</span> Collection</h3>
 <p>The resident collects the required volumes of water in the correct sequence, following the utility's instructions.</p>
-<h3>03 | Certification</h3>
+<h3 class="sampling-step"><span class="sampling-step-number">3</span> Certification</h3>
 <p>The resident documents the sampling conditions and certifies that the instructions were followed.</p>
-<h3>04 | Laboratory Analysis</h3>
+<h3 class="sampling-step"><span class="sampling-step-number">4</span> Laboratory Analysis</h3>
 <p>The collected samples are returned for laboratory analysis, where their lead concentrations are measured.</p>
 </div></section><section id="home-the-problem"><h2>The Problem</h2><div class="section-content">
 <p>Imagine a family of five preparing for a residential lead test. One person is responsible for collecting the sample, but any of the five could interrupt stagnation.</p>
@@ -1135,20 +1162,25 @@ footer nav { display:flex;flex-wrap:wrap;gap:12px 24px; }
 <h3>Verify</h3>
 <p>Generate a digital verification record documenting potential water-use events, monitoring duration and data completeness.</p>
 </div></section><section id="home-our-products"><h2>Our Products</h2><div class="section-content">
+<div class="home-v1">
+<div>
 <h3>Verax V1</h3>
 <p><strong>Stagnation Verification</strong></p>
 <p>Our first-generation product consists of a reusable pressure logger, a household water-use detection algorithm and a tamper-evident digital verification record.</p>
 <p>V1 gives utilities additional information about what happened before a residential lead sample was collected.</p>
 <a class="action" href="#innovation-verax-v1">Explore V1 <span>→</span></a>
+</div>
+<figure class="field-figure cad-render ">
+ <div class="field-window"><img src="assets/cad-hero.webp" width="1600" height="1600" loading="lazy" alt="Three-quarter view of the white Verax V1 logger with a blue swivel ring and green recording indicator"></div>
+ <figcaption>Verax V1 enclosure and recording indicator.</figcaption></figure>
+</div>
 <h3>Verax V2</h3>
 <p><strong>Automated Sample Collection</strong></p>
 <p>Our second-generation product extends Verax to the collection process itself. A motorized platform moves collection bottles beneath a running faucet, while load cells measure the volume of water collected.</p>
 <p>Water flows directly from the faucet into the bottles, without passing through additional tubing or valves.</p>
 <p>V2 is our next stage of product development.</p>
 <a class="action" href="#innovation-verax-v2">Explore V2 <span>→</span></a>
-<figure class="field-figure cad-render ">
- <div class="field-window"><img src="assets/cad-hero.webp" width="1600" height="1600" loading="lazy" alt="Three-quarter view of the white Verax V1 logger with a blue swivel ring and green recording indicator"></div>
- <figcaption>Verax V1 enclosure and recording indicator.</figcaption></figure></div></section><section id="home-equipment-reuse"><h2>Equipment Reuse</h2><div class="section-content">
+</div></section><section id="home-equipment-reuse"><h2>Equipment Reuse</h2><div class="section-content">
 <p>We designed Verax to work alongside the sampling kits utilities already distribute. Once a resident completes their sampling procedure, the device can be returned, inspected and distributed to another household.</p>
 <p>This allows utilities to monitor multiple households using the same equipment without requiring residents to purchase their own devices.</p>
 </div></section><section id="home-our-research"><h2>Our Research</h2><div class="section-content">
