@@ -1,19 +1,22 @@
+import { cadRender } from "./cad-renders.mjs"
+
 export const siteCopy = {
  home: [
   ['Introduction', `
-<p>Water utilities across the United States regularly collect residential drinking water samples to monitor lead concentrations. These samples help utilities identify potential sources of lead exposure and make decisions about drinking water infrastructure.</p>
-<p>However, the reliability of a lead test depends on more than the accuracy of the laboratory. It also depends on how the water sample was collected.</p>
-<p>With Verax, we're addressing an overlooked part of residential lead testing: the sampling process itself.</p>
+<p>Water utilities across the United States regularly collect residential drinking water samples to monitor lead concentrations. However, in many cases, the utilities aren't the ones collecting these samples. Residents are given a set of instructions, collection bottles and a form to complete. It's then largely up to them to ensure that the entire sampling procedure is carried out correctly.</p>
+<p>The problems with this approach become apparent when we consider what's expected of the resident. They're responsible for ensuring that water remains stagnant for at least six hours, collecting the correct volumes of water in the right sequence and accurately documenting the entire process. Even if residents follow the instructions to the best of their ability, there are factors outside their control that could affect the sample.</p>
+<p>We found it strange that so much effort goes into accurately measuring lead concentrations in a laboratory, yet relatively little goes into independently verifying how the sample was collected.</p>
+<p>That's why we developed Verax.</p>
 `],
   ['Residential Lead Testing', `
 <p>In many residential lead monitoring programs, utilities provide homeowners with collection bottles, instructions and a sampling form. From that point on, the responsibility of collecting the sample correctly falls largely on the resident.</p>
-<h3>01 | Stagnation</h3>
+<h3 class="sampling-step"><span class="sampling-step-number">1</span> Stagnation</h3>
 <p>The resident must ensure that water remains stagnant in their plumbing for at least six hours under applicable sampling requirements.</p>
-<h3>02 | Collection</h3>
+<h3 class="sampling-step"><span class="sampling-step-number">2</span> Collection</h3>
 <p>The resident collects the required volumes of water in the correct sequence, following the utility's instructions.</p>
-<h3>03 | Certification</h3>
+<h3 class="sampling-step"><span class="sampling-step-number">3</span> Certification</h3>
 <p>The resident documents the sampling conditions and certifies that the instructions were followed.</p>
-<h3>04 | Laboratory Analysis</h3>
+<h3 class="sampling-step"><span class="sampling-step-number">4</span> Laboratory Analysis</h3>
 <p>The collected samples are returned for laboratory analysis, where their lead concentrations are measured.</p>
 `],
   ['The Problem', `
@@ -34,11 +37,16 @@ export const siteCopy = {
 <p>Generate a digital verification record documenting potential water-use events, monitoring duration and data completeness.</p>
 `],
   ['Our Products', `
+<div class="home-v1">
+<div>
 <h3>Verax V1</h3>
 <p><strong>Stagnation Verification</strong></p>
 <p>Our first-generation product consists of a reusable pressure logger, a household water-use detection algorithm and a tamper-evident digital verification record.</p>
 <p>V1 gives utilities additional information about what happened before a residential lead sample was collected.</p>
 <a class="action" href="#innovation-verax-v1">Explore V1 <span>→</span></a>
+</div>
+${cadRender('hero')}
+</div>
 <h3>Verax V2</h3>
 <p><strong>Automated Sample Collection</strong></p>
 <p>Our second-generation product extends Verax to the collection process itself. A motorized platform moves collection bottles beneath a running faucet, while load cells measure the volume of water collected.</p>

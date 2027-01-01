@@ -1084,3 +1084,29 @@ footer nav { display:flex;flex-wrap:wrap;gap:12px 24px; }
  to { opacity:1;transform:none; }
 }
 #home .hero .banner-copy .hero-subtitle { font-weight:800;color:#244db5; }
+
+.sampling-step {
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+.sampling-step-number {
+ display:grid;
+ place-items:center;
+ flex:0 0 1.9em;
+ aspect-ratio:1;
+ border:2px solid var(--cobalt);
+ border-radius:50%;
+ color:var(--cobalt);
+ font-size:.65em;
+}
+.home-v1 {
+ display:grid;
+ grid-template-columns:minmax(0,1fr) minmax(0,300px);
+ align-items:center;
+ gap:clamp(16px,3vw,36px);
+}
+.home-v1 .cad-render { width:min(100%,300px); }
+@media (max-width:680px) {
+ .home-v1 { grid-template-columns:minmax(0,1fr); }
+}

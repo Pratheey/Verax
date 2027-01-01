@@ -107,9 +107,7 @@ const business=sections('business',{
  'Commercial Roadmap':gallery('See the prototype and pilot illustrations',illustration('roadmap',0,'reading-art')+illustration('roadmap',1,'reading-art')),
  'Fundraising':`<p>The figure uses a separate allocation of the rounded target by purpose.${cite(14)}</p>`+businessCharts.funding
 })
-const homeSections=sections('home',{
- 'Our Products':cadRender('hero')
-})
+const homeSections=sections('home')
 
 const home=`<article id="home"><div class="chapter-banner hero"><div class="wrap banner-inner">
 <div class="banner-copy"><h1>Verax</h1>${bannerLine}<p class="hero-subtitle">Residential Lead Sampling Verification</p>
