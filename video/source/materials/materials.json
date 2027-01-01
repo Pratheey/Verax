@@ -1,0 +1,154 @@
+{
+ "asphalt": {
+  "name": "Asphalt Pit Lane",
+  "author": "Poly Haven",
+  "license": "cc_zero",
+  "asset_base_id": "da4e61ed-3d25-4452-88be-fc6e3bae28eb",
+  "file": "resolution_2K",
+  "used_for": "road"
+ },
+ "bed": {
+  "name": "1980's Cheap Sofa Material",
+  "author": "The Doctor By Design",
+  "license": "royalty_free",
+  "asset_base_id": "7f44bede-32a1-4d6b-be36-45a8302f9ac4",
+  "file": "resolution_2K",
+  "used_for": "bed, rug"
+ },
+ "brass": {
+  "name": "Metal07 PBR",
+  "author": "Peter Berghold",
+  "license": "royalty_free",
+  "asset_base_id": "90aea4a1-af93-4749-86cb-fb739091e555",
+  "file": "resolution_2K",
+  "used_for": "spigot body"
+ },
+ "brick": {
+  "name": "Brick Wall 09",
+  "author": "Poly Haven",
+  "license": "cc_zero",
+  "asset_base_id": "8ff618ff-7e87-4cc6-86f0-a7aa0e42694b",
+  "file": "resolution_2K",
+  "used_for": "spigot wall, house walls"
+ },
+ "concrete": {
+  "name": "Concrete",
+  "author": "chroma 3D",
+  "license": "royalty_free",
+  "asset_base_id": "bb8644ed-ec11-457b-a688-267bc184c2b1",
+  "file": "resolution_2K",
+  "used_for": "background of the reveal and end card"
+ },
+ "copper": {
+  "name": "Hammered Copper",
+  "author": "NK Productions",
+  "license": "royalty_free",
+  "asset_base_id": "1b1fc4a5-11c3-4337-b95b-6ac508ccbfac",
+  "file": "blend",
+  "used_for": "pipes"
+ },
+ "darkoak": {
+  "name": "Black Oak Veneer",
+  "author": "Poly Haven",
+  "license": "cc_zero",
+  "asset_base_id": "324c96bf-6eab-4d1a-abf0-6c96873f7fbf",
+  "file": "resolution_2K",
+  "used_for": "table under the instruction sheets, door"
+ },
+ "grass": {
+  "name": "Grass Lawn",
+  "author": "PBRPX",
+  "license": "cc_zero",
+  "asset_base_id": "2097a1c6-c8d8-4e5c-95cf-6030473391f0",
+  "file": "resolution_2K",
+  "used_for": "lawn"
+ },
+ "marble": {
+  "name": "Misty Veil Marble",
+  "author": "NK Productions",
+  "license": "royalty_free",
+  "asset_base_id": "c1c60c6d-4bbe-40dd-b1c6-09e998ddd14e",
+  "file": "resolution_2K",
+  "used_for": "kitchen counter"
+ },
+ "oak": {
+  "name": "Oak Veneer 05",
+  "author": "Poly Haven",
+  "license": "cc_zero",
+  "asset_base_id": "ee55c1e5-d427-42ce-b913-beee9d95cf72",
+  "file": "resolution_2K",
+  "used_for": "desks, cabinets"
+ },
+ "parquet": {
+  "name": "Rectangular Parquet",
+  "author": "Poly Haven",
+  "license": "cc_zero",
+  "asset_base_id": "caab1c57-f60a-424c-94c0-a2c94bd5ded1",
+  "file": "resolution_2K",
+  "used_for": "house floor"
+ },
+ "plaster": {
+  "name": "Plastered Wall 03",
+  "author": "Poly Haven",
+  "license": "cc_zero",
+  "asset_base_id": "6bb89d73-4c2a-4927-8747-61209f6043a6",
+  "file": "resolution_2K",
+  "used_for": "chart and exploded-view background, house walls, spigot block"
+ },
+ "red": {
+  "name": "Red Painted Metal Worn",
+  "author": "The Doctor By Design",
+  "license": "royalty_free",
+  "asset_base_id": "df7afb69-62c2-4182-a0d4-0b645fc6a232",
+  "file": "resolution_2K",
+  "used_for": "spigot handle"
+ },
+ "roof": {
+  "name": "Shingle Roof Tiles",
+  "author": "James Middleton",
+  "license": "royalty_free",
+  "asset_base_id": "c7ae11b7-13a7-4e59-be3c-219865f7dfeb",
+  "file": "resolution_2K",
+  "used_for": "house roof"
+ },
+ "sofa": {
+  "name": "Sage Blue Miracle soft Fabric",
+  "author": "Anas KA",
+  "license": "royalty_free",
+  "asset_base_id": "e24ae22b-c382-4fb6-bddc-020f14746167",
+  "file": "resolution_1K",
+  "used_for": "sofa"
+ },
+ "soil": {
+  "name": "Dirt Ground",
+  "author": "Julio Sillet",
+  "license": "royalty_free",
+  "asset_base_id": "cc1df0b9-e0b9-4d80-99d2-208a94f6c6dd",
+  "file": "resolution_2K",
+  "used_for": "ground"
+ },
+ "steel": {
+  "name": "Bead-blasted stainless steel",
+  "author": "Ayush Rajput",
+  "license": "royalty_free",
+  "asset_base_id": "21cc03f1-0c53-4755-8c92-5a0e316518bf",
+  "file": "blend",
+  "used_for": "sink and tap"
+ },
+ "tile": {
+  "name": "White Bathroom tiles",
+  "author": "Textures Can",
+  "license": "royalty_free",
+  "asset_base_id": "b328e67b-4a9a-4962-89e1-fa645b573404",
+  "file": "resolution_1K",
+  "used_for": "kitchen wall, bathroom"
+ },
+ "walk": {
+  "name": "Concrete",
+  "author": "chroma 3D",
+  "license": "royalty_free",
+  "asset_base_id": "fd3c9a4b-3fd2-4a16-98c8-3494ece1e43b",
+  "file": "resolution_2K",
+  "used_for": "sidewalk"
+ }
+}
