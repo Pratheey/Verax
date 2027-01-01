@@ -36,7 +36,8 @@ High-lead samples that could read at or below 10 ppb after one flush
 </dl>
 <p><em>Simulated results. Compatible homes have a pressure regulator ahead of the outdoor faucet.</em></p>
 <p>Chart previews were recreated from the supplied figures. Where exact values were unavailable, plotted values are approximate.</p>
-<h3 id="why-we-built-a-model">Why We Built a Model</h3>
+<details class="section-more">
+<summary id="why-we-built-a-model">Why We Built a Model</summary>
 <p>Testing one house tells us about one house. Pipe sizes, pressure regulators and faucet connections can all change what our sensor sees.</p>
 <p>We wanted to know what to expect before testing real homes, so we simulated 500,000 water draws, 4,000 six-hour nights and 20,000 lead pipes. The overnight simulation calculated pressure once per second, for a total of 86.4 million readings.</p>
 <h3 id="detecting-water-use">Detecting Water Use</h3>
@@ -97,4 +98,5 @@ Detection with and without fast pressure pulses, in homes without a regulator. S
 <h3 id="what-comes-next">What Comes Next</h3>
 <p>The model gives us predictions. Our household experiments will show whether they're right. We'll compare measured pressure drops with these ranges and report the results that don't match.</p>
 <p>AI tools helped us write the code and this summary.</p>
+</details>
 `

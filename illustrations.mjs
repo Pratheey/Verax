@@ -57,10 +57,9 @@ const art={
 }
 
 export function illustration(id,index,extraClass=''){
- const [sheet,tile,alt,caption]=art[id][index]
+ const [sheet,tile,alt]=art[id][index]
  return `<figure class="field-figure ${extraClass}">
  <div class="field-window"><div class="field-ink" data-sheet="${sheet}" role="img" aria-label="${alt}" style="--field-art:var(--field-${sheet});background-position:${(tile%3)*50}% ${Math.floor(tile/3)*50}%"></div></div>
- <figcaption>${caption}</figcaption>
  </figure>`
 }
 

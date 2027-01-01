@@ -14,18 +14,18 @@ with sync_playwright() as p:
  t.add_script_tag(path='node_modules/axe-core/axe.min.js')
  ids=t.locator('article').evaluate_all('(a)=>a.map(x=>x.id)')
  print(ids,flush=True)
- assert not t.evaluate("Array.from(document.links).filter(a=>a.hash&&!document.getElementById(a.hash.slice(1))).map(x=>x.hash)")
+ assert not t.evaluate("Array.from(document.links).filter(a=>a.hash&&!document.getElementById(a.hash.slice(1))&&!document.getElementById(legacySections[a.hash.slice(1)])).map(x=>x.hash)")
  assert t.evaluate("new Set(Array.from(document.querySelectorAll('[id]'),x=>x.id)).size===document.querySelectorAll('[id]').length")
  def visit(i):
   t.evaluate('(i)=>location.hash=i',i)
   t.wait_for_selector('article#'+i,state='visible',timeout=2000)
- for w in (1440,390,768,320,1024):
+ for w in (1440,375,768,320,1024):
   t.set_viewport_size({'width':w,'height':900})
   for i in ids:
    visit(i)
-   if i=='home' or (w==390 and i=='demo'):t.screenshot(path=f'/tmp/{i}{w}.png')
+   if i=='home' or (w==375 and i=='demo'):t.screenshot(path=f'/tmp/{i}{w}.png')
    if t.evaluate("document.documentElement.scrollWidth>innerWidth"): errors.append(('overflow',w,i))
-   if w in (1440,390):
+   if w in (1440,375):
     issues=t.evaluate("async()=> (await axe.run()).violations.map(v=>[v.id,v.nodes.map(n=>n.target).slice(0,3)])")
     if issues:errors.append((i,issues))
    if i=='demo':
@@ -35,28 +35,27 @@ with sync_playwright() as p:
     t.locator('#cursor').press('Home')
     assert '00:00' in t.inner_text('#reading')
    if i=='business':
-    t.locator('#shipping button').first.click()
-    assert '$48,600' in t.inner_text('#totals')
-    t.locator('#shipping button').last.click()
-    assert '$18,000' in t.inner_text('#totals')
-    t.locator('#volume').press('Home')
-    assert '$0 revenue' in t.inner_text('#totals')
-    t.locator('#volume').evaluate("x=>{x.value=1800;x.dispatchEvent(new Event('input'))}")
+    assert '$19,100.00' in t.inner_text('.business-model output')
+    t.locator('#break-volume').fill('0')
+    assert '$0.00' in t.inner_text('.business-model output')
+    t.locator('.business-model button').press('Enter')
+    t.wait_for_function("document.querySelector('.business-model output').textContent.includes('$19,100.00')")
    if i=='innovation':
-    for j in range(3):
-     t.locator('#parts button').nth(j).click()
-     assert t.locator(f'#part{j}.selected').count()
+    for part in t.locator('.cutaway-parts button').all():
+     part.press('Enter')
+     assert part.get_attribute('aria-pressed')=='true'
+     assert t.locator('#innovation-part-description h3').inner_text()==part.get_attribute('data-name')
   if w<=875:t.click('#menu')
   t.locator('#nav a[href="#innovation"]').click()
   t.wait_for_selector('#innovation',state='visible')
-  t.locator('#innovation sup a[href="#sources-ref-4"]').first.click()
-  t.wait_for_selector('#sources-ref-4',state='visible')
+  t.locator('#innovation sup a[href="#sources-ref-2"]').first.click()
+  t.wait_for_selector('#sources-ref-2',state='visible')
  print(errors,flush=True)
  assert not errors
- assert t.locator('.plan-figure').count()==38
+ assert t.locator('.plan-figure').count()==36
  assert t.locator('#validation-simulation-study figure').count()==6
  assert t.locator('iframe').count()==3
- assert t.locator('.business-model').count()==3
+ assert t.locator('.business-model').count()==1
  t.evaluate("location.hash='solution-6'")
  t.wait_for_selector('#innovation-verax-videos',state='visible')
  t.set_viewport_size({'width':1280,'height':850})

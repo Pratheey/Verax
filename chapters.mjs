@@ -1,13 +1,13 @@
+import { researchLead, researchOverview, researchSections, businessLead, businessOverview, businessSections, impactLead, impactSections, additionalReferences } from "./research-business-impact.mjs"
+import { detectorComparison, familyRisk, cityGrid } from "./research-impact-widgets.mjs"
+import { innovationLead, innovationSections } from "./innovation.mjs"
 import { computerModels } from "./computer-models.mjs"
 import { simulationStudy } from "./simulation-study.mjs"
 import { siteCopy } from "./site-copy.mjs"
 import { planFigures } from "./plan-figures.mjs"
-import { calculators, businessCharts } from "./business.mjs"
-import { loggerDiagram, shippingCalculator } from "./site-widgets.mjs"
-import { cadRender, cadPair, cadAlternate } from "./cad-renders.mjs"
-import { pressurePath, electronics, sampler, sampleLink, trialSetup } from "./technical.mjs"
+import { breakEvenCalculator } from "./business.mjs"
+import { cadRender } from "./cad-renders.mjs"
 import { illustration } from "./illustrations.mjs"
-import { panel as evidence } from "./evidence.mjs"
 
 export const mark='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 38"><path fill="#244DB5" d="M0 1h11l10 17-5.5 9zM33 1h11L22 38l-5-9z"/></svg>'
 const names={home:'Home',innovation:'Innovation',validation:'Research',business:'Business',impact:'Impact',team:'Team',sources:'References',demo:'Sample simulator'}
@@ -31,7 +31,8 @@ const refs=[
  ['Team Verax · Commercial model','December 2026 planning estimates. See the market scenarios and cost assumptions in our business model.'],
  ['Conrad Challenge · 2026–2027 Student Guide','Website requirements and scoring, pp. 12–13','https://conrad.spacecenter.org/wp-content/uploads/2026/08/2026-2027-Conrad-Challenge-Student-Guide-Official.pdf'],
  ['Phyn · Water monitoring','Manufacturer information on water monitoring and leak detection','https://phyn.com/'],
- ['City of Fullerton · Water quality reports','Local drinking water quality information']
+ ['City of Fullerton · Water quality reports','Local drinking water quality information'],
+ ...additionalReferences
 ]
 const cite=(...ids)=>ids.map(n=>` <sup><a href="#sources-ref-${n}" aria-label="Reference ${n}">[${n}]</a></sup>`).join('')
 const label=t=>`<div class="label">${t}</div>`
@@ -49,15 +50,16 @@ const slug=heading=>heading.toLowerCase().replaceAll(/[’']/g,'').replaceAll(/[
 const sectionId=(page,heading)=>page+'-'+slug(heading)
 const contents=(id,sections)=>`<nav class="contents" aria-label="On this page"><h2>On this page</h2><ol>
 ${sections.map(([heading])=>`<li>${link(sectionId(id,heading),heading)}</li>`).join('')}</ol></nav>`
-const chapter=(id,sections,next)=>`<div class="wrap body"><div class="reading">
+const chapter=(id,sections,next,overview='')=>`<div class="wrap body"><div class="reading">
+${overview}
 ${sections.map(([heading,body])=>`<section id="${sectionId(id,heading)}"><h2>${heading}</h2><div class="section-content">${body}${planFigures(id,heading)}</div></section>`).join('')}
 ${next?`<div class="chapter-next">${action(next,'Next · '+names[next])}</div>`:''}</div></div>`
-function page(id,title,lead,sections,next,cover=illustration(id,0,'cover-art')){
+function page(id,title,lead,sections,next,cover=illustration(id,0,'cover-art'),overview=''){
  return `<article id="${id}" class="wiki-chapter" hidden>
  <div class="chapter-rail">${contents(id,sections)}</div>
  <div class="chapter-main"><div class="chapter-banner intro"><div class="wrap banner-inner"><div class="banner-copy">
- <h1>${title}</h1>${bannerLine}<p>${lead}</p></div>${cover}</div></div>
- ${chapter(id,sections,next)}</div></article>`
+ <h1>${title}</h1>${bannerLine}${[lead].flat().map(paragraph=>`<p>${paragraph}</p>`).join('')}</div>${cover}</div></div>
+ ${chapter(id,sections,next,overview)}</div></article>`
 }
 
 function sections(id,supplements={}){
@@ -77,39 +79,30 @@ const teamGrid=`<ul class="team-grid" role="list">${teamProfiles.map(([name,port
 
 const gallery=(summary,art)=>`<details class="section-more"><summary>${summary}</summary>${art}</details>`
 
-const innovation=sections('innovation',{
- 'Scientific Background':`<p>Residents should follow their utility’s current instructions. The federal LCRI has a general compliance date of November 1, 2027. At applicable Tier 1 and 2 sites with lead service lines, the rule calls for five consecutive one-liter bottles and analysis of the first and fifth liters.${cite(1,2,3,4)}</p>`+gallery('See the plumbing and bottle illustrations',illustration('problem',0,'reading-art')+illustration('problem',1,'reading-art')),
- 'Verax V1':cadRender('section-labeled')+loggerDiagram+gallery('Explore the hardware and installation drawings',
-  cadAlternate('section','Unlabeled section')+pressurePath+cadRender('exploded-labeled')+
-  cadAlternate('exploded','Unlabeled exploded view')+electronics+cadPair('front','back')+
-  cadPair('top','side')+cadRender('spigot')+cadRender('states')),
- 'Digital Verification Record':sampleLink+cite(2,13)+gallery('See the sample ID illustration',illustration('faq',1,'reading-art')),
- 'Interactive Simulator':action('demo','Open the sample simulator'),
- 'Verax V2':sampler,
- 'Novelty':cite(5,6,7,16),
- 'Intellectual Property':cite(9,10,11)
-})
-innovation.push(['Verax videos',projectVideos])
+const innovation=innovationSections({cite,action})
+const clips=innovation.find(([heading])=>heading==='See It Work')
+clips[1]+=`<details class="section-more" id="innovation-verax-videos"><summary>Verax videos</summary>${projectVideos}</details>`
 
-const research=sections('validation',{
- 'Pressure Gauge Experiments':trialSetup+cite(13)+gallery('See the gauge illustration',illustration('engineering',0,'reading-art')),
- 'Overnight Monitoring':illustration('validation',1,'reading-art')+evidence('trial','Observed traces and detection rates will be reported with trial counts.'),
- 'Sampling Form Audit':illustration('engagement',1,'reading-art')+cite(13),
- 'Customer Discovery':gallery('See the stakeholder illustration',illustration('engagement',0,'reading-art'))+evidence('feedback','Interview findings will be shared after review.')
-})
-research.splice(research.findIndex(([heading])=>heading==='Pressure Gauge Experiments')+1,0,['Simulation Study',simulationStudy],['Computer Models',computerModels])
-const business=sections('business',{
- 'Market Analysis':cite(12,14),
- 'Competitive Analysis':cite(5,6,7,16),
- 'Distribution Costs':cadRender('kit'),
- 'Revenue and Cost Per Use':shippingCalculator,
- 'Financial Projections':businessCharts.revenue,
- 'Break-Even Analysis':calculators['break-even'],
- 'Customer Return on Investment':calculators.roi,
- 'Equipment Reuse':calculators.fleet,
- 'Commercial Roadmap':gallery('See the prototype and pilot illustrations',illustration('roadmap',0,'reading-art')+illustration('roadmap',1,'reading-art')),
- 'Fundraising':`<p>The figure uses a separate allocation of the rounded target by purpose.${cite(14)}</p>`+businessCharts.funding
-})
+const analysisHeadings=['Business Model Canvas','SWOT Analysis','PESTLE Analysis',"Porter's Five Forces",'Risk Management']
+const analysis=`<div id="business-analysis-details">${analysisHeadings.map(heading=>{
+ const [,body]=siteCopy.business.find(([title])=>title===heading)
+ return `<details id="${sectionId('business',heading)}" class="section-more"><summary>${heading}</summary>${body}${planFigures('business',heading)}</details>`
+}).join('')}</div>`
+const widgets={detectorComparison,familyRisk,cityGrid,breakEvenCalculator,fullAnalysis:analysis}
+const insertWidgets=items=>items.map(([heading,html])=>[
+ heading,html.replace(/<div data-slot="([^"]+)">\s*<\/div>/g,(_,key)=>widgets[key])
+])
+const research=[
+ ...insertWidgets(researchSections),
+ ['Computational Modeling',`<p>Our team got into modeling through Genesis, our iGEM project. We changed the conditions in a simulation to see how a fungus might grow under stress. We brought that same approach to Verax by varying the plumbing and overnight water use across virtual homes.</p><p>We made these models to decide what to test in real homes. They helped us predict which fixtures would leave a clear pressure signal and where a fixed alert could miss water use. The interactive demos show how the device would respond. The studies explore what might happen across many different homes.</p>`],
+ ['Simulation Study',simulationStudy],
+ ['Pressure Signals on Real Water Mains',`<p>Ismail’s analysis added a calculated toilet-refill dip to two recorded water-main pressure traces. The dip stands out on the calm trace and is much harder to see on the rough one. The pressure background comes from real recordings. The flush was simulated, and the study did not test a Verax device.</p>
+ <figure class="plan-figure"><a href="assets/research-pressure-recordings.webp" target="_blank" rel="noopener"><img src="assets/research-pressure-recordings.webp" width="2000" height="1600" loading="lazy" alt="Two water-main traces with a simulated toilet refill. A 1.9 psi dip is visible on the calmer Padua trace, and a 0.14 psi dip is difficult to distinguish on the noisier Imperial trace."></a><figcaption>Recorded water-main pressure with simulated toilet refills. Data from Meniconi et al. and Jara Arriagada and Stoianov, CC BY 4.0.</figcaption></figure>
+ <p><a href="https://github.com/Pratheey/Verax/tree/62d9b4d8ac0357d9f753257496e4825b83dd8edc/research/simulation">View Ismail’s notebook, data and source credits on GitHub</a> · <a href="https://github.com/Pratheey/Verax/blob/62d9b4d8ac0357d9f753257496e4825b83dd8edc/research/report/Verax_Technical_Brief_1.pdf">Read the draft technical brief</a></p>`],
+ ['Computer Models',gallery('Read the five computer models',computerModels)],
+]
+const business=insertWidgets(businessSections)
+const impact=insertWidgets(impactSections)
 const homeSections=sections('home')
 
 const home=`<article id="home"><div class="chapter-banner hero"><div class="wrap banner-inner">
@@ -121,21 +114,19 @@ const home=`<article id="home"><div class="chapter-banner hero"><div class="wrap
 </figure></div></div>${chapter('home',homeSections,'innovation')}</article>`
 
 const sourceIndex=refs.map(([title,description,url],index)=>`<div class="ref" id="sources-ref-${index+1}"><small>[${index+1}]</small><div>
-${url?`<a href="${url}" target="_blank" rel="noopener">${title}</a>`:`<strong>${title}</strong>`}<p>${description}</p></div></div>`).join('')
+${url?`<a href="${url}" target="_blank" rel="noopener">${title}</a>`:`<strong>${title}</strong>`}${description.startsWith('<ul>')?description:description?`<p>${description}</p>`:''}</div></div>`).join('')
 
 const demo=
-page('demo','Sample simulator','Explore three possible nights before a 6 a.m. collection. The pressure readings and sample IDs are simulated to demonstrate how Verax presents a record.',[
+page('demo','Sample simulator','Choose a quiet night, a pressure drop or a gap in the data. Move the slider to inspect a reading, then check the sample record to see what the lab would receive. The readings and kit ID are simulated.',[
 ['Six hours at the spigot',`<div id="scenarios" class="choices"><button>Quiet night</button><button>Pressure drop</button><button>Data gap</button></div><div class="tracebox"><div id="plot"></div><label for="cursor">Inspect a reading</label><input type="range" id="cursor" min="0" max="360" value="180"><output id="reading" for="cursor"></output></div>`],
 ['Sample record',`<div class="record">${label('Simulation &nbsp; / &nbsp; VX-0042')}<div id="result" aria-live="polite"></div></div><p>This demonstration uses scripted events at one-minute display intervals. It illustrates the record interface, not measured algorithm performance or an authenticated sampling decision.${cite(2,13)}</p>`+illustration('demo',1,'reading-art')]
 ],'validation',cadRender('night','cover-art'))
 
 export const pages=home+
- page('innovation','Our Innovation','Verax connects the six hours before collection to a specific residential lead sample.',innovation,'validation',cadRender('desk','cover-art'))+
- page('validation','Research and Validation','We’re testing whether indoor water use can be observed from an outdoor faucet and whether that information can help utilities.',research,'business')+
- page('business','Entrepreneurship','Our proposed lease gives utilities temporary use of a reusable logger and access to the associated monitoring record.',business,'impact')+
- page('impact','Impact and Sustainability','We are designing Verax around the people who collect and review residential lead samples.',sections('impact',{
- 'Sustainability':illustration('impact',1,'reading-art')
- }),'team')+
+ page('innovation','Our Innovation',innovationLead,innovation,'validation',cadRender('desk','cover-art'))+
+ page('validation','Our Research',researchLead,research,'business',illustration('validation',0,'cover-art'),researchOverview)+
+ page('business','Business',businessLead,business,'impact',cadRender('kit','cover-art'),businessOverview)+
+ page('impact','Impact',impactLead,impact,'team')+
  page('team','Team Verax','Four high school students from Fullerton, California.',sections('team',{
  'Our Story':illustration('team',1,'reading-art'),
  'Meet Our Team':teamGrid,
@@ -143,5 +134,5 @@ export const pages=home+
  }),'sources')+
  page('sources','References','Sources for the sampling requirements, engineering research and commercial estimates discussed on this site.',[
  ['Reference index',sourceIndex+gallery('See the references illustration',illustration('sources',1,'reading-art'))],
- ['AI Use Disclosure','<p>ChatGPT assisted with research, writing, illustration, code and testing. Team Verax is responsible for checking the engineering, commercial assumptions and final submission.</p>']
+ ['AI Use Disclosure','<p>ChatGPT and Claude assisted with research, writing, illustration, code, computer models and testing. Team Verax is responsible for checking the engineering, commercial assumptions and final submission.</p>']
  ],'home')+demo

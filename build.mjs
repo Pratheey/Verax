@@ -13,7 +13,7 @@ for(const f of files) copy('assets/'+f,'dist/assets/'+f)
 const template=read('shell.html','utf8')
   .replace('<!--NAV-->',nav).replace('<!--PAGES-->',pages)
   .replace('<!--STYLE-->',()=>'<style>'+read('style.css')+'</style>')
-  .replace('<!--SCRIPT-->',()=>'<script>'+read('ui.js')+'</script>')
+  .replace('<!--SCRIPT-->',()=>'<script>'+read('ui.js')+'</script><script>'+read('innovation.js')+'</script><script>'+read('research-impact.js')+'</script>')
 const url=process.env.SITE_URL
 if(url && (!url.startsWith('https://')||new URL(url).href!==url||!url.endsWith('/')))throw Error('Set an HTTPS base URL ending in /')
 write('dist/index.html',template.replace('<!--URL-->',url?'<link rel="canonical" href="'+url+'"><meta property="og:url" content="'+url+'"><meta property="og:image" content="'+url+'assets/logger-drawing.webp">':''))

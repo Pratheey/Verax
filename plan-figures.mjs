@@ -38,7 +38,6 @@ const placements = {
   'SWOT Analysis': ['SWOT analysis'],
   'PESTLE Analysis': ['PESTLE analysis'],
   "Porter's Five Forces": ['Porter’s Five Forces'],
-  'Financial Projections': ['Three-year revenue scenarios', 'Base-case revenue and expenses'],
   'Break-Even Analysis': ['Break-even model'],
   'Customer Return on Investment': ['Utility economic value'],
   'Equipment Reuse': ['Circular operating model', 'Equipment fleet sizing'],

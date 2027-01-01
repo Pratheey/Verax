@@ -80,6 +80,59 @@ document.addEventListener('focusin',e=>{
  if(!e.target.closest('header'))closeMenus()
 })
 const legacySections={
+ 'validation-we-read-the-forms':'validation-sampling-form-review',
+ 'validation-we-asked-the-people-who-do-this':'validation-expert-interviews',
+ 'validation-can-an-outdoor-faucet-hear-a-toilet':'validation-pressure-detection-model',
+ 'validation-the-test-flush':'validation-test-flush-calibration',
+ 'validation-can-we-use-a-cheaper-sensor':'validation-sensor-requirements',
+ 'validation-from-one-house-to-a-whole-city':'validation-citywide-sampling-model',
+ 'validation-how-well-prove-it':'validation-validation-plan',
+ 'business-why-a-utility-would-pay':'business-value-to-utilities',
+ 'business-where-wed-launch':'business-launch-markets',
+ 'business-what-each-use-costs-us':'business-unit-economics',
+ 'business-can-this-make-money':'business-financial-projections',
+ 'business-who-else-is-out-there':'business-competitive-analysis',
+ 'impact-100-cities':'impact-citywide-impact',
+ 'impact-it-hits-big-families-hardest':'impact-household-size-and-risk',
+ 'impact-making-sure-everyone-can-use-it':'impact-accessibility-and-privacy',
+ 'impact-less-waste':'impact-environmental-impact',
+ 'innovation-what-experts-told-us':'innovation-expert-feedback',
+ 'innovation-flush-the-toilet':'innovation-interactive-model',
+ 'innovation-inside-verax':'innovation-device-design',
+
+ 'validation-research-objectives':'validation',
+ 'validation-pressure-gauge-experiments':'validation-validation-plan',
+ 'validation-overnight-monitoring':'validation-simulation-study',
+ 'validation-sampling-form-audit':'validation-sampling-form-review',
+ 'validation-customer-discovery':'validation-expert-interviews',
+ 'validation-v2-testing':'validation-validation-plan',
+ 'validation-development-progress':'validation-what-changed-because-of-our-research',
+ 'business-business-overview':'business',
+ 'business-target-customers':'business-starting-with-the-busiest-homes',
+ 'business-market-analysis':'business-our-market',
+ 'business-revenue-and-cost-per-use':'business-unit-economics',
+ 'business-manufacturing-costs':'business-unit-economics',
+ 'business-fundraising':'business-what-were-raising',
+ 'business-break-even-analysis':'business-financial-projections',
+ 'business-customer-return-on-investment':'business-value-to-utilities',
+ 'business-equipment-reuse':'business-a-smaller-fleet',
+ 'business-go-to-market-strategy':'business-launch-markets',
+ 'business-commercial-roadmap':'business-our-plan',
+ 'impact-public-health':'impact',
+ 'impact-accessibility':'impact-accessibility-and-privacy',
+ 'impact-sustainability':'impact-environmental-impact',
+ 'impact-sustainable-development-goals':'impact-where-this-fits-in-the-world',
+
+ 'innovation-scientific-background':'innovation-how-it-works',
+ 'innovation-verax-v1':'innovation-device-design',
+ 'innovation-verax-v2':'innovation-what-comes-next',
+ 'innovation-detection-algorithm':'innovation-how-it-works',
+ 'innovation-digital-verification-record':'innovation-interactive-model',
+ 'innovation-novelty':'innovation-what-makes-verax-different',
+ 'innovation-intellectual-property':'innovation-protecting-our-work',
+ 'innovation-product-development':'innovation-what-we-changed-and-why',
+ 'innovation-interactive-simulator':'innovation-interactive-model',
+
  problem:'innovation-scientific-background',
  solution:'innovation-verax-v1',
  engineering:'innovation-verax-v1',
@@ -111,8 +164,13 @@ for(const [page,sections] of Object.entries(movedSections)){
 }
 
 function route(){
- const hash=location.hash.slice(1)
+ let hash=location.hash.slice(1)
+ if(Object.hasOwn(legacySections,hash))hash=legacySections[hash]
  const target=get(hash) || (Object.hasOwn(legacySections,hash) ? get(legacySections[hash]) : null) || get('home')
+ if(target.id==='validation-computer-models'){
+  target.querySelector('details').open=true
+ }
+ if(target.matches('#business-analysis-details details'))target.open=true
  if(target===get('main')){target.focus();window.scrollTo(0,0);return}
  const page=target.closest('article')||get('home')
  document.querySelectorAll('article').forEach(a=>a.hidden=a!==page)
@@ -141,15 +199,6 @@ function options(id,select,initial=0){
  })
  buttons[initial].click()
 }
-const descriptions=[
- 'Water pressure reaches a sensing element through a closed chamber. As pressure changes, the sensor produces a corresponding change in electrical output.',
- 'The controller converts the readings into a timed record and stores it on the device. Monitoring does not depend on a phone staying nearby.',
- 'The record brings together the kit ID, monitoring times, pressure events and any missing readings. Staff can compare it with the labels on the returned bottles.'
-]
-options('parts',i=>{
- get('explain').textContent=descriptions[i]
- descriptions.forEach((_,j)=>get('part'+j).classList.toggle('selected',i===j))
-})
 const time=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')
 function pressure(t,mode){
  const d=Math.abs(t-180)
@@ -190,17 +239,6 @@ options('scenarios',i=>{
  'The record is missing 41 one-minute readings between 02:40 and 03:20, inclusive. The utility can identify the gap and check the logger’s power and attachment.'
  ][i]+'</p>Lab result pending · Custody unconfirmed · Unsigned demo'
 },1)
-const volume=get('volume'),price=get('price')
-const dollars=n=>'$'+n.toLocaleString('en-US')
-options('shipping',i=>{
- volume.oninput=price.oninput=()=>{
-  const n=Number(volume.value),p=Number(price.value),c=i?35:18
-  volume.previousElementSibling.textContent='Annual sampling events · '+n.toLocaleString('en-US')
-  price.previousElementSibling.textContent='Lease per event · '+dollars(p)
-  get('totals').innerHTML='<div class="bar" style="--cost:'+c/p*100+'%"></div>'+dollars(c)+' cost + '+dollars(p-c)+' contribution per event ('+((p-c)/p).toLocaleString("en-US",{style:"percent",maximumFractionDigits:1})+')<h3>'+dollars(n*p)+' revenue</h3>'+dollars(n*c)+' modeled cost · '+dollars(n*(p-c))+' before fixed expenses'
- }
- volume.oninput()
-})
 const modelCurrency=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2})
 const modelCount=new Intl.NumberFormat('en-US')
 const businessCalculations={
@@ -214,21 +252,6 @@ const businessCalculations={
    ['Annual expenses',modelCurrency.format(events*cost+fixed)]
   ]
  },
- roi:([events,repeatRate,repeatCost,prevented,other,price])=>{
-  const savings=events*(repeatRate/100)*(prevented/100)*repeatCost+other
-  const expense=events*price
-  const benefit=savings-expense
-  return [
-   ['Potential annual savings',modelCurrency.format(savings)],
-   ['Annual Verax expense',modelCurrency.format(expense)],
-   ['Net financial benefit',modelCurrency.format(benefit)],
-   ['Estimated ROI',expense>0 ? (100*benefit/expense).toFixed(1)+'%' : 'Not defined at zero cost']
-  ]
- },
- fleet:([events,cycle,utilization,cost])=>{
-  const units=Math.ceil(events*cycle*100/(365*utilization))
-  return [['Required devices',modelCount.format(units)],['Fleet component cost',modelCurrency.format(units*cost)]]
- }
 }
 document.querySelectorAll('.business-model').forEach(form=>{
  const inputs=[...form.querySelectorAll('input')]
