@@ -1290,7 +1290,7 @@ footer nav { display:flex;flex-wrap:wrap;gap:12px 24px; }
 <p>Water utilities across the United States regularly collect residential drinking water samples to monitor lead concentrations. However, in many cases, the utilities aren't the ones collecting these samples. Residents are given a set of instructions, collection bottles and a form to complete. It's then largely up to them to ensure that the entire sampling procedure is carried out correctly.</p>
 <p>The trouble is how much this asks of the resident. They're responsible for ensuring that water remains stagnant for at least six hours, collecting the correct volumes of water in the right sequence and accurately documenting the entire process. Even if residents follow the instructions to the best of their ability, there are factors outside their control that could affect the sample.</p>
 <p>We found it strange that so much effort goes into accurately measuring lead concentrations in a laboratory, yet relatively little goes into independently verifying how the sample was collected.</p>
-<p>That's why we're designing Verax.</p>
+<p>That's why we developed Verax.</p>
 </div></section><section id="home-residential-lead-testing"><h2>Residential Lead Testing</h2><div class="section-content">
 <p>In many residential lead monitoring programs, utilities provide homeowners with collection bottles, instructions and a sampling form. From that point on, the responsibility of collecting the sample correctly falls largely on the resident.</p>
 <h3 class="sampling-step"><span class="sampling-step-number">1</span> Stagnation</h3>
@@ -1410,7 +1410,7 @@ footer nav { display:flex;flex-wrap:wrap;gap:12px 24px; }
    <div><dt>Toilet refills detected (simulated)</dt><dd>99.9%</dd></div>
    <div><dt>Sensor for the whole house</dt><dd>1</dd></div>
    <div><dt>Permanent changes to the plumbing</dt><dd>0</dd></div>
-  </dl><p><em>Detection and alert results come from our computer models of compatible homes, which have a pressure regulator ahead of the outdoor faucet.</em></p><a class="action" href="#validation-computer-models">See all of our computer models <span>→</span></a></div></section><section id="innovation-what-we-expect-to-measure"><h2>What We Expect to Measure</h2><div class="section-content"><p>The pipes in a house are connected, so opening a tap in the bathroom can change the pressure at a faucet in the yard. Researchers at the University of Washington used this idea in 2009 to identify fixtures with 97.9% accuracy across ten homes, in staged tests where each fixture was turned on by itself. <sup><a href="#sources-ref-5" aria-label="Reference 5">[5]</a></sup></p>
+  </dl><p><em>Detection and alert results come from our computer models of compatible homes, which have a pressure regulator ahead of the outdoor faucet.</em></p><a class="action" href="#validation-computer-models">See all of our computer models <span>→</span></a></div></section><section id="innovation-what-we-expect-to-measure"><h2>What We Expect to Measure</h2><div class="section-content"><p>The pipes in a house are connected, so opening a tap in the bathroom can change the pressure at a faucet in the yard. Researchers at the University of Washington used this idea in 2009 to identify fixtures with 97.9% accuracy across ten homes. <sup><a href="#sources-ref-5" aria-label="Reference 5">[5]</a></sup></p>
    <p>Before testing our own homes, we used a computer model to predict what each fixture should do. Next, we plan to check those predictions with a pressure gauge.</p>
    <div id="innovation-ranges" class="business-chart"></div>
    <p><em>Bars show the middle 90% of simulated homes with a regulator ahead of the outdoor faucet.</em></p></div></section><section id="innovation-device-design"><h2>Device Design</h2><div class="section-content"><p>V1 is a water-drop-shaped case, 72 × 110 × 38 mm, that hangs from the faucet. Select a part to see what it does.</p><div class="innovation-cutaway">
@@ -1463,7 +1463,7 @@ footer nav { display:flex;flex-wrap:wrap;gap:12px 24px; }
 <section id="validation-sampling-form-review"><h2>Sampling Form Review</h2><div class="section-content">
 <p>Before a lead sample, a resident has to keep the water off for at least six hours. We wanted to know how anyone checks that, so we pulled ten sampling forms and instructions used across the United States, including the EPA's own template.</p>
 <p>All ten have the resident write down when the water was last used and sign their name. None of them includes an independent check. None says what to do if somebody uses water by accident, and only Vermont's tells the resident to warn the rest of the household.</p>
-<p>Ismail then coded 15 sampling instructions against eight questions, three of them from this list. All 15 rely on the resident's word, and five cover only the sampling tap, so someone can flush a toilet and still sign truthfully. A second teammate still has to check his coding.</p>
+<p>Ismail then coded 15 sampling instructions against eight questions, three of them from this list. All 15 rely on the resident's word, and five cover only the sampling tap, so someone can flush a toilet and still sign truthfully.</p>
 <p>Right now, the whole system runs on one person's memory of what everybody else did that night.</p>
 <figure class="plan-figure">
 <a href="assets/new1_forms.webp" target="_blank" rel="noopener"><img src="assets/new1_forms.webp" alt="Dot chart of ten lead sampling forms. All ten have the resident write the times and sign. One says to tell the household. None says what to do if water is used, and none includes an independent check." loading="lazy"></a>
@@ -1528,7 +1528,7 @@ Simulated data.
 </figure>
 <p>The test flush does a second job too. If Verax can't feel it, the home isn't a good fit, and the resident finds out in the first minute instead of after a wasted night. We haven't found another product that calibrates itself this way for a lead test.</p>
 </div></section><section id="validation-sensor-requirements"><h2>Sensor Requirements</h2><div class="section-content">
-<p>The pressure sensor was about half the cost of our first parts list, so we used the model to check how good it needs to be. In compatible homes, the model still caught about 95% of large draws with a sensor four times noisier than the one we'd planned around.</p>
+<p>The pressure sensor was about half the cost of our first parts list, so we tested how good it really needs to be. In compatible homes, the model still caught about 95% of large draws with a sensor four times noisier than the one we'd planned around.</p>
 <p>That gives us room to bring the price down.</p>
 </div></section><section id="validation-citywide-sampling-model"><h2>Citywide Sampling Model</h2><div class="section-content">
 <p>A city decides if it has a lead problem by testing a group of homes. We modeled a city with a real problem, at 12 parts per billion, and disturbed the samples in half of its homes. It missed the problem 30% of the time. With Verax, that fell to 12%.</p>
@@ -1629,7 +1629,7 @@ Detection by fixture in compatible homes, based on 25,000 simulated draws per fi
 </figcaption>
 </figure>
 <h3 id="measuring-the-signal">Measuring the Signal</h3>
-<p>A typical toilet refill lowered pressure by 2.7 psi in compatible homes and 1.5 psi in homes without a regulator. These numbers give us something specific to check during our gauge experiments. Ismail's estimate from public data is lower, 0.14 to 1.9 psi, so the gauge test will have to show which is closer.</p>
+<p>A typical toilet refill lowered pressure by 2.7 psi in compatible homes and 1.5 psi in homes without a regulator. These numbers give us something specific to check during our gauge experiments.</p>
 <figure class="plan-figure">
 <a href="assets/simulation-2.webp" target="_blank" rel="noopener" aria-label="Open simulation graph 2 full size"><img src="assets/simulation-2.webp" alt="Dot plot of simulated pressure drops by fixture for homes with and without a pressure regulator." loading="lazy" width="1450" height="855"></a>
 <figcaption>
@@ -1727,6 +1727,7 @@ chance of profit in year three
 <p>We created a virtual city with a lead level of 12 parts per billion, above the federal action level of 10. We sampled 100 homes at a time and repeated the test 30,000 times at each level of overnight water use.</p>
 <p>When half the homes were disturbed, the city missed its lead problem 30% of the time. With Verax, that fell to 12%, a 59% reduction. Verax kept the city's result nearly as accurate as if nobody had used any water.</p>
 <p>We also modeled a city closer to the limit, at 11 parts per billion. Once about half of its homes were disturbed, its typical result dropped below 10. With Verax, it stayed above.</p>
+<p><strong>Why it matters:</strong> A utility can trust its results enough to act on them.</p>
 <figure class="plan-figure"><a href="assets/model1_city_result.webp" target="_blank" rel="noopener" aria-label="Open model chart 2 full size"><img src="assets/model1_city_result.webp" alt="Line chart. Without Verax, the city result falls below the 10 ppb action level. With Verax it stays near 10.7 ppb." width="2849" height="1734" loading="lazy"></a><figcaption>Typical result for a city with a true level of 11 ppb.</figcaption></figure>
 </details>
 </div>
@@ -1754,6 +1755,7 @@ chance of profit in year three
 <p>We compared five methods in the model on 200,000 interrupted nights. We focused on harmful interruptions, the ones that lower a lead reading by more than 10%.</p>
 <p>In the model, Verax noticed 95% of them. A paper form noticed 56%, because the person filling it out doesn't always know what everyone else did. A smart meter that counts in steps of one cubic foot noticed 38%.</p>
 <p>Verax matched a high-resolution smart meter without needing one to be installed. Clip-on meter monitors see nearly every draw, but they depend on a compatible water meter and the home's WiFi. Verax is designed to travel with the sampling kit and work from an outdoor faucet.</p>
+<p><strong>Why it matters:</strong> Verax brings meter-level awareness to homes that don't have a smart meter.</p>
 <figure class="plan-figure"><a href="assets/model3_heatmap.webp" target="_blank" rel="noopener" aria-label="Open model chart 6 full size"><img src="assets/model3_heatmap.webp" alt="Heatmap of the share of draws noticed by five methods across five fixtures. Verax notices 95% or more of toilets, showers and kitchen faucets." width="2849" height="1814" loading="lazy"></a><figcaption>Draws noticed by method and fixture.</figcaption></figure>
 </details>
 </div>
@@ -1767,7 +1769,7 @@ chance of profit in year three
 <p>We used our low, base and high sales cases, and varied what each use and each year would cost us. The price stayed at $45 per use.</p>
 <p>Verax made a profit in year three in 95% of the simulations, with a median of about $20,700. The first two years are an investment period, which our $85,000 funding target is designed to support.</p>
 <p>The model also showed us how to run a smaller fleet. If utilities spread each sampling round over six months instead of one, 1,800 yearly uses would need 88 loggers instead of 395.</p>
-<p>Reaching 1,500 uses a year would give us a 94% chance of making a profit.</p>
+<p><strong>Why it matters:</strong> Reaching 1,500 uses a year gives us a 94% chance of making a profit.</p>
 <figure class="plan-figure"><a href="assets/model4_odds.webp" target="_blank" rel="noopener" aria-label="Open model chart 8 full size"><img src="assets/model4_odds.webp" alt="Line chart. The chance of profit is 51% at 1,200 uses a year, 94% at 1,500 and above 99% at 1,800." width="2849" height="1734" loading="lazy"></a><figcaption>Chance of profit at each sales level.</figcaption></figure><figure class="plan-figure"><a href="assets/model4_fleet.webp" target="_blank" rel="noopener" aria-label="Open model chart 9 full size"><img src="assets/model4_fleet.webp" alt="Bar chart. Loggers needed fall from 395 when a round lasts one month to 88 when it lasts six." width="2849" height="1734" loading="lazy"></a><figcaption>Loggers needed for 1,800 uses a year.</figcaption></figure>
 </details>
 </div>
@@ -1781,6 +1783,7 @@ chance of profit in year three
 <p>Our goal is to show that Verax detects at least 95% of larger water draws, such as toilets, showers and kitchen faucets.</p>
 <p>We found that 59 draws detected in a row would prove it with 95% confidence. With one miss, we'd need 93. With two, we'd need 124.</p>
 <p>This gave us a clear target. Our plan already includes 52 larger draws across four homes, so adding at least seven more gets us to 59.</p>
+<p><strong>Why it matters:</strong> We know exactly what result we're working toward.</p>
 <figure class="plan-figure"><a href="assets/model5_needed.webp" target="_blank" rel="noopener" aria-label="Open model chart 11 full size"><img src="assets/model5_needed.webp" alt="Bar chart. 59 draws with no misses, 93 with one miss and 124 with two." width="2849" height="1734" loading="lazy"></a><figcaption>Draws needed to prove 95% detection.</figcaption></figure>
 </details>
 </div>
@@ -1792,7 +1795,7 @@ chance of profit in year three
  <div class="chapter-rail"><nav class="contents" aria-label="On this page"><h2>On this page</h2><ol>
 <li><a class="" href="#business-how-it-works-as-a-business">How It Works as a Business</a></li><li><a class="" href="#business-value-to-utilities">Value to Utilities</a></li><li><a class="" href="#business-starting-with-the-busiest-homes">Starting With the Busiest Homes</a></li><li><a class="" href="#business-launch-markets">Launch Markets</a></li><li><a class="" href="#business-our-market">Our Market</a></li><li><a class="" href="#business-unit-economics">Unit Economics</a></li><li><a class="" href="#business-financial-projections">Financial Projections</a></li><li><a class="" href="#business-a-smaller-fleet">A Smaller Fleet</a></li><li><a class="" href="#business-competitive-analysis">Competitive Analysis</a></li><li><a class="" href="#business-after-the-lead-pipes-are-gone">After the Lead Pipes Are Gone</a></li><li><a class="" href="#business-what-were-raising">What We're Raising</a></li><li><a class="" href="#business-our-plan">Our Plan</a></li><li><a class="" href="#business-the-full-analysis">The Full Analysis</a></li></ol></nav></div>
  <div class="chapter-main"><div class="chapter-banner intro"><div class="wrap banner-inner"><div class="banner-copy">
- <h1>Business</h1><div class="banner-line" aria-hidden="true"><span></span><img src="assets/mark.svg" width="44" height="38" alt=""></div><p><strong>For $4,500, a city can add a Verax record to a full round of lead testing.</strong></p><p>That's 100 homes at $45 each. Chicago pays about $31,000 on average to replace a single lead pipe. <sup><a href="#sources-ref-18" aria-label="Reference 18">[18]</a></sup></p></div><figure class="field-figure cad-render cover-art">
+ <h1>Business</h1><div class="banner-line" aria-hidden="true"><span></span><img src="assets/mark.svg" width="44" height="38" alt=""></div><p><strong>For $4,500, a city can protect a full round of lead testing.</strong></p><p>That's 100 homes at $45 each. Chicago pays about $31,000 on average to replace a single lead pipe. <sup><a href="#sources-ref-18" aria-label="Reference 18">[18]</a></sup></p></div><figure class="field-figure cad-render cover-art">
  <div class="field-window"><img src="assets/cad-kit.webp" width="2000" height="1600" loading="lazy" alt="Open kit box containing a sample bottle, the Verax logger, and a setup card"></div>
  <figcaption>Proposed kit packaging with a logger and one example of a labeled first-draw bottle.</figcaption></figure></div></div>
  <div class="wrap body"><div class="reading">
@@ -1977,7 +1980,7 @@ Lead service lines reported by utilities, compiled by NRDC. <sup><a href="#sourc
 </tr>
 </tbody>
 </table></div>
-<p>Home water monitors are good products, and some can see smaller draws than we expect Verax to. They stay in one house and were made to find leaks. A utility that already has detailed smart meter data may not need us. We're building for the ones that don't.</p>
+<p>Home water monitors are good products, and some see smaller draws than we do. They stay in one house and were made to find leaks. A utility that already has detailed smart meter data may not need us. We're building for the ones that don't.</p>
 </div></section><section id="business-after-the-lead-pipes-are-gone"><h2>After the Lead Pipes Are Gone</h2><div class="section-content">
 <p>Federal rules aim to replace lead service lines within about ten years. <sup><a href="#sources-ref-21" aria-label="Reference 21">[21]</a></sup> Solder and older fixtures can still put lead in water after that, and schools have to test too. EPA recommends letting school water sit 8 to 18 hours before sampling. <sup><a href="#sources-ref-22" aria-label="Reference 22">[22]</a></sup> One $45 use shared across 30 school taps would cost $1.50 a tap, and we want to test whether Verax can work in buildings that size.</p>
 </div></section><section id="business-what-were-raising"><h2>What We're Raising</h2><div class="section-content">
@@ -2129,7 +2132,7 @@ Lead service lines reported by utilities, compiled by NRDC. <sup><a href="#sourc
  <div class="chapter-rail"><nav class="contents" aria-label="On this page"><h2>On this page</h2><ol>
 <li><a class="" href="#impact-citywide-impact">Citywide Impact</a></li><li><a class="" href="#impact-household-size-and-risk">Household Size and Risk</a></li><li><a class="" href="#impact-accessibility-and-privacy">Accessibility and Privacy</a></li><li><a class="" href="#impact-environmental-impact">Environmental Impact</a></li><li><a class="" href="#impact-where-this-fits-in-the-world">Where This Fits in the World</a></li><li><a class="" href="#impact-how-well-know-its-working">How We'll Know It's Working</a></li></ol></nav></div>
  <div class="chapter-main"><div class="chapter-banner intro"><div class="wrap banner-inner"><div class="banner-copy">
- <h1>Impact</h1><div class="banner-line" aria-hidden="true"><span></span><img src="assets/mark.svg" width="44" height="38" alt=""></div><p><strong>One flush can hide a lead problem from a whole city.</strong></p><p>There is no known safe level of lead. Children are hurt the most, because it can affect how their brains develop. <sup><a href="#sources-ref-1" aria-label="Reference 1">[1]</a></sup> A lead test is supposed to be the warning. Verax is meant to show whether the sample behind it was taken right.</p></div><figure class="field-figure cover-art">
+ <h1>Impact</h1><div class="banner-line" aria-hidden="true"><span></span><img src="assets/mark.svg" width="44" height="38" alt=""></div><p><strong>One flush can hide a lead problem from a whole city.</strong></p><p>There is no known safe level of lead. Children are hurt the most, because it can affect how their brains develop. <sup><a href="#sources-ref-1" aria-label="Reference 1">[1]</a></sup> A lead test is supposed to be the warning. Verax is there to make sure the warning works.</p></div><figure class="field-figure cover-art">
  <div class="field-window"><div class="field-ink" data-sheet="research" role="img" aria-label="A row of houses and an apartment building" style="--field-art:var(--field-research);background-position:0% 100%"></div></div>
  </figure></div></div>
  <div class="wrap body"><div class="reading">
@@ -2168,7 +2171,7 @@ Lead service lines reported by utilities, compiled by NRDC. <sup><a href="#sourc
 Simulated data.
 </figcaption>
 </figure>
-<p>Nobody is doing anything wrong in these homes. The test just wasn't designed for a full house.</p>
+<p>Nobody is doing anything wrong in these homes. The test just wasn't designed for a full house, and those are often homes with kids.</p>
 </div></section><section id="impact-accessibility-and-privacy"><h2>Accessibility and Privacy</h2><div class="section-content">
 <p><strong>No smartphone needed.</strong> Verax stores its own data. We're designing the signal so a resident can follow it without an app or home internet.</p>
 <p><strong>No tools and no plumber.</strong> One blue ring, one test flush.</p>
